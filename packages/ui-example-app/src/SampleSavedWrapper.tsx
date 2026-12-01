@@ -63,13 +63,10 @@ const lineChart: FieldDataType = {
   description: "Senza impostazioni salvate: nella dashboard il titolo è il nome del grafico",
   chart: "line",
   config: { ...baseConfig, h: 320, zoom: "x_axis" },
+  // Rows are series, the first row holds the categories (the x axis).
   data: [
-    ["Mese", "Visite"],
-    ["Gen", 320],
-    ["Feb", 410],
-    ["Mar", 380],
-    ["Apr", 520],
-    ["Mag", 610],
+    ["Mese", "Gen", "Feb", "Mar", "Apr", "Mag"],
+    ["Visite", 320, 410, 380, 520, 610],
   ],
 };
 
@@ -82,7 +79,7 @@ const textBlock: FieldDataType = {
   config: {
     ...baseConfig,
     content:
-      "### Dashboard salvata con «wrapCharts» e «singleColumn»\n\nI grafici hanno il wrapper e stanno su una sola colonna anche se gli slot sono larghi 1/3 e 2/3. I blocchi di testo non hanno mai il wrapper.",
+      "### Dashboard salvata con «wrapCharts» e «singleColumn»\n\nI grafici hanno il wrapper e stanno su una sola colonna anche se gli slot sono larghi 4 e 8 colonne su 12. I blocchi di testo non hanno mai il wrapper.",
   },
 };
 
@@ -95,9 +92,9 @@ const dashboard: DashboardData = {
   wrapCharts: true,
   singleColumn: true,
   slots: [
-    { settings: { i: "intro", x: 0, y: 0, w: 3, h: 1 }, chart: textBlock },
-    { settings: { i: "bar", x: 0, y: 1, w: 1, h: 2 }, chart: barChart },
-    { settings: { i: "line", x: 1, y: 1, w: 2, h: 2 }, chart: lineChart },
+    { settings: { i: "intro", x: 0, y: 0, w: 12, h: 1 }, chart: textBlock },
+    { settings: { i: "bar", x: 0, y: 1, w: 4, h: 2 }, chart: barChart },
+    { settings: { i: "line", x: 4, y: 1, w: 8, h: 2 }, chart: lineChart },
   ],
 };
 
