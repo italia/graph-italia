@@ -325,7 +325,8 @@
                     "dragHint": "Trascina per spostare l'elemento",
                     "width": {
                         "label": "Larghezza",
-                        "short": "L"
+                        "short": "L",
+                        "option": "{{count}}/12"
                     },
                     "height": {
                         "label": "Altezza",

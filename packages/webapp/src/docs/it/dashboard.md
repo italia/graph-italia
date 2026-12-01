@@ -13,7 +13,7 @@ La dashboard è molto efficace quando si ha la necessità di raccogliere su una 
 
 ## Come è strutturata la griglia
 
-- Ogni slot ha una larghezza di **1/3, 2/3 o intera** e un'altezza in righe;
+- La griglia ha **12 colonne**: ogni slot può essere largo da 1 a 12 colonne (6 = metà, 4 = un terzo, 3 = un quarto) e alto da 1 a 4 righe. Con due slot da 6 colonne metti due grafici affiancati;
 - Trascina gli slot dalla maniglia per riordinarli, ridimensionali dall'angolo in basso a destra;
 - Sugli schermi piccoli gli slot si impilano automaticamente a tutta larghezza.
 

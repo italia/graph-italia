@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import type { FieldDataType, InfosType } from "../types";
 import RenderChart from "./RenderChart";
 import ChartWrapper from "./chartwrapper/ChartWrapper";
+import { buildResponsiveLayouts, getBreakpoint } from "../lib/dashboardSpans";
 import type { WrapperFuncts } from "./RenderDashboard";
 import { isWrappable } from "../lib/utils";
 import { shouldWrap, wrapperInfo } from "../lib/wrapperSettings";
@@ -13,7 +14,7 @@ export interface DashboardSlot {
     i: string;
     x: number;
     y: number;
-    /** Span bucket: 1 = narrow (~1/3), 2 = medium (~2/3), 3 = full width */
+    /** Width in columns out of 12 (1–12): 6 = half, 4 = a third, 12 = full width */
     w: number;
     /** Row height multiplier */
     h: number;
@@ -83,22 +84,9 @@ export interface RenderDashboardProps {
 
 // ── Responsive breakpoints ────────────────────────────────────────────────────
 
-// Mirrors EmbedDashboardPage SPAN_UNITS: w=1 → narrow, w=2 → medium, w=3 → full
-const SPAN_UNITS: Record<string, number[]> = {
-  lg: [4, 8, 12],   // >= 1200
-  md: [6, 12, 12],  // >= 768
-  sm: [12, 12, 12], // < 768
-};
+// 12 columns, slot widths in columns, breakpoints on the container width,
+// positions per breakpoint: see lib/dashboardSpans.
 
-function getBreakpoint(width: number): string {
-  if (width >= 1200) return "lg";
-  if (width >= 768) return "md";
-  return "sm";
-}
-
-function toColSpan(w: number, bp: string): number {
-  return (SPAN_UNITS[bp] ?? SPAN_UNITS.sm)[Math.min(w, 3) - 1] ?? 12;
-}
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -136,11 +124,20 @@ export function RenderGridDashboard({
   const bp = getBreakpoint(containerWidth);
   const singleColumn = singleColumnProp ?? data.singleColumn === true;
 
-  // Sort slots by reading order (top → bottom, left → right)
+  // Sort slots by reading order (top → bottom, left → right): the DOM order
+  // screen readers follow, whatever the grid placement.
   const sorted = [...data.slots].sort((a, b) =>
     a.settings.y !== b.settings.y
       ? a.settings.y - b.settings.y
       : a.settings.x - b.settings.x
+  );
+
+  // Each slot is placed on its column and row (x, y, w columns, h rows) of the
+  // layout for the current breakpoint, as in the editor; singleColumn uses
+  // the small-screen layout: full width, one below the other.
+  const layouts = buildResponsiveLayouts(data.slots.map(({ settings }) => settings));
+  const placement = new Map(
+    (singleColumn ? layouts.sm : layouts[bp]).map((item) => [item.i, item])
   );
 
   return (
@@ -176,11 +173,14 @@ export function RenderGridDashboard({
           // so a chart canvas drawn at a wider size kept the grid wider than a
           // narrower (e.g. padded) container and the chart never resized.
           gridTemplateColumns: "repeat(12, minmax(0, 1fr))",
+          // Rows of rowHeight that grow when a slot's content (e.g. a chart
+          // wrapper) needs more room.
+          gridAutoRows: `minmax(${rowHeight}px, auto)`,
           gap: margin,
         }}
       >
         {sorted.map(({ settings, chart }) => {
-          const colSpan = singleColumn ? 12 : toColSpan(settings.w, bp);
+          const place = placement.get(settings.i) ?? { x: 0, y: 0, w: 12, h: settings.h };
           const slotHeight =
             rowHeight * settings.h + margin * (settings.h - 1);
           // Text blocks are never wrapped, whatever withWrapper says.
@@ -191,7 +191,8 @@ export function RenderGridDashboard({
             <div
               key={settings.i}
               style={{
-                gridColumn: `span ${colSpan}`,
+                gridColumn: `${place.x + 1} / span ${place.w}`,
+                gridRow: `${place.y + 1} / span ${place.h}`,
                 minWidth: 0,
                 overflow: wrap ? "visible" : "hidden",
                 borderRadius: 8,

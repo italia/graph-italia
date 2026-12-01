@@ -325,7 +325,8 @@
                     "dragHint": "Drag to move the item",
                     "width": {
                         "label": "Width",
-                        "short": "W"
+                        "short": "W",
+                        "option": "{{count}}/12"
                     },
                     "height": {
                         "label": "Height",

@@ -26,83 +26,23 @@ import useDashboardEditStore, {
 import { useSettingsStore } from "../../lib/store/settings_store";
 import { HOME_ROUTE, ROUTES } from "../../router";
 import { useChartA11yProps } from "../../hooks/useChartA11yProps";
+import { SPAN_FRACTIONS, SPAN_OPTIONS, TOTAL_COLS, buildResponsiveLayouts, clampSpan } from "../../lib/dashboardSpans";
 
 // ─── Grid constants ───────────────────────────────────────────────────────────
-// 12 cols everywhere (bootstrap-style). User picks conceptual spans 1–3.
-// lg:  span-1 = 4 units (1/3), span-2 = 8 units (2/3), span-3 = 12 (full)
-// md:  span-1 = 6 units (1/2), span-2 = 12 (full),     span-3 = 12 (full)
-// sm+: always 12 units (full width)
+// 12 columns; a slot's width is its column count (1–12, lib/dashboardSpans).
+// The editor always works on the full 12-column layout, whatever its own width:
+// what you arrange is what gets saved. Narrower screens re-pack the slots only
+// when the dashboard is displayed.
 
-const TOTAL_COLS = 12;
-const ALL_COLS = { lg: 12, md: 12, sm: 12, xs: 12, xxs: 12 };
-const BREAKPOINTS = { lg: 1200, md: 768, sm: 480, xs: 320, xxs: 0 };
+const EDITOR_BREAKPOINTS = { lg: 0 };
+const EDITOR_COLS = { lg: TOTAL_COLS };
 const ROW_HEIGHT = 380;
 const TOOLBAR_HEIGHT = 40;
 const MARGIN = 16;
 
-/** Span (1-3) → 12-col grid units per breakpoint */
-const SPAN_UNITS: Record<string, number[]> = {
-  //          span: 1   2   3
-  lg: [4, 8, 12],
-  md: [6, 12, 12],
-  sm: [12, 12, 12],
-  xs: [12, 12, 12],
-  xxs: [12, 12, 12],
-};
-
-function toGridW(span: number, bp: string): number {
-  return (SPAN_UNITS[bp] ?? SPAN_UNITS.sm)[Math.min(span, 3) - 1] ?? TOTAL_COLS;
-}
-
-function fromGridW(gridW: number): number {
-  // 4 → 1, 8 → 2, 12 → 3
-  return Math.max(1, Math.min(3, Math.round(gridW / 4)));
-}
-
-/**
- * Generate RGL layouts for all breakpoints from the stored lg layout.
- * lg layout uses stored x/y directly (they're in 12-col units).
- * Other breakpoints re-pack items by their display order (sort by y,x).
- */
+/** The saved layout on the 12-column grid. */
 function buildLayouts(items: TLayoutItem[]) {
-  // lg: restore 12-col units from conceptual span
-  const lgRgl = items.map((item) => ({
-    i: item.i,
-    x: item.x,
-    y: item.y,
-    w: toGridW(item.w, "lg"),
-    h: item.h,
-  }));
-
-  function packBp(bp: string) {
-    const sorted = [...items].sort((a, b) =>
-      a.y !== b.y ? a.y - b.y : a.x - b.x,
-    );
-    let x = 0,
-      y = 0,
-      rowMaxH = 1;
-    return sorted.map((item) => {
-      const w = toGridW(item.w, bp);
-      if (x + w > TOTAL_COLS) {
-        x = 0;
-        y += rowMaxH;
-        rowMaxH = item.h;
-      } else {
-        rowMaxH = Math.max(rowMaxH, item.h);
-      }
-      const out = { i: item.i, x, y, w, h: item.h };
-      x += w;
-      return out;
-    });
-  }
-
-  return {
-    lg: lgRgl,
-    md: packBp("md"),
-    sm: packBp("sm"),
-    xs: packBp("xs"),
-    xxs: packBp("xxs"),
-  };
+  return { lg: buildResponsiveLayouts(items).lg };
 }
 
 // ─── WidthProvider wraps Responsive (legacy API, same as example 14) ─────────
@@ -269,14 +209,18 @@ function SlotToolbar({
       >
         {t(`components.slotToolbar.width.short`, "L")}
         <select
-          className="select select-bordered select-xs w-12 bg-base-100"
-          value={item.w}
+          className="select select-bordered select-xs w-24 bg-base-100"
+          value={clampSpan(item.w)}
           aria-label={t(`components.slotToolbar.width.label`)}
           onChange={(e) => onSizeChange(Number(e.target.value), item.h)}
         >
-          {[1, 2, 3].map((span) => (
+          {SPAN_OPTIONS.map((span) => (
             <option key={span} value={span}>
-              {span}
+              {t(`components.slotToolbar.width.option`, {
+                count: span,
+                defaultValue: "{{count}}/12",
+              })}
+              {SPAN_FRACTIONS[span] ? ` (${SPAN_FRACTIONS[span]})` : ""}
             </option>
           ))}
         </select>
@@ -677,19 +621,19 @@ function DashboardEditPage() {
               )}
               <ResponsiveGrid
                 layouts={layouts}
-                breakpoints={BREAKPOINTS}
-                cols={ALL_COLS}
+                breakpoints={EDITOR_BREAKPOINTS}
+                cols={EDITOR_COLS}
                 rowHeight={ROW_HEIGHT}
                 margin={[MARGIN, MARGIN]}
                 draggableHandle=".rgl-drag-handle"
                 onLayoutChange={(_currentLayout, allLayouts) => {
                   if (!allLayouts.lg) return;
-                  // Convert 12-col grid units back to conceptual spans
+                  // The grid works in columns, as the saved width does.
                   const next = allLayouts.lg.map((item) => ({
                     i: item.i as TLayoutItem["i"],
                     x: item.x,
                     y: item.y,
-                    w: fromGridW(item.w),
+                    w: clampSpan(item.w),
                     h: Math.max(1, Math.min(4, item.h)),
                   }));
                   setLayout(next);

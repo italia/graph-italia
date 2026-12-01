@@ -41,8 +41,8 @@ describe("dashboard-edit store — text slots", () => {
   it("save() persists a new text slot as a 'text' chart and references it in slots", async () => {
     useDashboardEditStore.setState({
       layout: [
-        { i: "item-0", x: 0, y: 0, w: 1, h: 1 },
-        { i: "item-1", x: 0, y: 1, w: 1, h: 1 },
+        { i: "item-0", x: 0, y: 0, w: 4, h: 1 },
+        { i: "item-1", x: 0, y: 1, w: 4, h: 1 },
       ],
       charts: { "item-0": { id: "chart-9", name: "c", description: "" } },
       texts: { "item-1": { content: "# Ciao" } },
@@ -75,7 +75,7 @@ describe("dashboard-edit store — text slots", () => {
 
   it("save() updates an existing text chart instead of creating a new one", async () => {
     useDashboardEditStore.setState({
-      layout: [{ i: "item-0", x: 0, y: 0, w: 1, h: 1 }],
+      layout: [{ i: "item-0", x: 0, y: 0, w: 4, h: 1 }],
       texts: { "item-0": { chartId: "text-chart-7", content: "aggiornato" } },
     });
 
@@ -89,7 +89,7 @@ describe("dashboard-edit store — text slots", () => {
 
   it("deleteItem on a saved text slot defers chart deletion to save()", async () => {
     useDashboardEditStore.setState({
-      layout: [{ i: "item-0", x: 0, y: 0, w: 1, h: 1 }],
+      layout: [{ i: "item-0", x: 0, y: 0, w: 4, h: 1 }],
       texts: { "item-0": { chartId: "text-chart-7", content: "x" } },
     });
 

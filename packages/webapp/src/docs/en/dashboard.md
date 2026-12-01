@@ -13,7 +13,7 @@ The dashboard is very effective when you need to collect several charts and diff
 
 ## How the grid is organised
 
-- Each slot has a width of **1/3, 2/3 or full** and a height in rows;
+- The grid has **12 columns**: each slot can be 1 to 12 columns wide (6 = half, 4 = a third, 3 = a quarter) and 1 to 4 rows high. Two 6-column slots put two charts side by side;
 - Drag the slots by their handle to reorder them, resize them from the bottom-right corner;
 - On small screens the slots automatically stack at full width.
 

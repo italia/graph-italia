@@ -3,6 +3,12 @@ import { Responsive, WidthProvider } from "react-grid-layout/legacy";
 import type { FieldDataType, InfosType } from "../types";
 import RenderChart from "./RenderChart";
 import ChartWrapper from "./chartwrapper/ChartWrapper";
+import {
+  ALL_COLS,
+  BREAKPOINTS,
+  buildResponsiveLayouts as buildLayouts,
+  type LayoutItem,
+} from "../lib/dashboardSpans";
 import type { ChartWrapperProps } from "./chartwrapper/ChartWrapper";
 import { isWrappable } from "../lib/utils";
 import { shouldWrap, wrapperInfo } from "../lib/wrapperSettings";
@@ -19,7 +25,7 @@ export interface DashboardSlot {
     i: string;
     x: number;
     y: number;
-    /** Span bucket: 1 = narrow (~1/3), 2 = medium (~2/3), 3 = full width */
+    /** Width in columns out of 12 (1–12): 6 = half, 4 = a third, 12 = full width */
     w: number;
     /** Row height multiplier */
     h: number;
@@ -88,62 +94,10 @@ export interface RenderDashboardProps {
 }
 
 // ── Grid config ───────────────────────────────────────────────────────────────
+// 12 columns, slot widths in columns, breakpoints on the container width:
+// see lib/dashboardSpans.
 
-const TOTAL_COLS = 12;
-const ALL_COLS = { lg: 12, md: 12, sm: 12, xs: 12, xxs: 12 };
-const BREAKPOINTS = { lg: 1200, md: 768, sm: 480, xs: 320, xxs: 0 };
-
-const SPAN_UNITS: Record<string, number[]> = {
-  lg: [4, 8, 12],
-  md: [6, 12, 12],
-  sm: [12, 12, 12],
-  xs: [12, 12, 12],
-  xxs: [12, 12, 12],
-};
-
-function toGridW(span: number, bp: string): number {
-  return (SPAN_UNITS[bp] ?? SPAN_UNITS.sm)[Math.min(span, 3) - 1] ?? TOTAL_COLS;
-}
-
-type TLayoutItem = { i: string; x: number; y: number; w: number; h: number };
-
-function buildLayouts(items: TLayoutItem[]) {
-  const lgRgl = items.map((item) => ({
-    i: item.i,
-    x: item.x,
-    y: item.y,
-    w: toGridW(item.w, "lg"),
-    h: item.h,
-  }));
-
-  function packBp(bp: string) {
-    const sorted = [...items].sort((a, b) =>
-      a.y !== b.y ? a.y - b.y : a.x - b.x
-    );
-    let x = 0, y = 0, rowMaxH = 1;
-    return sorted.map((item) => {
-      const w = toGridW(item.w, bp);
-      if (x + w > TOTAL_COLS) {
-        x = 0;
-        y += rowMaxH;
-        rowMaxH = item.h;
-      } else {
-        rowMaxH = Math.max(rowMaxH, item.h);
-      }
-      const out = { i: item.i, x, y, w, h: item.h };
-      x += w;
-      return out;
-    });
-  }
-
-  return {
-    lg: lgRgl,
-    md: packBp("md"),
-    sm: packBp("sm"),
-    xs: packBp("xs"),
-    xxs: packBp("xxs"),
-  };
-}
+type TLayoutItem = LayoutItem;
 
 const ResponsiveGrid = WidthProvider(Responsive);
 

@@ -1,6 +1,9 @@
 import { create } from 'zustand';
 import { deleteChart, findDashboardById, isPublishingEnabled, updateDashboard, updateSlots, upsertChart, type DashboardDetail } from '../api.ts';
 
+// New slots take a third of the 12-column grid (lib/dashboardSpans).
+const DEFAULT_SLOT_COLS = 4;
+
 type TChartRef = { id: string };
 type TItem = `item-${number}`;
 
@@ -121,7 +124,7 @@ const useDashboardEditStore = create<DashboardEditState>()((set, get) => ({
     const yMax = layout.reduce((acc, cur) => (cur.y > acc ? cur.y : acc), 0);
     const generator = itemGenerator(layout);
     const i = generator.next().value;
-    const l = { i, x: xMax, y: yMax, w: 1, h: 1 };
+    const l = { i, x: xMax, y: yMax, w: DEFAULT_SLOT_COLS, h: 1 };
     const newLayout = [...layout, l] as typeof layout;
     set({
       show: true,
@@ -135,7 +138,7 @@ const useDashboardEditStore = create<DashboardEditState>()((set, get) => ({
     const generator = itemGenerator(layout);
     const i = generator.next().value;
     set({
-      layout: [...layout, { i, x: 0, y: yMax, w: 1, h: 1 }],
+      layout: [...layout, { i, x: 0, y: yMax, w: DEFAULT_SLOT_COLS, h: 1 }],
       texts: { ...texts, [i]: { content: '' } },
     });
   },
