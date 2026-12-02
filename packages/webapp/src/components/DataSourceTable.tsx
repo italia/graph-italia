@@ -24,12 +24,15 @@ registerDarkTheme();
 type DataSourceTableProps = {
   list: DatasourceItem[];
   handleDelete: (id: string) => void;
+  /** False for items this user may not delete (lib/itemPermissions). Default: every item. */
+  canDelete?: (item: { createdById?: string | null; chart?: string | null }) => boolean;
   handleEdit: (item: DatasourceItem) => void;
 };
 
 export default function DataSourceTable({
   list,
   handleDelete,
+  canDelete = () => true,
   handleEdit,
 }: DataSourceTableProps) {
   const { t } = useTranslation("components", {
@@ -156,9 +159,12 @@ export default function DataSourceTable({
           <button
             type="button"
             aria-label={t("actions.delete", { defaultValue: "Delete" })}
-            title={t("actions.delete", { defaultValue: "Delete" })}
-            className="btn btn-ghost btn-xs btn-square"
-            onClick={() => handleDelete(row.id)}
+            title={canDelete(row as never) ? t("actions.delete", { defaultValue: "Delete" }) : t("actions.deleteNotAllowed", { defaultValue: "Solo chi l'ha creato o il proprietario del progetto può eliminarlo" })}
+            aria-disabled={!canDelete(row as never)}
+            className={`btn btn-ghost btn-xs btn-square ${canDelete(row as never) ? "" : "opacity-40 cursor-not-allowed"}`}
+            onClick={() => {
+              if (canDelete(row as never)) handleDelete(row.id);
+            }}
           >
             <FaTrashCan fill={actionColor} size={actionSize} aria-hidden="true" />
           </button>

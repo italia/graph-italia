@@ -805,7 +805,8 @@
                 }
             },
             "actions": {
-                "duplicate": "Duplicate"
+                "duplicate": "Duplicate",
+                "deleteNotAllowed": "Only its author or the project owner can delete it"
             }
         },
         "shareInfoDialog": {
@@ -867,7 +868,8 @@
             },
             "actions": {
                 "edit": "Edit",
-                "delete": "Delete"
+                "delete": "Delete",
+                "deleteNotAllowed": "Only its author or the project owner can delete it"
             },
             "pagination": {
                 "rowsPerPage": "Rows per page:",
@@ -901,7 +903,8 @@
                 }
             },
             "actions": {
-                "duplicate": "Duplicate"
+                "duplicate": "Duplicate",
+                "deleteNotAllowed": "Only its author or the project owner can delete it"
             }
         },
         "dataMngTable": {

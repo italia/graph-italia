@@ -33,6 +33,7 @@ export type ChartMinAggregateOutputType = {
   remoteUrl: string | null
   isRemote: boolean | null
   projectId: string | null
+  createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +47,7 @@ export type ChartMaxAggregateOutputType = {
   remoteUrl: string | null
   isRemote: boolean | null
   projectId: string | null
+  createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -63,6 +65,7 @@ export type ChartCountAggregateOutputType = {
   remoteUrl: number
   isRemote: number
   projectId: number
+  createdById: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,6 +81,7 @@ export type ChartMinAggregateInputType = {
   remoteUrl?: true
   isRemote?: true
   projectId?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -91,6 +95,7 @@ export type ChartMaxAggregateInputType = {
   remoteUrl?: true
   isRemote?: true
   projectId?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -108,6 +113,7 @@ export type ChartCountAggregateInputType = {
   remoteUrl?: true
   isRemote?: true
   projectId?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -198,6 +204,7 @@ export type ChartGroupByOutputType = {
   remoteUrl: string | null
   isRemote: boolean
   projectId: string
+  createdById: string | null
   createdAt: Date
   updatedAt: Date
   _count: ChartCountAggregateOutputType | null
@@ -236,9 +243,11 @@ export type ChartWhereInput = {
   remoteUrl?: Prisma.StringNullableFilter<"Chart"> | string | null
   isRemote?: Prisma.BoolFilter<"Chart"> | boolean
   projectId?: Prisma.StringFilter<"Chart"> | string
+  createdById?: Prisma.StringNullableFilter<"Chart"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Chart"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Chart"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   slot?: Prisma.SlotListRelationFilter
   sourceLink?: Prisma.SourceLinkListRelationFilter
 }
@@ -256,9 +265,11 @@ export type ChartOrderByWithRelationInput = {
   remoteUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   project?: Prisma.ProjectOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
   slot?: Prisma.SlotOrderByRelationAggregateInput
   sourceLink?: Prisma.SourceLinkOrderByRelationAggregateInput
 }
@@ -279,9 +290,11 @@ export type ChartWhereUniqueInput = Prisma.AtLeast<{
   remoteUrl?: Prisma.StringNullableFilter<"Chart"> | string | null
   isRemote?: Prisma.BoolFilter<"Chart"> | boolean
   projectId?: Prisma.StringFilter<"Chart"> | string
+  createdById?: Prisma.StringNullableFilter<"Chart"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Chart"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Chart"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   slot?: Prisma.SlotListRelationFilter
   sourceLink?: Prisma.SourceLinkListRelationFilter
 }, "id">
@@ -299,6 +312,7 @@ export type ChartOrderByWithAggregationInput = {
   remoteUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ChartCountOrderByAggregateInput
@@ -322,6 +336,7 @@ export type ChartScalarWhereWithAggregatesInput = {
   remoteUrl?: Prisma.StringNullableWithAggregatesFilter<"Chart"> | string | null
   isRemote?: Prisma.BoolWithAggregatesFilter<"Chart"> | boolean
   projectId?: Prisma.StringWithAggregatesFilter<"Chart"> | string
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"Chart"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Chart"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Chart"> | Date | string
 }
@@ -341,6 +356,7 @@ export type ChartCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutChartInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedChartsInput
   slot?: Prisma.SlotCreateNestedManyWithoutChartInput
   sourceLink?: Prisma.SourceLinkCreateNestedManyWithoutChartInput
 }
@@ -358,6 +374,7 @@ export type ChartUncheckedCreateInput = {
   remoteUrl?: string | null
   isRemote?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   slot?: Prisma.SlotUncheckedCreateNestedManyWithoutChartInput
@@ -379,6 +396,7 @@ export type ChartUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutChartNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedChartsNestedInput
   slot?: Prisma.SlotUpdateManyWithoutChartNestedInput
   sourceLink?: Prisma.SourceLinkUpdateManyWithoutChartNestedInput
 }
@@ -396,6 +414,7 @@ export type ChartUncheckedUpdateInput = {
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   slot?: Prisma.SlotUncheckedUpdateManyWithoutChartNestedInput
@@ -415,6 +434,7 @@ export type ChartCreateManyInput = {
   remoteUrl?: string | null
   isRemote?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -448,6 +468,7 @@ export type ChartUncheckedUpdateManyInput = {
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -475,6 +496,7 @@ export type ChartCountOrderByAggregateInput = {
   remoteUrl?: Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -488,6 +510,7 @@ export type ChartMaxOrderByAggregateInput = {
   remoteUrl?: Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -501,6 +524,7 @@ export type ChartMinOrderByAggregateInput = {
   remoteUrl?: Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -552,6 +576,48 @@ export type ChartUncheckedUpdateManyWithoutProjectNestedInput = {
   deleteMany?: Prisma.ChartScalarWhereInput | Prisma.ChartScalarWhereInput[]
 }
 
+export type ChartCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.ChartCreateWithoutCreatedByInput, Prisma.ChartUncheckedCreateWithoutCreatedByInput> | Prisma.ChartCreateWithoutCreatedByInput[] | Prisma.ChartUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ChartCreateOrConnectWithoutCreatedByInput | Prisma.ChartCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.ChartCreateManyCreatedByInputEnvelope
+  connect?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+}
+
+export type ChartUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.ChartCreateWithoutCreatedByInput, Prisma.ChartUncheckedCreateWithoutCreatedByInput> | Prisma.ChartCreateWithoutCreatedByInput[] | Prisma.ChartUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ChartCreateOrConnectWithoutCreatedByInput | Prisma.ChartCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.ChartCreateManyCreatedByInputEnvelope
+  connect?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+}
+
+export type ChartUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ChartCreateWithoutCreatedByInput, Prisma.ChartUncheckedCreateWithoutCreatedByInput> | Prisma.ChartCreateWithoutCreatedByInput[] | Prisma.ChartUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ChartCreateOrConnectWithoutCreatedByInput | Prisma.ChartCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.ChartUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.ChartUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.ChartCreateManyCreatedByInputEnvelope
+  set?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+  disconnect?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+  delete?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+  connect?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+  update?: Prisma.ChartUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.ChartUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.ChartUpdateManyWithWhereWithoutCreatedByInput | Prisma.ChartUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.ChartScalarWhereInput | Prisma.ChartScalarWhereInput[]
+}
+
+export type ChartUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ChartCreateWithoutCreatedByInput, Prisma.ChartUncheckedCreateWithoutCreatedByInput> | Prisma.ChartCreateWithoutCreatedByInput[] | Prisma.ChartUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ChartCreateOrConnectWithoutCreatedByInput | Prisma.ChartCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.ChartUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.ChartUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.ChartCreateManyCreatedByInputEnvelope
+  set?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+  disconnect?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+  delete?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+  connect?: Prisma.ChartWhereUniqueInput | Prisma.ChartWhereUniqueInput[]
+  update?: Prisma.ChartUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.ChartUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.ChartUpdateManyWithWhereWithoutCreatedByInput | Prisma.ChartUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.ChartScalarWhereInput | Prisma.ChartScalarWhereInput[]
+}
+
 export type ChartCreateNestedOneWithoutSourceLinkInput = {
   create?: Prisma.XOR<Prisma.ChartCreateWithoutSourceLinkInput, Prisma.ChartUncheckedCreateWithoutSourceLinkInput>
   connectOrCreate?: Prisma.ChartCreateOrConnectWithoutSourceLinkInput
@@ -594,6 +660,7 @@ export type ChartCreateWithoutProjectInput = {
   isRemote?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedChartsInput
   slot?: Prisma.SlotCreateNestedManyWithoutChartInput
   sourceLink?: Prisma.SourceLinkCreateNestedManyWithoutChartInput
 }
@@ -610,6 +677,7 @@ export type ChartUncheckedCreateWithoutProjectInput = {
   publish?: boolean
   remoteUrl?: string | null
   isRemote?: boolean
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   slot?: Prisma.SlotUncheckedCreateNestedManyWithoutChartInput
@@ -658,8 +726,73 @@ export type ChartScalarWhereInput = {
   remoteUrl?: Prisma.StringNullableFilter<"Chart"> | string | null
   isRemote?: Prisma.BoolFilter<"Chart"> | boolean
   projectId?: Prisma.StringFilter<"Chart"> | string
+  createdById?: Prisma.StringNullableFilter<"Chart"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Chart"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Chart"> | Date | string
+}
+
+export type ChartCreateWithoutCreatedByInput = {
+  id?: string
+  name?: string | null
+  description?: string | null
+  chart: string
+  config?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  dataSource?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  wrapper?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: boolean
+  remoteUrl?: string | null
+  isRemote?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  project: Prisma.ProjectCreateNestedOneWithoutChartInput
+  slot?: Prisma.SlotCreateNestedManyWithoutChartInput
+  sourceLink?: Prisma.SourceLinkCreateNestedManyWithoutChartInput
+}
+
+export type ChartUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  name?: string | null
+  description?: string | null
+  chart: string
+  config?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  dataSource?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  wrapper?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: boolean
+  remoteUrl?: string | null
+  isRemote?: boolean
+  projectId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  slot?: Prisma.SlotUncheckedCreateNestedManyWithoutChartInput
+  sourceLink?: Prisma.SourceLinkUncheckedCreateNestedManyWithoutChartInput
+}
+
+export type ChartCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.ChartWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChartCreateWithoutCreatedByInput, Prisma.ChartUncheckedCreateWithoutCreatedByInput>
+}
+
+export type ChartCreateManyCreatedByInputEnvelope = {
+  data: Prisma.ChartCreateManyCreatedByInput | Prisma.ChartCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChartUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ChartWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChartUpdateWithoutCreatedByInput, Prisma.ChartUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.ChartCreateWithoutCreatedByInput, Prisma.ChartUncheckedCreateWithoutCreatedByInput>
+}
+
+export type ChartUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ChartWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChartUpdateWithoutCreatedByInput, Prisma.ChartUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type ChartUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.ChartScalarWhereInput
+  data: Prisma.XOR<Prisma.ChartUpdateManyMutationInput, Prisma.ChartUncheckedUpdateManyWithoutCreatedByInput>
 }
 
 export type ChartCreateWithoutSourceLinkInput = {
@@ -677,6 +810,7 @@ export type ChartCreateWithoutSourceLinkInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutChartInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedChartsInput
   slot?: Prisma.SlotCreateNestedManyWithoutChartInput
 }
 
@@ -693,6 +827,7 @@ export type ChartUncheckedCreateWithoutSourceLinkInput = {
   remoteUrl?: string | null
   isRemote?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   slot?: Prisma.SlotUncheckedCreateNestedManyWithoutChartInput
@@ -729,6 +864,7 @@ export type ChartUpdateWithoutSourceLinkInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutChartNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedChartsNestedInput
   slot?: Prisma.SlotUpdateManyWithoutChartNestedInput
 }
 
@@ -745,6 +881,7 @@ export type ChartUncheckedUpdateWithoutSourceLinkInput = {
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   slot?: Prisma.SlotUncheckedUpdateManyWithoutChartNestedInput
@@ -765,6 +902,7 @@ export type ChartCreateWithoutSlotInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutChartInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedChartsInput
   sourceLink?: Prisma.SourceLinkCreateNestedManyWithoutChartInput
 }
 
@@ -781,6 +919,7 @@ export type ChartUncheckedCreateWithoutSlotInput = {
   remoteUrl?: string | null
   isRemote?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sourceLink?: Prisma.SourceLinkUncheckedCreateNestedManyWithoutChartInput
@@ -817,6 +956,7 @@ export type ChartUpdateWithoutSlotInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutChartNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedChartsNestedInput
   sourceLink?: Prisma.SourceLinkUpdateManyWithoutChartNestedInput
 }
 
@@ -833,6 +973,7 @@ export type ChartUncheckedUpdateWithoutSlotInput = {
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sourceLink?: Prisma.SourceLinkUncheckedUpdateManyWithoutChartNestedInput
@@ -850,6 +991,7 @@ export type ChartCreateManyProjectInput = {
   publish?: boolean
   remoteUrl?: string | null
   isRemote?: boolean
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -868,6 +1010,7 @@ export type ChartUpdateWithoutProjectInput = {
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedChartsNestedInput
   slot?: Prisma.SlotUpdateManyWithoutChartNestedInput
   sourceLink?: Prisma.SourceLinkUpdateManyWithoutChartNestedInput
 }
@@ -884,6 +1027,7 @@ export type ChartUncheckedUpdateWithoutProjectInput = {
   publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   slot?: Prisma.SlotUncheckedUpdateManyWithoutChartNestedInput
@@ -902,6 +1046,79 @@ export type ChartUncheckedUpdateManyWithoutProjectInput = {
   publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ChartCreateManyCreatedByInput = {
+  id?: string
+  name?: string | null
+  description?: string | null
+  chart: string
+  config?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  dataSource?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  wrapper?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: boolean
+  remoteUrl?: string | null
+  isRemote?: boolean
+  projectId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ChartUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chart?: Prisma.StringFieldUpdateOperationsInput | string
+  config?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  dataSource?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  wrapper?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  project?: Prisma.ProjectUpdateOneRequiredWithoutChartNestedInput
+  slot?: Prisma.SlotUpdateManyWithoutChartNestedInput
+  sourceLink?: Prisma.SourceLinkUpdateManyWithoutChartNestedInput
+}
+
+export type ChartUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chart?: Prisma.StringFieldUpdateOperationsInput | string
+  config?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  dataSource?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  wrapper?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  slot?: Prisma.SlotUncheckedUpdateManyWithoutChartNestedInput
+  sourceLink?: Prisma.SourceLinkUncheckedUpdateManyWithoutChartNestedInput
+}
+
+export type ChartUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chart?: Prisma.StringFieldUpdateOperationsInput | string
+  config?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  dataSource?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  wrapper?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -959,9 +1176,11 @@ export type ChartSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   remoteUrl?: boolean
   isRemote?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Chart$createdByArgs<ExtArgs>
   slot?: boolean | Prisma.Chart$slotArgs<ExtArgs>
   sourceLink?: boolean | Prisma.Chart$sourceLinkArgs<ExtArgs>
   _count?: boolean | Prisma.ChartCountOutputTypeDefaultArgs<ExtArgs>
@@ -980,9 +1199,11 @@ export type ChartSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   remoteUrl?: boolean
   isRemote?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Chart$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["chart"]>
 
 export type ChartSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -998,9 +1219,11 @@ export type ChartSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   remoteUrl?: boolean
   isRemote?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Chart$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["chart"]>
 
 export type ChartSelectScalar = {
@@ -1016,28 +1239,33 @@ export type ChartSelectScalar = {
   remoteUrl?: boolean
   isRemote?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ChartOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "chart" | "config" | "data" | "dataSource" | "wrapper" | "publish" | "remoteUrl" | "isRemote" | "projectId" | "createdAt" | "updatedAt", ExtArgs["result"]["chart"]>
+export type ChartOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "chart" | "config" | "data" | "dataSource" | "wrapper" | "publish" | "remoteUrl" | "isRemote" | "projectId" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["chart"]>
 export type ChartInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Chart$createdByArgs<ExtArgs>
   slot?: boolean | Prisma.Chart$slotArgs<ExtArgs>
   sourceLink?: boolean | Prisma.Chart$sourceLinkArgs<ExtArgs>
   _count?: boolean | Prisma.ChartCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ChartIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Chart$createdByArgs<ExtArgs>
 }
 export type ChartIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Chart$createdByArgs<ExtArgs>
 }
 
 export type $ChartPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Chart"
   objects: {
     project: Prisma.$ProjectPayload<ExtArgs>
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
     slot: Prisma.$SlotPayload<ExtArgs>[]
     sourceLink: Prisma.$SourceLinkPayload<ExtArgs>[]
   }
@@ -1054,6 +1282,7 @@ export type $ChartPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     remoteUrl: string | null
     isRemote: boolean
     projectId: string
+    createdById: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["chart"]>
@@ -1451,6 +1680,7 @@ readonly fields: ChartFieldRefs;
 export interface Prisma__ChartClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   project<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.Chart$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chart$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   slot<T extends Prisma.Chart$slotArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chart$slotArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sourceLink<T extends Prisma.Chart$sourceLinkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chart$sourceLinkArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SourceLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1494,6 +1724,7 @@ export interface ChartFieldRefs {
   readonly remoteUrl: Prisma.FieldRef<"Chart", 'String'>
   readonly isRemote: Prisma.FieldRef<"Chart", 'Boolean'>
   readonly projectId: Prisma.FieldRef<"Chart", 'String'>
+  readonly createdById: Prisma.FieldRef<"Chart", 'String'>
   readonly createdAt: Prisma.FieldRef<"Chart", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Chart", 'DateTime'>
 }
@@ -1889,6 +2120,25 @@ export type ChartDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Charts to delete.
    */
   limit?: number
+}
+
+/**
+ * Chart.createdBy
+ */
+export type Chart$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

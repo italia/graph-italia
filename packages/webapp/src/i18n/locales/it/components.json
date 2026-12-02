@@ -805,7 +805,8 @@
                 }
             },
             "actions": {
-                "duplicate": "Duplica"
+                "duplicate": "Duplica",
+                "deleteNotAllowed": "Solo chi l'ha creato o il proprietario del progetto può eliminarlo"
             }
         },
         "shareInfoDialog": {
@@ -867,7 +868,8 @@
             },
             "actions": {
                 "edit": "Modifica",
-                "delete": "Elimina"
+                "delete": "Elimina",
+                "deleteNotAllowed": "Solo chi l'ha creato o il proprietario del progetto può eliminarlo"
             },
             "pagination": {
                 "rowsPerPage": "Righe per pagina:",
@@ -901,7 +903,8 @@
                 }
             },
             "actions": {
-                "duplicate": "Duplica"
+                "duplicate": "Duplica",
+                "deleteNotAllowed": "Solo chi l'ha creato o il proprietario del progetto può eliminarlo"
             }
         },
         "dataMngTable": {

@@ -71,11 +71,17 @@ mock.module("../lib/db/apiKeyDb", () => ({
 	createApiLog: mock(async () => undefined),
 }));
 
+const canUserDeleteItemMock = mock(async (userId: string, projectId: string, _createdById?: string | null) =>
+	userId === USER_ID && projectId === PROJECT_ID,
+);
+
 mock.module("../lib/db/projectDb", () => ({
 	getDefaultProjectId: mock(async (userId: string) => userId === USER_ID ? PROJECT_ID : null),
 	canUserModifyProject: mock(async (userId: string, projectId: string) =>
 		userId === USER_ID && projectId === PROJECT_ID,
 	),
+	// USER_ID owns PROJECT_ID in this suite, so it may delete any of its items.
+	canUserDeleteItem: canUserDeleteItemMock,
 }));
 
 const duplicateChartMock = mock(async (id: string, opts: { name: string; publish: boolean }) =>
@@ -449,6 +455,7 @@ describe("POST /charts/:id/duplicate", () => {
 		expect(duplicateChartMock).toHaveBeenCalledWith(CHART_ID, {
 			name: "Test Chart copy 2026-11-23 16:10:05",
 			publish: false,
+			createdById: USER_ID, // the copy belongs to who made it
 		});
 	});
 
@@ -482,5 +489,19 @@ describe("POST /charts/:id/duplicate", () => {
 			...withJson(userHeaders(), {}),
 		});
 		expect(res.status).toBe(404);
+	});
+});
+
+describe("DELETE — only the author or the project owner", () => {
+	test("a member who is neither the author nor the owner → 403", async () => {
+		canUserDeleteItemMock.mockImplementationOnce(async () => false);
+		const res = await app.request(`/charts/${CHART_ID}`, { method: "DELETE", headers: userHeaders() });
+		expect(res.status).toBe(403);
+	});
+
+	test("the decision gets the item's author", async () => {
+		canUserDeleteItemMock.mockClear();
+		await app.request(`/charts/${CHART_ID}`, { method: "DELETE", headers: userHeaders() });
+		expect(canUserDeleteItemMock).toHaveBeenCalledWith(USER_ID, PROJECT_ID, undefined);
 	});
 });

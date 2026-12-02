@@ -74,3 +74,25 @@ export async function canUserModifyProject(
   return !!project;
 }
 
+
+/**
+ * Returns true if the user can delete an item (chart, dashboard, data source)
+ * of a project: its author (createdById) or the project owner. Members who
+ * reach the project through an organization (or as direct members) can edit
+ * its items but not delete what others created. Items with no known author
+ * (created before authors were recorded, or through an API key) can be
+ * deleted by the project owner only.
+ */
+export async function canUserDeleteItem(
+  userId: string,
+  projectId: string,
+  createdById: string | null | undefined,
+): Promise<boolean> {
+  if (!(await canUserModifyProject(userId, projectId))) return false;
+  if (createdById && createdById === userId) return true;
+  const project = await prisma.project.findUnique({
+    where: { id: projectId },
+    select: { ownerId: true },
+  });
+  return project?.ownerId === userId;
+}

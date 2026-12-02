@@ -32,6 +32,7 @@ export type DashboardMinAggregateOutputType = {
   wrapCharts: boolean | null
   singleColumn: boolean | null
   projectId: string | null
+  createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +45,7 @@ export type DashboardMaxAggregateOutputType = {
   wrapCharts: boolean | null
   singleColumn: boolean | null
   projectId: string | null
+  createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +58,7 @@ export type DashboardCountAggregateOutputType = {
   wrapCharts: number
   singleColumn: number
   projectId: number
+  createdById: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -70,6 +73,7 @@ export type DashboardMinAggregateInputType = {
   wrapCharts?: true
   singleColumn?: true
   projectId?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +86,7 @@ export type DashboardMaxAggregateInputType = {
   wrapCharts?: true
   singleColumn?: true
   projectId?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -94,6 +99,7 @@ export type DashboardCountAggregateInputType = {
   wrapCharts?: true
   singleColumn?: true
   projectId?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -179,6 +185,7 @@ export type DashboardGroupByOutputType = {
   wrapCharts: boolean
   singleColumn: boolean
   projectId: string
+  createdById: string | null
   createdAt: Date
   updatedAt: Date
   _count: DashboardCountAggregateOutputType | null
@@ -212,9 +219,11 @@ export type DashboardWhereInput = {
   wrapCharts?: Prisma.BoolFilter<"Dashboard"> | boolean
   singleColumn?: Prisma.BoolFilter<"Dashboard"> | boolean
   projectId?: Prisma.StringFilter<"Dashboard"> | string
+  createdById?: Prisma.StringNullableFilter<"Dashboard"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Dashboard"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Dashboard"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   slots?: Prisma.SlotListRelationFilter
 }
 
@@ -226,9 +235,11 @@ export type DashboardOrderByWithRelationInput = {
   wrapCharts?: Prisma.SortOrder
   singleColumn?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   project?: Prisma.ProjectOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
   slots?: Prisma.SlotOrderByRelationAggregateInput
 }
 
@@ -243,9 +254,11 @@ export type DashboardWhereUniqueInput = Prisma.AtLeast<{
   wrapCharts?: Prisma.BoolFilter<"Dashboard"> | boolean
   singleColumn?: Prisma.BoolFilter<"Dashboard"> | boolean
   projectId?: Prisma.StringFilter<"Dashboard"> | string
+  createdById?: Prisma.StringNullableFilter<"Dashboard"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Dashboard"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Dashboard"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   slots?: Prisma.SlotListRelationFilter
 }, "id">
 
@@ -257,6 +270,7 @@ export type DashboardOrderByWithAggregationInput = {
   wrapCharts?: Prisma.SortOrder
   singleColumn?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.DashboardCountOrderByAggregateInput
@@ -275,6 +289,7 @@ export type DashboardScalarWhereWithAggregatesInput = {
   wrapCharts?: Prisma.BoolWithAggregatesFilter<"Dashboard"> | boolean
   singleColumn?: Prisma.BoolWithAggregatesFilter<"Dashboard"> | boolean
   projectId?: Prisma.StringWithAggregatesFilter<"Dashboard"> | string
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"Dashboard"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Dashboard"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Dashboard"> | Date | string
 }
@@ -289,6 +304,7 @@ export type DashboardCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutDashboardInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDashboardsInput
   slots?: Prisma.SlotCreateNestedManyWithoutDashboardInput
 }
 
@@ -300,6 +316,7 @@ export type DashboardUncheckedCreateInput = {
   wrapCharts?: boolean
   singleColumn?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutDashboardInput
@@ -315,6 +332,7 @@ export type DashboardUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutDashboardNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedDashboardsNestedInput
   slots?: Prisma.SlotUpdateManyWithoutDashboardNestedInput
 }
 
@@ -326,6 +344,7 @@ export type DashboardUncheckedUpdateInput = {
   wrapCharts?: Prisma.BoolFieldUpdateOperationsInput | boolean
   singleColumn?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   slots?: Prisma.SlotUncheckedUpdateManyWithoutDashboardNestedInput
@@ -339,6 +358,7 @@ export type DashboardCreateManyInput = {
   wrapCharts?: boolean
   singleColumn?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -362,6 +382,7 @@ export type DashboardUncheckedUpdateManyInput = {
   wrapCharts?: Prisma.BoolFieldUpdateOperationsInput | boolean
   singleColumn?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -384,6 +405,7 @@ export type DashboardCountOrderByAggregateInput = {
   wrapCharts?: Prisma.SortOrder
   singleColumn?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -396,6 +418,7 @@ export type DashboardMaxOrderByAggregateInput = {
   wrapCharts?: Prisma.SortOrder
   singleColumn?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -408,6 +431,7 @@ export type DashboardMinOrderByAggregateInput = {
   wrapCharts?: Prisma.SortOrder
   singleColumn?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -459,6 +483,48 @@ export type DashboardUncheckedUpdateManyWithoutProjectNestedInput = {
   deleteMany?: Prisma.DashboardScalarWhereInput | Prisma.DashboardScalarWhereInput[]
 }
 
+export type DashboardCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.DashboardCreateWithoutCreatedByInput, Prisma.DashboardUncheckedCreateWithoutCreatedByInput> | Prisma.DashboardCreateWithoutCreatedByInput[] | Prisma.DashboardUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.DashboardCreateOrConnectWithoutCreatedByInput | Prisma.DashboardCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.DashboardCreateManyCreatedByInputEnvelope
+  connect?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+}
+
+export type DashboardUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.DashboardCreateWithoutCreatedByInput, Prisma.DashboardUncheckedCreateWithoutCreatedByInput> | Prisma.DashboardCreateWithoutCreatedByInput[] | Prisma.DashboardUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.DashboardCreateOrConnectWithoutCreatedByInput | Prisma.DashboardCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.DashboardCreateManyCreatedByInputEnvelope
+  connect?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+}
+
+export type DashboardUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.DashboardCreateWithoutCreatedByInput, Prisma.DashboardUncheckedCreateWithoutCreatedByInput> | Prisma.DashboardCreateWithoutCreatedByInput[] | Prisma.DashboardUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.DashboardCreateOrConnectWithoutCreatedByInput | Prisma.DashboardCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.DashboardUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.DashboardUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.DashboardCreateManyCreatedByInputEnvelope
+  set?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+  disconnect?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+  delete?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+  connect?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+  update?: Prisma.DashboardUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.DashboardUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.DashboardUpdateManyWithWhereWithoutCreatedByInput | Prisma.DashboardUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.DashboardScalarWhereInput | Prisma.DashboardScalarWhereInput[]
+}
+
+export type DashboardUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.DashboardCreateWithoutCreatedByInput, Prisma.DashboardUncheckedCreateWithoutCreatedByInput> | Prisma.DashboardCreateWithoutCreatedByInput[] | Prisma.DashboardUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.DashboardCreateOrConnectWithoutCreatedByInput | Prisma.DashboardCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.DashboardUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.DashboardUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.DashboardCreateManyCreatedByInputEnvelope
+  set?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+  disconnect?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+  delete?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+  connect?: Prisma.DashboardWhereUniqueInput | Prisma.DashboardWhereUniqueInput[]
+  update?: Prisma.DashboardUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.DashboardUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.DashboardUpdateManyWithWhereWithoutCreatedByInput | Prisma.DashboardUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.DashboardScalarWhereInput | Prisma.DashboardScalarWhereInput[]
+}
+
 export type DashboardCreateNestedOneWithoutSlotsInput = {
   create?: Prisma.XOR<Prisma.DashboardCreateWithoutSlotsInput, Prisma.DashboardUncheckedCreateWithoutSlotsInput>
   connectOrCreate?: Prisma.DashboardCreateOrConnectWithoutSlotsInput
@@ -482,6 +548,7 @@ export type DashboardCreateWithoutProjectInput = {
   singleColumn?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDashboardsInput
   slots?: Prisma.SlotCreateNestedManyWithoutDashboardInput
 }
 
@@ -492,6 +559,7 @@ export type DashboardUncheckedCreateWithoutProjectInput = {
   publish?: boolean
   wrapCharts?: boolean
   singleColumn?: boolean
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutDashboardInput
@@ -534,8 +602,61 @@ export type DashboardScalarWhereInput = {
   wrapCharts?: Prisma.BoolFilter<"Dashboard"> | boolean
   singleColumn?: Prisma.BoolFilter<"Dashboard"> | boolean
   projectId?: Prisma.StringFilter<"Dashboard"> | string
+  createdById?: Prisma.StringNullableFilter<"Dashboard"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Dashboard"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Dashboard"> | Date | string
+}
+
+export type DashboardCreateWithoutCreatedByInput = {
+  id?: string
+  name?: string | null
+  description?: string | null
+  publish?: boolean
+  wrapCharts?: boolean
+  singleColumn?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  project: Prisma.ProjectCreateNestedOneWithoutDashboardInput
+  slots?: Prisma.SlotCreateNestedManyWithoutDashboardInput
+}
+
+export type DashboardUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  name?: string | null
+  description?: string | null
+  publish?: boolean
+  wrapCharts?: boolean
+  singleColumn?: boolean
+  projectId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  slots?: Prisma.SlotUncheckedCreateNestedManyWithoutDashboardInput
+}
+
+export type DashboardCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.DashboardWhereUniqueInput
+  create: Prisma.XOR<Prisma.DashboardCreateWithoutCreatedByInput, Prisma.DashboardUncheckedCreateWithoutCreatedByInput>
+}
+
+export type DashboardCreateManyCreatedByInputEnvelope = {
+  data: Prisma.DashboardCreateManyCreatedByInput | Prisma.DashboardCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type DashboardUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.DashboardWhereUniqueInput
+  update: Prisma.XOR<Prisma.DashboardUpdateWithoutCreatedByInput, Prisma.DashboardUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.DashboardCreateWithoutCreatedByInput, Prisma.DashboardUncheckedCreateWithoutCreatedByInput>
+}
+
+export type DashboardUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.DashboardWhereUniqueInput
+  data: Prisma.XOR<Prisma.DashboardUpdateWithoutCreatedByInput, Prisma.DashboardUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type DashboardUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.DashboardScalarWhereInput
+  data: Prisma.XOR<Prisma.DashboardUpdateManyMutationInput, Prisma.DashboardUncheckedUpdateManyWithoutCreatedByInput>
 }
 
 export type DashboardCreateWithoutSlotsInput = {
@@ -548,6 +669,7 @@ export type DashboardCreateWithoutSlotsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutDashboardInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDashboardsInput
 }
 
 export type DashboardUncheckedCreateWithoutSlotsInput = {
@@ -558,6 +680,7 @@ export type DashboardUncheckedCreateWithoutSlotsInput = {
   wrapCharts?: boolean
   singleColumn?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -588,6 +711,7 @@ export type DashboardUpdateWithoutSlotsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutDashboardNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedDashboardsNestedInput
 }
 
 export type DashboardUncheckedUpdateWithoutSlotsInput = {
@@ -598,6 +722,7 @@ export type DashboardUncheckedUpdateWithoutSlotsInput = {
   wrapCharts?: Prisma.BoolFieldUpdateOperationsInput | boolean
   singleColumn?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -609,6 +734,7 @@ export type DashboardCreateManyProjectInput = {
   publish?: boolean
   wrapCharts?: boolean
   singleColumn?: boolean
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -622,6 +748,7 @@ export type DashboardUpdateWithoutProjectInput = {
   singleColumn?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedDashboardsNestedInput
   slots?: Prisma.SlotUpdateManyWithoutDashboardNestedInput
 }
 
@@ -632,6 +759,7 @@ export type DashboardUncheckedUpdateWithoutProjectInput = {
   publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
   wrapCharts?: Prisma.BoolFieldUpdateOperationsInput | boolean
   singleColumn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   slots?: Prisma.SlotUncheckedUpdateManyWithoutDashboardNestedInput
@@ -644,6 +772,57 @@ export type DashboardUncheckedUpdateManyWithoutProjectInput = {
   publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
   wrapCharts?: Prisma.BoolFieldUpdateOperationsInput | boolean
   singleColumn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DashboardCreateManyCreatedByInput = {
+  id?: string
+  name?: string | null
+  description?: string | null
+  publish?: boolean
+  wrapCharts?: boolean
+  singleColumn?: boolean
+  projectId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DashboardUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  wrapCharts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  singleColumn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  project?: Prisma.ProjectUpdateOneRequiredWithoutDashboardNestedInput
+  slots?: Prisma.SlotUpdateManyWithoutDashboardNestedInput
+}
+
+export type DashboardUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  wrapCharts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  singleColumn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  slots?: Prisma.SlotUncheckedUpdateManyWithoutDashboardNestedInput
+}
+
+export type DashboardUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  wrapCharts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  singleColumn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -687,9 +866,11 @@ export type DashboardSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   wrapCharts?: boolean
   singleColumn?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Dashboard$createdByArgs<ExtArgs>
   slots?: boolean | Prisma.Dashboard$slotsArgs<ExtArgs>
   _count?: boolean | Prisma.DashboardCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dashboard"]>
@@ -702,9 +883,11 @@ export type DashboardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   wrapCharts?: boolean
   singleColumn?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Dashboard$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["dashboard"]>
 
 export type DashboardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -715,9 +898,11 @@ export type DashboardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   wrapCharts?: boolean
   singleColumn?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Dashboard$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["dashboard"]>
 
 export type DashboardSelectScalar = {
@@ -728,27 +913,32 @@ export type DashboardSelectScalar = {
   wrapCharts?: boolean
   singleColumn?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DashboardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "publish" | "wrapCharts" | "singleColumn" | "projectId" | "createdAt" | "updatedAt", ExtArgs["result"]["dashboard"]>
+export type DashboardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "publish" | "wrapCharts" | "singleColumn" | "projectId" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["dashboard"]>
 export type DashboardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Dashboard$createdByArgs<ExtArgs>
   slots?: boolean | Prisma.Dashboard$slotsArgs<ExtArgs>
   _count?: boolean | Prisma.DashboardCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DashboardIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Dashboard$createdByArgs<ExtArgs>
 }
 export type DashboardIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Dashboard$createdByArgs<ExtArgs>
 }
 
 export type $DashboardPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Dashboard"
   objects: {
     project: Prisma.$ProjectPayload<ExtArgs>
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
     slots: Prisma.$SlotPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -759,6 +949,7 @@ export type $DashboardPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     wrapCharts: boolean
     singleColumn: boolean
     projectId: string
+    createdById: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["dashboard"]>
@@ -1156,6 +1347,7 @@ readonly fields: DashboardFieldRefs;
 export interface Prisma__DashboardClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   project<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.Dashboard$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Dashboard$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   slots<T extends Prisma.Dashboard$slotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Dashboard$slotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1193,6 +1385,7 @@ export interface DashboardFieldRefs {
   readonly wrapCharts: Prisma.FieldRef<"Dashboard", 'Boolean'>
   readonly singleColumn: Prisma.FieldRef<"Dashboard", 'Boolean'>
   readonly projectId: Prisma.FieldRef<"Dashboard", 'String'>
+  readonly createdById: Prisma.FieldRef<"Dashboard", 'String'>
   readonly createdAt: Prisma.FieldRef<"Dashboard", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Dashboard", 'DateTime'>
 }
@@ -1588,6 +1781,25 @@ export type DashboardDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Dashboards to delete.
    */
   limit?: number
+}
+
+/**
+ * Dashboard.createdBy
+ */
+export type Dashboard$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

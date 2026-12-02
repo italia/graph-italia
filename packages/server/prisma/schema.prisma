@@ -111,15 +111,15 @@ model Membership {
 // ─── User ───────────────────────────────────────────────────────────────────
 
 model User {
-  id       String  @id @default(cuid())
-  email    String  @unique
-  pa       String? // Pubblica Amministrazione di appartenenza, "<codice IPA>#<denominazione>" (lib/ipa.ts); required by the signup form, optional here for existing rows
+  id         String  @id @default(cuid())
+  email      String  @unique
+  pa         String? // Pubblica Amministrazione di appartenenza, "<codice IPA>#<denominazione>" (lib/ipa.ts); required by the signup form, optional here for existing rows
   // Verifica dell'appartenenza alla PA tramite Oscar (lib/oscar.ts): null = mai
   // richiesta, 0 = in attesa, 1 = appartiene, 2 = non appartiene
-  paVerified Int? @map("pa_verified")
-  password String? // null for accounts created through SPID/CIE-only signup (ENABLE_PASSWORD_AUTH=false)
-  verified Boolean @default(false)
-  role     Role    @default(USER)
+  paVerified Int?    @map("pa_verified")
+  password   String? // null for accounts created through SPID/CIE-only signup (ENABLE_PASSWORD_AUTH=false)
+  verified   Boolean @default(false)
+  role       Role    @default(USER)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -130,6 +130,12 @@ model User {
 
   codes      VerificationCode[]
   identities OidcIdentity[]
+
+  // Items this user created (see createdById): they can delete them even in a
+  // project owned by someone else and shared through an organization.
+  createdCharts      Chart[]      @relation("ChartCreator")
+  createdDashboards  Dashboard[]  @relation("DashboardCreator")
+  createdDataSources DataSource[] @relation("DataSourceCreator")
 }
 
 // SPID/CIE (OIDC) identities linked to a user, one row per `sub`: the same
@@ -209,8 +215,13 @@ model DataSource {
   remoteUrl String?
   isRemote  Boolean @default(false)
 
-  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  projectId String
+  project     Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId   String
+  // Who created the item: with the project owner, the only one who can delete
+  // it (members of a sharing organization can edit it). Null for items created
+  // before 20261202120000_item_creator, through an API key, or by a deleted user.
+  createdBy   User?   @relation("DataSourceCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdById String?
 
   createdAt  DateTime     @default(now())
   updatedAt  DateTime     @updatedAt
@@ -236,6 +247,12 @@ model Chart {
   project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
   projectId String
 
+  // Who created the item: with the project owner, the only one who can delete
+  // it (members of a sharing organization can edit it). Null for items created
+  // before 20261202120000_item_creator, through an API key, or by a deleted user.
+  createdBy   User?   @relation("ChartCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdById String?
+
   slot       Slot[]
   sourceLink SourceLink[]
 
@@ -256,13 +273,13 @@ model SourceLink {
 }
 
 model Dashboard {
-  id          String  @id @default(cuid())
-  name        String?
-  description String? @default("")
-  publish     Boolean @default(false)
+  id           String  @id @default(cuid())
+  name         String?
+  description  String? @default("")
+  publish      Boolean @default(false)
   // Show every chart of the dashboard with its ChartWrapper, using the chart's
   // own wrapper settings (Chart.wrapper) or the defaults
-  wrapCharts  Boolean @default(false)
+  wrapCharts   Boolean @default(false)
   // Every slot full width, one below the other in reading order, keeping its
   // height: for dashboards shown inside a narrow container (singleColumn prop
   // of the components library)
@@ -270,6 +287,12 @@ model Dashboard {
 
   project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
   projectId String
+
+  // Who created the item: with the project owner, the only one who can delete
+  // it (members of a sharing organization can edit it). Null for items created
+  // before 20261202120000_item_creator, through an API key, or by a deleted user.
+  createdBy   User?   @relation("DashboardCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdById String?
 
   slots Slot[]
 

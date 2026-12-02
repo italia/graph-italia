@@ -8,7 +8,7 @@ Per lavorare insieme ad altre persone sugli stessi grafici usa le **organizzazio
 2. nella scheda **Membri** clicca su **Aggiungi membro** e invita i colleghi con il loro indirizzo email, scegliendo il ruolo: **ADMIN** può gestire membri e progetti dell'organizzazione, **USER** lavora sui progetti;
 3. nella scheda **Progetti** clicca su **Trasferisci progetto** e scegli uno dei tuoi progetti personali.
 
-Da quel momento tutti i membri trovano il progetto nel selettore dell'Area Privata e ne vedono e modificano grafici, mappe, gruppi KPI, dashboard e dataset.
+Da quel momento tutti i membri trovano il progetto nel selettore dell'Area Privata e ne vedono e modificano grafici, mappe, gruppi KPI, dashboard e dataset. Ognuno elimina solo gli elementi che ha creato; il proprietario del progetto può eliminarli tutti.
 
 - Resti **proprietario** del progetto: trasferirlo all'organizzazione significa condividerlo, non cederlo;
 - puoi **revocare** l'associazione in qualsiasi momento, e il progetto torna personale;

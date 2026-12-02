@@ -74,6 +74,7 @@ mock.module("../lib/db/apiKeyDb", () => ({
 mock.module("../lib/db/projectDb", () => ({
 	getDefaultProjectId:  mock(async () => PROJECT_ID),
 	canUserModifyProject: mock(async () => true),
+	canUserDeleteItem: mock(async () => true),
 }));
 
 mock.module("../lib/db", () => ({

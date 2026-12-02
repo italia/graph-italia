@@ -253,6 +253,9 @@ export type UserWhereInput = {
   ownedProjects?: Prisma.ProjectListRelationFilter
   codes?: Prisma.VerificationCodeListRelationFilter
   identities?: Prisma.OidcIdentityListRelationFilter
+  createdCharts?: Prisma.ChartListRelationFilter
+  createdDashboards?: Prisma.DashboardListRelationFilter
+  createdDataSources?: Prisma.DataSourceListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -270,6 +273,9 @@ export type UserOrderByWithRelationInput = {
   ownedProjects?: Prisma.ProjectOrderByRelationAggregateInput
   codes?: Prisma.VerificationCodeOrderByRelationAggregateInput
   identities?: Prisma.OidcIdentityOrderByRelationAggregateInput
+  createdCharts?: Prisma.ChartOrderByRelationAggregateInput
+  createdDashboards?: Prisma.DashboardOrderByRelationAggregateInput
+  createdDataSources?: Prisma.DataSourceOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -290,6 +296,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   ownedProjects?: Prisma.ProjectListRelationFilter
   codes?: Prisma.VerificationCodeListRelationFilter
   identities?: Prisma.OidcIdentityListRelationFilter
+  createdCharts?: Prisma.ChartListRelationFilter
+  createdDashboards?: Prisma.DashboardListRelationFilter
+  createdDataSources?: Prisma.DataSourceListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -339,6 +348,9 @@ export type UserCreateInput = {
   ownedProjects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   codes?: Prisma.VerificationCodeCreateNestedManyWithoutUserInput
   identities?: Prisma.OidcIdentityCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -356,6 +368,9 @@ export type UserUncheckedCreateInput = {
   ownedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   codes?: Prisma.VerificationCodeUncheckedCreateNestedManyWithoutUserInput
   identities?: Prisma.OidcIdentityUncheckedCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUpdateInput = {
@@ -373,6 +388,9 @@ export type UserUpdateInput = {
   ownedProjects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   codes?: Prisma.VerificationCodeUpdateManyWithoutUserNestedInput
   identities?: Prisma.OidcIdentityUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -390,6 +408,9 @@ export type UserUncheckedUpdateInput = {
   ownedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   codes?: Prisma.VerificationCodeUncheckedUpdateManyWithoutUserNestedInput
   identities?: Prisma.OidcIdentityUncheckedUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -475,6 +496,11 @@ export type UserMinOrderByAggregateInput = {
 
 export type UserSumOrderByAggregateInput = {
   paVerified?: Prisma.SortOrder
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserCreateNestedOneWithoutOwnedProjectsInput = {
@@ -567,6 +593,54 @@ export type UserUpdateOneRequiredWithoutCodesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCodesInput, Prisma.UserUpdateWithoutCodesInput>, Prisma.UserUncheckedUpdateWithoutCodesInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedDataSourcesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedDataSourcesInput, Prisma.UserUncheckedCreateWithoutCreatedDataSourcesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedDataSourcesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedDataSourcesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedDataSourcesInput, Prisma.UserUncheckedCreateWithoutCreatedDataSourcesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedDataSourcesInput
+  upsert?: Prisma.UserUpsertWithoutCreatedDataSourcesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedDataSourcesInput, Prisma.UserUpdateWithoutCreatedDataSourcesInput>, Prisma.UserUncheckedUpdateWithoutCreatedDataSourcesInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedChartsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedChartsInput, Prisma.UserUncheckedCreateWithoutCreatedChartsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedChartsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedChartsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedChartsInput, Prisma.UserUncheckedCreateWithoutCreatedChartsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedChartsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedChartsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedChartsInput, Prisma.UserUpdateWithoutCreatedChartsInput>, Prisma.UserUncheckedUpdateWithoutCreatedChartsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedDashboardsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedDashboardsInput, Prisma.UserUncheckedCreateWithoutCreatedDashboardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedDashboardsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedDashboardsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedDashboardsInput, Prisma.UserUncheckedCreateWithoutCreatedDashboardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedDashboardsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedDashboardsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedDashboardsInput, Prisma.UserUpdateWithoutCreatedDashboardsInput>, Prisma.UserUncheckedUpdateWithoutCreatedDashboardsInput>
+}
+
 export type UserCreateWithoutOwnedProjectsInput = {
   id?: string
   email: string
@@ -581,6 +655,9 @@ export type UserCreateWithoutOwnedProjectsInput = {
   projectMember?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
   codes?: Prisma.VerificationCodeCreateNestedManyWithoutUserInput
   identities?: Prisma.OidcIdentityCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutOwnedProjectsInput = {
@@ -597,6 +674,9 @@ export type UserUncheckedCreateWithoutOwnedProjectsInput = {
   projectMember?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
   codes?: Prisma.VerificationCodeUncheckedCreateNestedManyWithoutUserInput
   identities?: Prisma.OidcIdentityUncheckedCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutOwnedProjectsInput = {
@@ -629,6 +709,9 @@ export type UserUpdateWithoutOwnedProjectsInput = {
   projectMember?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
   codes?: Prisma.VerificationCodeUpdateManyWithoutUserNestedInput
   identities?: Prisma.OidcIdentityUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnedProjectsInput = {
@@ -645,6 +728,9 @@ export type UserUncheckedUpdateWithoutOwnedProjectsInput = {
   projectMember?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
   codes?: Prisma.VerificationCodeUncheckedUpdateManyWithoutUserNestedInput
   identities?: Prisma.OidcIdentityUncheckedUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutProjectMemberInput = {
@@ -661,6 +747,9 @@ export type UserCreateWithoutProjectMemberInput = {
   ownedProjects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   codes?: Prisma.VerificationCodeCreateNestedManyWithoutUserInput
   identities?: Prisma.OidcIdentityCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectMemberInput = {
@@ -677,6 +766,9 @@ export type UserUncheckedCreateWithoutProjectMemberInput = {
   ownedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   codes?: Prisma.VerificationCodeUncheckedCreateNestedManyWithoutUserInput
   identities?: Prisma.OidcIdentityUncheckedCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectMemberInput = {
@@ -709,6 +801,9 @@ export type UserUpdateWithoutProjectMemberInput = {
   ownedProjects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   codes?: Prisma.VerificationCodeUpdateManyWithoutUserNestedInput
   identities?: Prisma.OidcIdentityUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectMemberInput = {
@@ -725,6 +820,9 @@ export type UserUncheckedUpdateWithoutProjectMemberInput = {
   ownedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   codes?: Prisma.VerificationCodeUncheckedUpdateManyWithoutUserNestedInput
   identities?: Prisma.OidcIdentityUncheckedUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -741,6 +839,9 @@ export type UserCreateWithoutMembershipsInput = {
   ownedProjects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   codes?: Prisma.VerificationCodeCreateNestedManyWithoutUserInput
   identities?: Prisma.OidcIdentityCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -757,6 +858,9 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   ownedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   codes?: Prisma.VerificationCodeUncheckedCreateNestedManyWithoutUserInput
   identities?: Prisma.OidcIdentityUncheckedCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -789,6 +893,9 @@ export type UserUpdateWithoutMembershipsInput = {
   ownedProjects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   codes?: Prisma.VerificationCodeUpdateManyWithoutUserNestedInput
   identities?: Prisma.OidcIdentityUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -805,6 +912,9 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   ownedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   codes?: Prisma.VerificationCodeUncheckedUpdateManyWithoutUserNestedInput
   identities?: Prisma.OidcIdentityUncheckedUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutIdentitiesInput = {
@@ -821,6 +931,9 @@ export type UserCreateWithoutIdentitiesInput = {
   projectMember?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
   ownedProjects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   codes?: Prisma.VerificationCodeCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutIdentitiesInput = {
@@ -837,6 +950,9 @@ export type UserUncheckedCreateWithoutIdentitiesInput = {
   projectMember?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
   ownedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   codes?: Prisma.VerificationCodeUncheckedCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutIdentitiesInput = {
@@ -869,6 +985,9 @@ export type UserUpdateWithoutIdentitiesInput = {
   projectMember?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
   ownedProjects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   codes?: Prisma.VerificationCodeUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdentitiesInput = {
@@ -885,6 +1004,9 @@ export type UserUncheckedUpdateWithoutIdentitiesInput = {
   projectMember?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
   ownedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   codes?: Prisma.VerificationCodeUncheckedUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutCodesInput = {
@@ -901,6 +1023,9 @@ export type UserCreateWithoutCodesInput = {
   projectMember?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
   ownedProjects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   identities?: Prisma.OidcIdentityCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutCodesInput = {
@@ -917,6 +1042,9 @@ export type UserUncheckedCreateWithoutCodesInput = {
   projectMember?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
   ownedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   identities?: Prisma.OidcIdentityUncheckedCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutCodesInput = {
@@ -949,6 +1077,9 @@ export type UserUpdateWithoutCodesInput = {
   projectMember?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
   ownedProjects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   identities?: Prisma.OidcIdentityUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCodesInput = {
@@ -965,6 +1096,285 @@ export type UserUncheckedUpdateWithoutCodesInput = {
   projectMember?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
   ownedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   identities?: Prisma.OidcIdentityUncheckedUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutCreatedDataSourcesInput = {
+  id?: string
+  email: string
+  pa?: string | null
+  paVerified?: number | null
+  password?: string | null
+  verified?: boolean
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  projectMember?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  ownedProjects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  codes?: Prisma.VerificationCodeCreateNestedManyWithoutUserInput
+  identities?: Prisma.OidcIdentityCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedDataSourcesInput = {
+  id?: string
+  email: string
+  pa?: string | null
+  paVerified?: number | null
+  password?: string | null
+  verified?: boolean
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  projectMember?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  ownedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  codes?: Prisma.VerificationCodeUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.OidcIdentityUncheckedCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDashboards?: Prisma.DashboardUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedDataSourcesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedDataSourcesInput, Prisma.UserUncheckedCreateWithoutCreatedDataSourcesInput>
+}
+
+export type UserUpsertWithoutCreatedDataSourcesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedDataSourcesInput, Prisma.UserUncheckedUpdateWithoutCreatedDataSourcesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedDataSourcesInput, Prisma.UserUncheckedCreateWithoutCreatedDataSourcesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedDataSourcesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedDataSourcesInput, Prisma.UserUncheckedUpdateWithoutCreatedDataSourcesInput>
+}
+
+export type UserUpdateWithoutCreatedDataSourcesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  pa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paVerified?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  projectMember?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  ownedProjects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  codes?: Prisma.VerificationCodeUpdateManyWithoutUserNestedInput
+  identities?: Prisma.OidcIdentityUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedDataSourcesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  pa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paVerified?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  projectMember?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  ownedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  codes?: Prisma.VerificationCodeUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.OidcIdentityUncheckedUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDashboards?: Prisma.DashboardUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutCreatedChartsInput = {
+  id?: string
+  email: string
+  pa?: string | null
+  paVerified?: number | null
+  password?: string | null
+  verified?: boolean
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  projectMember?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  ownedProjects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  codes?: Prisma.VerificationCodeCreateNestedManyWithoutUserInput
+  identities?: Prisma.OidcIdentityCreateNestedManyWithoutUserInput
+  createdDashboards?: Prisma.DashboardCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedChartsInput = {
+  id?: string
+  email: string
+  pa?: string | null
+  paVerified?: number | null
+  password?: string | null
+  verified?: boolean
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  projectMember?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  ownedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  codes?: Prisma.VerificationCodeUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.OidcIdentityUncheckedCreateNestedManyWithoutUserInput
+  createdDashboards?: Prisma.DashboardUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedChartsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedChartsInput, Prisma.UserUncheckedCreateWithoutCreatedChartsInput>
+}
+
+export type UserUpsertWithoutCreatedChartsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedChartsInput, Prisma.UserUncheckedUpdateWithoutCreatedChartsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedChartsInput, Prisma.UserUncheckedCreateWithoutCreatedChartsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedChartsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedChartsInput, Prisma.UserUncheckedUpdateWithoutCreatedChartsInput>
+}
+
+export type UserUpdateWithoutCreatedChartsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  pa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paVerified?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  projectMember?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  ownedProjects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  codes?: Prisma.VerificationCodeUpdateManyWithoutUserNestedInput
+  identities?: Prisma.OidcIdentityUpdateManyWithoutUserNestedInput
+  createdDashboards?: Prisma.DashboardUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedChartsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  pa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paVerified?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  projectMember?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  ownedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  codes?: Prisma.VerificationCodeUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.OidcIdentityUncheckedUpdateManyWithoutUserNestedInput
+  createdDashboards?: Prisma.DashboardUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutCreatedDashboardsInput = {
+  id?: string
+  email: string
+  pa?: string | null
+  paVerified?: number | null
+  password?: string | null
+  verified?: boolean
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  projectMember?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  ownedProjects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  codes?: Prisma.VerificationCodeCreateNestedManyWithoutUserInput
+  identities?: Prisma.OidcIdentityCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedDashboardsInput = {
+  id?: string
+  email: string
+  pa?: string | null
+  paVerified?: number | null
+  password?: string | null
+  verified?: boolean
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  projectMember?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  ownedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  codes?: Prisma.VerificationCodeUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.OidcIdentityUncheckedCreateNestedManyWithoutUserInput
+  createdCharts?: Prisma.ChartUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDataSources?: Prisma.DataSourceUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedDashboardsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedDashboardsInput, Prisma.UserUncheckedCreateWithoutCreatedDashboardsInput>
+}
+
+export type UserUpsertWithoutCreatedDashboardsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedDashboardsInput, Prisma.UserUncheckedUpdateWithoutCreatedDashboardsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedDashboardsInput, Prisma.UserUncheckedCreateWithoutCreatedDashboardsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedDashboardsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedDashboardsInput, Prisma.UserUncheckedUpdateWithoutCreatedDashboardsInput>
+}
+
+export type UserUpdateWithoutCreatedDashboardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  pa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paVerified?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  projectMember?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  ownedProjects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  codes?: Prisma.VerificationCodeUpdateManyWithoutUserNestedInput
+  identities?: Prisma.OidcIdentityUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedDashboardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  pa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paVerified?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  projectMember?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  ownedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  codes?: Prisma.VerificationCodeUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.OidcIdentityUncheckedUpdateManyWithoutUserNestedInput
+  createdCharts?: Prisma.ChartUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDataSources?: Prisma.DataSourceUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 
@@ -978,6 +1388,9 @@ export type UserCountOutputType = {
   ownedProjects: number
   codes: number
   identities: number
+  createdCharts: number
+  createdDashboards: number
+  createdDataSources: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -986,6 +1399,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   ownedProjects?: boolean | UserCountOutputTypeCountOwnedProjectsArgs
   codes?: boolean | UserCountOutputTypeCountCodesArgs
   identities?: boolean | UserCountOutputTypeCountIdentitiesArgs
+  createdCharts?: boolean | UserCountOutputTypeCountCreatedChartsArgs
+  createdDashboards?: boolean | UserCountOutputTypeCountCreatedDashboardsArgs
+  createdDataSources?: boolean | UserCountOutputTypeCountCreatedDataSourcesArgs
 }
 
 /**
@@ -1033,6 +1449,27 @@ export type UserCountOutputTypeCountIdentitiesArgs<ExtArgs extends runtime.Types
   where?: Prisma.OidcIdentityWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedChartsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChartWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedDashboardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DashboardWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedDataSourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DataSourceWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1049,6 +1486,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   ownedProjects?: boolean | Prisma.User$ownedProjectsArgs<ExtArgs>
   codes?: boolean | Prisma.User$codesArgs<ExtArgs>
   identities?: boolean | Prisma.User$identitiesArgs<ExtArgs>
+  createdCharts?: boolean | Prisma.User$createdChartsArgs<ExtArgs>
+  createdDashboards?: boolean | Prisma.User$createdDashboardsArgs<ExtArgs>
+  createdDataSources?: boolean | Prisma.User$createdDataSourcesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1095,6 +1535,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   ownedProjects?: boolean | Prisma.User$ownedProjectsArgs<ExtArgs>
   codes?: boolean | Prisma.User$codesArgs<ExtArgs>
   identities?: boolean | Prisma.User$identitiesArgs<ExtArgs>
+  createdCharts?: boolean | Prisma.User$createdChartsArgs<ExtArgs>
+  createdDashboards?: boolean | Prisma.User$createdDashboardsArgs<ExtArgs>
+  createdDataSources?: boolean | Prisma.User$createdDataSourcesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1108,6 +1551,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     ownedProjects: Prisma.$ProjectPayload<ExtArgs>[]
     codes: Prisma.$VerificationCodePayload<ExtArgs>[]
     identities: Prisma.$OidcIdentityPayload<ExtArgs>[]
+    createdCharts: Prisma.$ChartPayload<ExtArgs>[]
+    createdDashboards: Prisma.$DashboardPayload<ExtArgs>[]
+    createdDataSources: Prisma.$DataSourcePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1518,6 +1964,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   ownedProjects<T extends Prisma.User$ownedProjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownedProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   codes<T extends Prisma.User$codesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$codesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VerificationCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   identities<T extends Prisma.User$identitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OidcIdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdCharts<T extends Prisma.User$createdChartsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdChartsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChartPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdDashboards<T extends Prisma.User$createdDashboardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdDashboardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DashboardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdDataSources<T extends Prisma.User$createdDataSourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdDataSourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DataSourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2061,6 +2510,78 @@ export type User$identitiesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.OidcIdentityScalarFieldEnum | Prisma.OidcIdentityScalarFieldEnum[]
+}
+
+/**
+ * User.createdCharts
+ */
+export type User$createdChartsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Chart
+   */
+  select?: Prisma.ChartSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Chart
+   */
+  omit?: Prisma.ChartOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChartInclude<ExtArgs> | null
+  where?: Prisma.ChartWhereInput
+  orderBy?: Prisma.ChartOrderByWithRelationInput | Prisma.ChartOrderByWithRelationInput[]
+  cursor?: Prisma.ChartWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChartScalarFieldEnum | Prisma.ChartScalarFieldEnum[]
+}
+
+/**
+ * User.createdDashboards
+ */
+export type User$createdDashboardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Dashboard
+   */
+  select?: Prisma.DashboardSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Dashboard
+   */
+  omit?: Prisma.DashboardOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DashboardInclude<ExtArgs> | null
+  where?: Prisma.DashboardWhereInput
+  orderBy?: Prisma.DashboardOrderByWithRelationInput | Prisma.DashboardOrderByWithRelationInput[]
+  cursor?: Prisma.DashboardWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DashboardScalarFieldEnum | Prisma.DashboardScalarFieldEnum[]
+}
+
+/**
+ * User.createdDataSources
+ */
+export type User$createdDataSourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DataSource
+   */
+  select?: Prisma.DataSourceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DataSource
+   */
+  omit?: Prisma.DataSourceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DataSourceInclude<ExtArgs> | null
+  where?: Prisma.DataSourceWhereInput
+  orderBy?: Prisma.DataSourceOrderByWithRelationInput | Prisma.DataSourceOrderByWithRelationInput[]
+  cursor?: Prisma.DataSourceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DataSourceScalarFieldEnum | Prisma.DataSourceScalarFieldEnum[]
 }
 
 /**

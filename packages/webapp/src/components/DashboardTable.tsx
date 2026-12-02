@@ -38,6 +38,8 @@ type DashboardTableProps = {
   list: FieldDataType[];
   handleDeleteDashboard: (id: string) => void;
   handleDuplicateDashboard: (item: FieldDataType) => void;
+  /** False for items this user may not delete (lib/itemPermissions). Default: every item. */
+  canDelete?: (item: { createdById?: string | null; chart?: string | null }) => boolean;
   handleEditDashboard: (item: FieldDataType) => void;
   handleViewDashboard: (id: string) => void;
 };
@@ -46,6 +48,7 @@ export default function DashboardTable({
   list,
   handleDeleteDashboard,
   handleDuplicateDashboard,
+  canDelete = () => true,
   handleEditDashboard,
 }: DashboardTableProps) {
   const { t } = useTranslation("components", {
@@ -238,9 +241,12 @@ export default function DashboardTable({
           <button
             type="button"
             aria-label={t("actions.delete", { defaultValue: "Elimina" })}
-            title={t("actions.delete", { defaultValue: "Elimina" })}
-            className="btn btn-ghost btn-xs btn-square"
-            onClick={() => handleDeleteDashboard(row.id ?? "")}
+            title={canDelete(row as never) ? t("actions.delete", { defaultValue: "Elimina" }) : t("actions.deleteNotAllowed", { defaultValue: "Solo chi l'ha creato o il proprietario del progetto può eliminarlo" })}
+            aria-disabled={!canDelete(row as never)}
+            className={`btn btn-ghost btn-xs btn-square ${canDelete(row as never) ? "" : "opacity-40 cursor-not-allowed"}`}
+            onClick={() => {
+              if (canDelete(row as never)) handleDeleteDashboard(row.id ?? "");
+            }}
           >
             <FaTrashCan
               fill={actionColor}

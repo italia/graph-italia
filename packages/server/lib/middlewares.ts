@@ -4,7 +4,7 @@ import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
 import { createApiLog, findApiKeyByRawKey } from "./db/apiKeyDb";
 import type { ApiKeyRole } from "./db/prisma/enums";
-import { canUserModifyProject, getDefaultProjectId } from "./db/projectDb";
+import { canUserDeleteItem, canUserModifyProject, getDefaultProjectId } from "./db/projectDb";
 import { verifyAccessToken } from "./jwt";
 import { logger } from "./logger";
 
@@ -184,6 +184,33 @@ export async function canModify(c: Context, projectId: string): Promise<boolean>
 	if (user) return canUserModifyProject(user.userId, projectId);
 	if (apiKey) return apiKey.role === "READWRITE" && apiKey.projectId === projectId;
 	return false;
+}
+
+/**
+ * Route-handler helper — delete authorization for an item of a project.
+ *
+ * Narrower than write: a user may delete only what they created or anything
+ * in a project they own (canUserDeleteItem); members of a sharing organization
+ * edit but do not delete others' items. A READWRITE API key of the project may
+ * delete, as it may write. Dashboard text blocks (charts of type "text") are
+ * part of their dashboard's content and follow canModify instead.
+ */
+export async function canDelete(
+	c: Context,
+	item: { projectId: string; createdById?: string | null; chart?: string | null },
+): Promise<boolean> {
+	if (item.chart === "text") return canModify(c, item.projectId);
+	const user = c.get("user") as { userId: string } | null;
+	const apiKey = c.get("apiKey") as { role: string; projectId: string } | null;
+	if (user) return canUserDeleteItem(user.userId, item.projectId, item.createdById);
+	if (apiKey) return apiKey.role === "READWRITE" && apiKey.projectId === item.projectId;
+	return false;
+}
+
+/** Author to record on a new item: the signed-in user, none for API keys. */
+export function authorId(c: Context): string | null {
+	const user = c.get("user") as { userId: string } | null;
+	return user?.userId ?? null;
 }
 
 /**

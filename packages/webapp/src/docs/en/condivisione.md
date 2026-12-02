@@ -8,7 +8,7 @@ To work with other people on the same charts, use **organizations** (**user menu
 2. in the **Members** tab click **Add Member** and invite your colleagues by email, choosing their role: **ADMIN** can manage the organization's members and projects, **USER** works on the projects;
 3. in the **Projects** tab click **Transfer Project** and pick one of your personal projects.
 
-From then on every member finds the project in the Private Area selector and can see and edit its charts, maps, KPI groups, dashboards and datasets.
+From then on every member finds the project in the Private Area selector and can see and edit its charts, maps, KPI groups, dashboards and datasets. Each member deletes only the items they created; the project owner can delete all of them.
 
 - You remain the **owner** of the project: transferring it to the organization means sharing it, not giving it away;
 - you can **revoke** the association at any time, and the project goes back to being personal;

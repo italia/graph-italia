@@ -4,7 +4,7 @@ import * as z from "zod";
 import db from "../lib/db";
 import { logger } from "../lib/logger";
 import { copyName } from "../lib/copyName";
-import { canModify, canRead, checkAuth, requireAuth } from "../lib/middlewares";
+import { authorId, canDelete, canModify, canRead, checkAuth, requireAuth } from "../lib/middlewares";
 import { isPublicPublishingEnabled, sanitizePublish } from "../lib/publishing";
 import type { AppVariables } from "../types";
 
@@ -174,7 +174,7 @@ router.post(
 			if (!projectId) return c.json({ error: "No project found" }, 500);
 			if (!(await canModify(c, projectId))) return c.json({ error: "Write access required" }, 403);
 
-			const result = await db.dashboardDb.create(sanitizePublish({ projectId, ...body }));
+			const result = await db.dashboardDb.create(sanitizePublish({ projectId, ...body, createdById: authorId(c) }));
 
 			logger.info("Dashboard created", { dashboardId: result.id, projectId });
 			return c.json(result, 201);
@@ -214,7 +214,7 @@ router.post(
 			if (!(await canModify(c, source.projectId))) return c.json({ error: "Write access required" }, 403);
 
 			const { publish } = sanitizePublish({ publish: source.publish });
-			const copy = await db.duplicateDashboard(id, { name: name ?? copyName(source.name), publish });
+			const copy = await db.duplicateDashboard(id, { name: name ?? copyName(source.name), publish, createdById: authorId(c) });
 			if (!copy) return c.json({ error: "Not Found" }, 404);
 			logger.info("Dashboard duplicated", { dashboardId: copy.id, sourceId: id, projectId: source.projectId });
 			return c.json(copy, 201);
@@ -245,7 +245,7 @@ router.delete(
 			const { id: dashboardId } = c.req.valid("param");
 			const dashboard = await db.dashboardDb.findById(dashboardId);
 			if (!dashboard) return c.json({ message: "Not Found" }, 404);
-			if (!(await canModify(c, dashboard.projectId))) return c.json({ message: "Write access required" }, 403);
+			if (!(await canDelete(c, dashboard))) return c.json({ message: "Only the author or the project owner can delete this item" }, 403);
 
 			await db.deleteDashboardById(dashboardId);
 			logger.info("Dashboard deleted", { dashboardId });

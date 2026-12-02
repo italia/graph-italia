@@ -23,6 +23,8 @@ import DataSourceTable from "../../components/DataSourceTable.tsx";
 import GenericDialog from "../../components/layout/GenericDialog.tsx";
 import * as api from "../../lib/api.ts";
 import { copyName } from "../../lib/copyName.ts";
+import { canDeleteItem, type DeletableItem } from "../../lib/itemPermissions.ts";
+import { useUserStore } from "../../lib/store/user_store.ts";
 import useChartsStoreState from "../../lib/store/chartListStore.ts";
 import useDashboardsStoreState from "../../lib/dashboardListStore.ts";
 import useDatasourceListStore from "../../lib/store/datasourceListStore.ts";
@@ -57,6 +59,12 @@ function Home() {
     setProjects,
     setCurrentProjectId
   } = useProjectStore();
+  // Delete buttons follow the server rule: the item's author or the owner of
+  // the current project (members of a sharing organization edit, not delete).
+  const { user } = useUserStore();
+  const currentProject = projects.find((p) => p.id === currentProjectId);
+  const canDelete = (item: DeletableItem) =>
+    canDeleteItem(item, { userId: user?.userId, projectOwnerId: currentProject?.ownerId });
   const [showCreateNewDialog, setShowCreateNewDialog] = useState(false);
   // Second phase of the "Create new" dialog: title/description for the chosen type
   const [pendingCreate, setPendingCreate] = useState<{ id: number; key: ItemTypeNames } | null>(null);
@@ -578,6 +586,7 @@ function Home() {
                   list={list as FieldDataType[]}
                   handleLoadChart={handleLoadChart}
                   handleDeleteChart={handleDeleteChart}
+                  canDelete={canDelete}
                   handleDuplicateChart={(item) => requestDuplicate("chart", item)}
                 />
               </div>
@@ -606,6 +615,7 @@ function Home() {
                   ) : (
                     <DashboardTable
                       list={dashboardList ?? []}
+                      canDelete={canDelete}
                       handleDeleteDashboard={(id) =>
                         setPendingDeleteDashboardId(id)
                       }
@@ -647,6 +657,7 @@ function Home() {
                     <DataSourceTable
                       list={datasourceList}
                       handleDelete={(id) => setPendingDeleteDatasourceId(id)}
+                      canDelete={canDelete}
                       handleEdit={(item) =>
                         navigate(ROUTES.editDataSource(item.id))
                       }

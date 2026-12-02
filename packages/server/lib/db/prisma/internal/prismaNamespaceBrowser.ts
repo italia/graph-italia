@@ -216,6 +216,7 @@ export const DataSourceScalarFieldEnum = {
   remoteUrl: 'remoteUrl',
   isRemote: 'isRemote',
   projectId: 'projectId',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -236,6 +237,7 @@ export const ChartScalarFieldEnum = {
   remoteUrl: 'remoteUrl',
   isRemote: 'isRemote',
   projectId: 'projectId',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -262,6 +264,7 @@ export const DashboardScalarFieldEnum = {
   wrapCharts: 'wrapCharts',
   singleColumn: 'singleColumn',
   projectId: 'projectId',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

@@ -3,7 +3,7 @@ import { describeRoute, resolver, validator as zValidator } from "hono-openapi";
 import * as z from "zod";
 import db from "../lib/db";
 import { logger } from "../lib/logger";
-import { canModify, canRead, checkAuth, requireAuth } from "../lib/middlewares";
+import { authorId, canModify, canRead, checkAuth, requireAuth } from "../lib/middlewares";
 import { sanitizePublish } from "../lib/publishing";
 import type { AppVariables, ParsedToken } from "../types";
 
@@ -116,6 +116,7 @@ router.post(
 				},
 				data: [],
 				...body,
+				createdById: authorId(c),
 			};
 			const result = await db.createKpiGroup(sanitizePublish(chartData));
 			return c.json({ id: result.id }, 201);

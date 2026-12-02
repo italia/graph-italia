@@ -43,7 +43,7 @@
             "title": "Save, share and integrate",
             "items": [
                 "Once your changes are done click <strong>Save</strong>: your chart will appear in the list of your personal projects in the <strong>private area</strong>.",
-                "To work on it with your colleagues create an <strong>organization</strong> (user menu → <strong>Organizations</strong>), invite the members by email and transfer the project: everyone sees and edits the same items, and you remain its owner.",
+                "To work on it with your colleagues create an <strong>organization</strong> (user menu → <strong>Organizations</strong>), invite the members by email and transfer the project: everyone sees and edits the same items, each one deletes only what they created, and you remain its owner.",
                 "To show them in your website or web application generate a read-only project <strong>API key</strong> and use the React library <strong>graph-italia-components</strong> (or the REST API or the <strong>graph-italia-cli</strong> client) with the key and the item identifier."
             ]
         },
@@ -51,7 +51,7 @@
             "title": "Save, share and integrate",
             "items": [
                 "Once your changes are done click <strong>Save</strong>: your chart will appear in the list of your personal projects in the <strong>private area</strong>.",
-                "To work on it with your colleagues create an <strong>organization</strong> (user menu → <strong>Organizations</strong>), invite the members by email and transfer the project: everyone sees and edits the same items, and you remain its owner.",
+                "To work on it with your colleagues create an <strong>organization</strong> (user menu → <strong>Organizations</strong>), invite the members by email and transfer the project: everyone sees and edits the same items, each one deletes only what they created, and you remain its owner.",
                 "On this instance publishing is turned off: charts and dashboards have no public link and stay visible only to the people who access the project.",
                 "To show them in your website or web application generate a read-only project <strong>API key</strong> and use the React library <strong>graph-italia-components</strong> (or the REST API or the <strong>graph-italia-cli</strong> client) with the key and the item identifier."
             ]

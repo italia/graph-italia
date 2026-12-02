@@ -22,6 +22,7 @@ You can move a project from personal to part of an organization. To do so, go to
 ## Who sees the organization's projects
 
 - Members of the organization can see and edit the items of the associated projects;
+- each member **deletes only the items they created**; the project owner can delete all of them, including those created before authors were recorded;
 <!-- publishing:on -->
 - the public/private visibility of the items stays independent: private means "only those who access the project", not "only me".
 <!-- /publishing -->

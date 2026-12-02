@@ -85,6 +85,8 @@ mock.module("../lib/db/apiKeyDb", () => ({
 mock.module("../lib/db/projectDb", () => ({
 	getDefaultProjectId:  mock(async (userId: string) => userId === USER_ID ? PROJECT_ID : null),
 	canUserModifyProject: mock(async (userId: string, projectId: string) => userId === USER_ID && projectId === PROJECT_ID),
+	// USER_ID owns PROJECT_ID in this suite, so it may delete any of its items.
+	canUserDeleteItem: mock(async (userId: string, projectId: string) => userId === USER_ID && projectId === PROJECT_ID),
 }));
 
 mock.module("../lib/db", () => ({

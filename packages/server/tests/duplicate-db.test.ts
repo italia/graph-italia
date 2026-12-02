@@ -86,6 +86,7 @@ describe("duplicateChart", () => {
 			remoteUrl: "https://example.org/data.csv",
 			isRemote: true,
 			publish: false,
+			createdById: null,
 			id: "chart-copy-1",
 		});
 		expect(created.sourceLink).toEqual([{ dataSourceId: "ds-1", chartId: "chart-copy-1", config: Prisma.DbNull }]);
@@ -99,15 +100,16 @@ describe("duplicateChart", () => {
 
 describe("duplicateDashboard", () => {
 	test("same layout: charts shared, text blocks copied", async () => {
-		const copy = await duplicateDashboard("dash-1", { name: "Dash copy 2026-11-23 16:10:05", publish: false });
+		const copy = await duplicateDashboard("dash-1", { name: "Dash copy 2026-11-23 16:10:05", publish: false, createdById: "u-copier" });
 		expect(copy?.id).toBe("dash-copy");
 		expect(created.dashboard[0]).toMatchObject({
 			projectId: "p1", name: "Dash copy 2026-11-23 16:10:05", description: "Desc", publish: false,
+			createdById: "u-copier", // the copy and its text blocks belong to who made it
 		});
 
 		// Only the text block got a new chart, with the dashboard copy's publish value.
 		expect(created.chart).toHaveLength(1);
-		expect(created.chart[0]).toMatchObject({ chart: "text", config: { content: "# Intro" }, publish: false });
+		expect(created.chart[0]).toMatchObject({ chart: "text", config: { content: "# Intro" }, publish: false, createdById: "u-copier" });
 
 		expect(created.slot).toEqual([
 			{ dashboardId: "dash-copy", chartId: "bar-1", settings: { i: "s1", w: 4 }, name: null, description: "" },

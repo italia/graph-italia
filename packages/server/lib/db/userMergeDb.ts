@@ -90,6 +90,10 @@ export async function mergeUsersTx(tx: Prisma.TransactionClient, keepId: string,
 	for (const user of merged) {
 		await tx.project.updateMany({ where: { ownerId: user.id }, data: { ownerId: keepId } });
 		await tx.oidcIdentity.updateMany({ where: { userId: user.id }, data: { userId: keepId } });
+		// Authorship decides who may delete an item in a shared project.
+		await tx.chart.updateMany({ where: { createdById: user.id }, data: { createdById: keepId } });
+		await tx.dashboard.updateMany({ where: { createdById: user.id }, data: { createdById: keepId } });
+		await tx.dataSource.updateMany({ where: { createdById: user.id }, data: { createdById: keepId } });
 
 		for (const member of await tx.projectMember.findMany({ where: { userId: user.id } })) {
 			const where = { userId_projectId: { userId: keepId, projectId: member.projectId } };

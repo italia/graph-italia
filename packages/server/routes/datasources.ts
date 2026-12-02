@@ -3,7 +3,7 @@ import * as z from "zod";
 import { validator as zValidator, resolver, describeRoute } from "hono-openapi";
 import db from "../lib/db";
 import { logger } from "../lib/logger";
-import { checkAuth, requireAuth, canModify, canRead } from "../lib/middlewares";
+import { authorId, canDelete, checkAuth, requireAuth, canModify, canRead } from "../lib/middlewares";
 import { sanitizePublish } from "../lib/publishing";
 import type { AppVariables } from "../types";
 
@@ -126,7 +126,7 @@ router.post(
       if (!projectId) return c.json({ error: "No project found" }, 500);
       if (!(await canModify(c, projectId))) return c.json({ error: "Write access required" }, 403);
 
-      const result = await db.createDataSource(sanitizePublish({ projectId, ...(body as any) }));
+      const result = await db.createDataSource(sanitizePublish({ projectId, ...(body as any), createdById: authorId(c) }));
 
 
 
@@ -181,7 +181,7 @@ router.delete(
       const { id } = c.req.valid("param");
       const ds = await db.findDataSourceById(id);
       if (!ds) return c.json({ error: "Not Found" }, 404);
-      if (!(await canModify(c, ds.projectId))) return c.json({ error: "Write access required" }, 403);
+      if (!(await canDelete(c, ds))) return c.json({ error: "Only the author or the project owner can delete this item" }, 403);
       await db.deleteDataSource(id);
       logger.info("DataSource deleted", { id });
       return c.body(null, 204);

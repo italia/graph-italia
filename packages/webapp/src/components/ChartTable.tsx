@@ -50,6 +50,8 @@ type CharTableProps = {
   handleLoadChart: (item: FieldDataType) => void;
   handleDeleteChart: (id: string) => void;
   handleDuplicateChart: (item: FieldDataType) => void;
+  /** False for items this user may not delete (lib/itemPermissions). Default: every item. */
+  canDelete?: (item: { createdById?: string | null; chart?: string | null }) => boolean;
 };
 
 registerDarkTheme();
@@ -58,6 +60,7 @@ export default function ChartTable({
   list,
   handleDeleteChart,
   handleDuplicateChart,
+  canDelete = () => true,
 }: CharTableProps) {
   const { t } = useTranslation("components", {
     keyPrefix: "components.chartTable",
@@ -376,9 +379,12 @@ export default function ChartTable({
           <button
             type="button"
             aria-label={t("actions.delete", { defaultValue: "Elimina" })}
-            title={t("actions.delete", { defaultValue: "Elimina" })}
-            className="btn btn-ghost btn-xs btn-square"
-            onClick={() => handleDeleteChart(row.id ?? "")}
+            title={canDelete(row as never) ? t("actions.delete", { defaultValue: "Elimina" }) : t("actions.deleteNotAllowed", { defaultValue: "Solo chi l'ha creato o il proprietario del progetto può eliminarlo" })}
+            aria-disabled={!canDelete(row as never)}
+            className={`btn btn-ghost btn-xs btn-square ${canDelete(row as never) ? "" : "opacity-40 cursor-not-allowed"}`}
+            onClick={() => {
+              if (canDelete(row as never)) handleDeleteChart(row.id ?? "");
+            }}
           >
             <FaTrashCan
               fill={actionColor}

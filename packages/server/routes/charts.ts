@@ -3,7 +3,7 @@ import { Hono } from "hono";
 import * as z from "zod";
 import { rateLimiter } from "hono-rate-limiter";
 import db from "../lib/db";
-import { checkAuth, requireAuth, canModify, canRead } from "../lib/middlewares";
+import { authorId, canDelete, checkAuth, requireAuth, canModify, canRead } from "../lib/middlewares";
 import { isPublicPublishingEnabled, sanitizePublish } from "../lib/publishing";
 import { logger } from "../lib/logger";
 import { copyName } from "../lib/copyName";
@@ -275,7 +275,7 @@ router.post(
 			if (!projectId) return c.json({ error: "No project found" }, 500);
 			if (!(await canModify(c, projectId))) return c.json({ error: "Write access required" }, 403);
 
-			const result = await db.createChart(sanitizePublish({ projectId, ...body }));
+			const result = await db.createChart(sanitizePublish({ projectId, ...body, createdById: authorId(c) }));
 			logger.info("Chart created", { chartId: result.id, projectId, chartType: body.chart });
 			return c.json(result, 201);
 		} catch (err) {
@@ -315,7 +315,7 @@ router.post(
 			if (!(await canModify(c, source.projectId))) return c.json({ error: "Write access required" }, 403);
 
 			const { publish } = sanitizePublish({ publish: source.publish });
-			const copy = await db.duplicateChart(id, { name: name ?? copyName(source.name), publish });
+			const copy = await db.duplicateChart(id, { name: name ?? copyName(source.name), publish, createdById: authorId(c) });
 			if (!copy) return c.json({ error: "Not Found" }, 404);
 			logger.info("Chart duplicated", { chartId: copy.id, sourceId: id, projectId: source.projectId });
 			return c.json(copy, 201);
@@ -380,7 +380,7 @@ router.delete(
 			const { id: chartId } = c.req.valid("param");
 			const chart = await db.findChartById(chartId);
 			if (!chart) return c.json({ message: "Not Found" }, 404);
-			if (!(await canModify(c, chart.projectId))) return c.json({ message: "Write access required" }, 403);
+			if (!(await canDelete(c, chart))) return c.json({ message: "Only the author or the project owner can delete this item" }, 403);
 
 			const result = await db.deleteChart(chartId);
 			logger.info("Chart deleted", { chartId });

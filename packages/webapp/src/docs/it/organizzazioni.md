@@ -22,6 +22,7 @@ Puoi trasferire un progetto da personale a parte di un'organizzazione. Per farlo
 ## Chi vede i progetti dell'organizzazione
 
 - I membri dell'organizzazione vedono e modificano gli elementi dei progetti associati;
+- ciascuno **elimina solo gli elementi che ha creato**; il proprietario del progetto può eliminarli tutti, anche quelli creati prima che l'autore venisse registrato;
 <!-- publishing:on -->
 - la visibilità pubblico/privato degli elementi resta indipendente: privato significa "solo chi accede al progetto", non "solo io".
 <!-- /publishing -->

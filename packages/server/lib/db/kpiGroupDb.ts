@@ -9,6 +9,7 @@ type CreateKpiGroup = {
     config: {};
     data: unknown[];
     chart: 'kpiGroup'
+    createdById?: string | null;
 }
 
 type UpdateKpiGroup = {

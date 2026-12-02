@@ -33,6 +33,7 @@ export type DataSourceMinAggregateOutputType = {
   remoteUrl: string | null
   isRemote: boolean | null
   projectId: string | null
+  createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +47,7 @@ export type DataSourceMaxAggregateOutputType = {
   remoteUrl: string | null
   isRemote: boolean | null
   projectId: string | null
+  createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -61,6 +63,7 @@ export type DataSourceCountAggregateOutputType = {
   remoteUrl: number
   isRemote: number
   projectId: number
+  createdById: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -76,6 +79,7 @@ export type DataSourceMinAggregateInputType = {
   remoteUrl?: true
   isRemote?: true
   projectId?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -89,6 +93,7 @@ export type DataSourceMaxAggregateInputType = {
   remoteUrl?: true
   isRemote?: true
   projectId?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -104,6 +109,7 @@ export type DataSourceCountAggregateInputType = {
   remoteUrl?: true
   isRemote?: true
   projectId?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -192,6 +198,7 @@ export type DataSourceGroupByOutputType = {
   remoteUrl: string | null
   isRemote: boolean
   projectId: string
+  createdById: string | null
   createdAt: Date
   updatedAt: Date
   _count: DataSourceCountAggregateOutputType | null
@@ -228,9 +235,11 @@ export type DataSourceWhereInput = {
   remoteUrl?: Prisma.StringNullableFilter<"DataSource"> | string | null
   isRemote?: Prisma.BoolFilter<"DataSource"> | boolean
   projectId?: Prisma.StringFilter<"DataSource"> | string
+  createdById?: Prisma.StringNullableFilter<"DataSource"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DataSource"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DataSource"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   sourceLink?: Prisma.SourceLinkListRelationFilter
 }
 
@@ -245,9 +254,11 @@ export type DataSourceOrderByWithRelationInput = {
   remoteUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   project?: Prisma.ProjectOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
   sourceLink?: Prisma.SourceLinkOrderByRelationAggregateInput
 }
 
@@ -265,9 +276,11 @@ export type DataSourceWhereUniqueInput = Prisma.AtLeast<{
   remoteUrl?: Prisma.StringNullableFilter<"DataSource"> | string | null
   isRemote?: Prisma.BoolFilter<"DataSource"> | boolean
   projectId?: Prisma.StringFilter<"DataSource"> | string
+  createdById?: Prisma.StringNullableFilter<"DataSource"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DataSource"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DataSource"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   sourceLink?: Prisma.SourceLinkListRelationFilter
 }, "id">
 
@@ -282,6 +295,7 @@ export type DataSourceOrderByWithAggregationInput = {
   remoteUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.DataSourceCountOrderByAggregateInput
@@ -303,6 +317,7 @@ export type DataSourceScalarWhereWithAggregatesInput = {
   remoteUrl?: Prisma.StringNullableWithAggregatesFilter<"DataSource"> | string | null
   isRemote?: Prisma.BoolWithAggregatesFilter<"DataSource"> | boolean
   projectId?: Prisma.StringWithAggregatesFilter<"DataSource"> | string
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"DataSource"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DataSource"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"DataSource"> | Date | string
 }
@@ -320,6 +335,7 @@ export type DataSourceCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutDataSourceInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDataSourcesInput
   sourceLink?: Prisma.SourceLinkCreateNestedManyWithoutDataSourceInput
 }
 
@@ -334,6 +350,7 @@ export type DataSourceUncheckedCreateInput = {
   remoteUrl?: string | null
   isRemote?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sourceLink?: Prisma.SourceLinkUncheckedCreateNestedManyWithoutDataSourceInput
@@ -352,6 +369,7 @@ export type DataSourceUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutDataSourceNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedDataSourcesNestedInput
   sourceLink?: Prisma.SourceLinkUpdateManyWithoutDataSourceNestedInput
 }
 
@@ -366,6 +384,7 @@ export type DataSourceUncheckedUpdateInput = {
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sourceLink?: Prisma.SourceLinkUncheckedUpdateManyWithoutDataSourceNestedInput
@@ -382,6 +401,7 @@ export type DataSourceCreateManyInput = {
   remoteUrl?: string | null
   isRemote?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -411,6 +431,7 @@ export type DataSourceUncheckedUpdateManyInput = {
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -436,6 +457,7 @@ export type DataSourceCountOrderByAggregateInput = {
   remoteUrl?: Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -449,6 +471,7 @@ export type DataSourceMaxOrderByAggregateInput = {
   remoteUrl?: Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -462,6 +485,7 @@ export type DataSourceMinOrderByAggregateInput = {
   remoteUrl?: Prisma.SortOrder
   isRemote?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -513,6 +537,48 @@ export type DataSourceUncheckedUpdateManyWithoutProjectNestedInput = {
   deleteMany?: Prisma.DataSourceScalarWhereInput | Prisma.DataSourceScalarWhereInput[]
 }
 
+export type DataSourceCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.DataSourceCreateWithoutCreatedByInput, Prisma.DataSourceUncheckedCreateWithoutCreatedByInput> | Prisma.DataSourceCreateWithoutCreatedByInput[] | Prisma.DataSourceUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.DataSourceCreateOrConnectWithoutCreatedByInput | Prisma.DataSourceCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.DataSourceCreateManyCreatedByInputEnvelope
+  connect?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+}
+
+export type DataSourceUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.DataSourceCreateWithoutCreatedByInput, Prisma.DataSourceUncheckedCreateWithoutCreatedByInput> | Prisma.DataSourceCreateWithoutCreatedByInput[] | Prisma.DataSourceUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.DataSourceCreateOrConnectWithoutCreatedByInput | Prisma.DataSourceCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.DataSourceCreateManyCreatedByInputEnvelope
+  connect?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+}
+
+export type DataSourceUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.DataSourceCreateWithoutCreatedByInput, Prisma.DataSourceUncheckedCreateWithoutCreatedByInput> | Prisma.DataSourceCreateWithoutCreatedByInput[] | Prisma.DataSourceUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.DataSourceCreateOrConnectWithoutCreatedByInput | Prisma.DataSourceCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.DataSourceUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.DataSourceUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.DataSourceCreateManyCreatedByInputEnvelope
+  set?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+  disconnect?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+  delete?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+  connect?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+  update?: Prisma.DataSourceUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.DataSourceUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.DataSourceUpdateManyWithWhereWithoutCreatedByInput | Prisma.DataSourceUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.DataSourceScalarWhereInput | Prisma.DataSourceScalarWhereInput[]
+}
+
+export type DataSourceUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.DataSourceCreateWithoutCreatedByInput, Prisma.DataSourceUncheckedCreateWithoutCreatedByInput> | Prisma.DataSourceCreateWithoutCreatedByInput[] | Prisma.DataSourceUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.DataSourceCreateOrConnectWithoutCreatedByInput | Prisma.DataSourceCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.DataSourceUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.DataSourceUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.DataSourceCreateManyCreatedByInputEnvelope
+  set?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+  disconnect?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+  delete?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+  connect?: Prisma.DataSourceWhereUniqueInput | Prisma.DataSourceWhereUniqueInput[]
+  update?: Prisma.DataSourceUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.DataSourceUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.DataSourceUpdateManyWithWhereWithoutCreatedByInput | Prisma.DataSourceUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.DataSourceScalarWhereInput | Prisma.DataSourceScalarWhereInput[]
+}
+
 export type DataSourceCreateNestedOneWithoutSourceLinkInput = {
   create?: Prisma.XOR<Prisma.DataSourceCreateWithoutSourceLinkInput, Prisma.DataSourceUncheckedCreateWithoutSourceLinkInput>
   connectOrCreate?: Prisma.DataSourceCreateOrConnectWithoutSourceLinkInput
@@ -539,6 +605,7 @@ export type DataSourceCreateWithoutProjectInput = {
   isRemote?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDataSourcesInput
   sourceLink?: Prisma.SourceLinkCreateNestedManyWithoutDataSourceInput
 }
 
@@ -552,6 +619,7 @@ export type DataSourceUncheckedCreateWithoutProjectInput = {
   isTrasposed?: boolean
   remoteUrl?: string | null
   isRemote?: boolean
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sourceLink?: Prisma.SourceLinkUncheckedCreateNestedManyWithoutDataSourceInput
@@ -597,8 +665,67 @@ export type DataSourceScalarWhereInput = {
   remoteUrl?: Prisma.StringNullableFilter<"DataSource"> | string | null
   isRemote?: Prisma.BoolFilter<"DataSource"> | boolean
   projectId?: Prisma.StringFilter<"DataSource"> | string
+  createdById?: Prisma.StringNullableFilter<"DataSource"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DataSource"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DataSource"> | Date | string
+}
+
+export type DataSourceCreateWithoutCreatedByInput = {
+  id?: string
+  name?: string | null
+  description?: string | null
+  data: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  rules?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: boolean
+  isTrasposed?: boolean
+  remoteUrl?: string | null
+  isRemote?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  project: Prisma.ProjectCreateNestedOneWithoutDataSourceInput
+  sourceLink?: Prisma.SourceLinkCreateNestedManyWithoutDataSourceInput
+}
+
+export type DataSourceUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  name?: string | null
+  description?: string | null
+  data: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  rules?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: boolean
+  isTrasposed?: boolean
+  remoteUrl?: string | null
+  isRemote?: boolean
+  projectId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sourceLink?: Prisma.SourceLinkUncheckedCreateNestedManyWithoutDataSourceInput
+}
+
+export type DataSourceCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.DataSourceWhereUniqueInput
+  create: Prisma.XOR<Prisma.DataSourceCreateWithoutCreatedByInput, Prisma.DataSourceUncheckedCreateWithoutCreatedByInput>
+}
+
+export type DataSourceCreateManyCreatedByInputEnvelope = {
+  data: Prisma.DataSourceCreateManyCreatedByInput | Prisma.DataSourceCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type DataSourceUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.DataSourceWhereUniqueInput
+  update: Prisma.XOR<Prisma.DataSourceUpdateWithoutCreatedByInput, Prisma.DataSourceUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.DataSourceCreateWithoutCreatedByInput, Prisma.DataSourceUncheckedCreateWithoutCreatedByInput>
+}
+
+export type DataSourceUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.DataSourceWhereUniqueInput
+  data: Prisma.XOR<Prisma.DataSourceUpdateWithoutCreatedByInput, Prisma.DataSourceUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type DataSourceUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.DataSourceScalarWhereInput
+  data: Prisma.XOR<Prisma.DataSourceUpdateManyMutationInput, Prisma.DataSourceUncheckedUpdateManyWithoutCreatedByInput>
 }
 
 export type DataSourceCreateWithoutSourceLinkInput = {
@@ -614,6 +741,7 @@ export type DataSourceCreateWithoutSourceLinkInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutDataSourceInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedDataSourcesInput
 }
 
 export type DataSourceUncheckedCreateWithoutSourceLinkInput = {
@@ -627,6 +755,7 @@ export type DataSourceUncheckedCreateWithoutSourceLinkInput = {
   remoteUrl?: string | null
   isRemote?: boolean
   projectId: string
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -660,6 +789,7 @@ export type DataSourceUpdateWithoutSourceLinkInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutDataSourceNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedDataSourcesNestedInput
 }
 
 export type DataSourceUncheckedUpdateWithoutSourceLinkInput = {
@@ -673,6 +803,7 @@ export type DataSourceUncheckedUpdateWithoutSourceLinkInput = {
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -687,6 +818,7 @@ export type DataSourceCreateManyProjectInput = {
   isTrasposed?: boolean
   remoteUrl?: string | null
   isRemote?: boolean
+  createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -703,6 +835,7 @@ export type DataSourceUpdateWithoutProjectInput = {
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedDataSourcesNestedInput
   sourceLink?: Prisma.SourceLinkUpdateManyWithoutDataSourceNestedInput
 }
 
@@ -716,6 +849,7 @@ export type DataSourceUncheckedUpdateWithoutProjectInput = {
   isTrasposed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sourceLink?: Prisma.SourceLinkUncheckedUpdateManyWithoutDataSourceNestedInput
@@ -731,6 +865,69 @@ export type DataSourceUncheckedUpdateManyWithoutProjectInput = {
   isTrasposed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DataSourceCreateManyCreatedByInput = {
+  id?: string
+  name?: string | null
+  description?: string | null
+  data: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  rules?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: boolean
+  isTrasposed?: boolean
+  remoteUrl?: string | null
+  isRemote?: boolean
+  projectId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DataSourceUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  rules?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTrasposed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  project?: Prisma.ProjectUpdateOneRequiredWithoutDataSourceNestedInput
+  sourceLink?: Prisma.SourceLinkUpdateManyWithoutDataSourceNestedInput
+}
+
+export type DataSourceUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  rules?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTrasposed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceLink?: Prisma.SourceLinkUncheckedUpdateManyWithoutDataSourceNestedInput
+}
+
+export type DataSourceUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  rules?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  publish?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTrasposed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  remoteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isRemote?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -777,9 +974,11 @@ export type DataSourceSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   remoteUrl?: boolean
   isRemote?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.DataSource$createdByArgs<ExtArgs>
   sourceLink?: boolean | Prisma.DataSource$sourceLinkArgs<ExtArgs>
   _count?: boolean | Prisma.DataSourceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dataSource"]>
@@ -795,9 +994,11 @@ export type DataSourceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   remoteUrl?: boolean
   isRemote?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.DataSource$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["dataSource"]>
 
 export type DataSourceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -811,9 +1012,11 @@ export type DataSourceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   remoteUrl?: boolean
   isRemote?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.DataSource$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["dataSource"]>
 
 export type DataSourceSelectScalar = {
@@ -827,27 +1030,32 @@ export type DataSourceSelectScalar = {
   remoteUrl?: boolean
   isRemote?: boolean
   projectId?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DataSourceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "data" | "rules" | "publish" | "isTrasposed" | "remoteUrl" | "isRemote" | "projectId" | "createdAt" | "updatedAt", ExtArgs["result"]["dataSource"]>
+export type DataSourceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "data" | "rules" | "publish" | "isTrasposed" | "remoteUrl" | "isRemote" | "projectId" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["dataSource"]>
 export type DataSourceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.DataSource$createdByArgs<ExtArgs>
   sourceLink?: boolean | Prisma.DataSource$sourceLinkArgs<ExtArgs>
   _count?: boolean | Prisma.DataSourceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DataSourceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.DataSource$createdByArgs<ExtArgs>
 }
 export type DataSourceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.DataSource$createdByArgs<ExtArgs>
 }
 
 export type $DataSourcePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "DataSource"
   objects: {
     project: Prisma.$ProjectPayload<ExtArgs>
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
     sourceLink: Prisma.$SourceLinkPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -861,6 +1069,7 @@ export type $DataSourcePayload<ExtArgs extends runtime.Types.Extensions.Internal
     remoteUrl: string | null
     isRemote: boolean
     projectId: string
+    createdById: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["dataSource"]>
@@ -1258,6 +1467,7 @@ readonly fields: DataSourceFieldRefs;
 export interface Prisma__DataSourceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   project<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.DataSource$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DataSource$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sourceLink<T extends Prisma.DataSource$sourceLinkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DataSource$sourceLinkArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SourceLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1298,6 +1508,7 @@ export interface DataSourceFieldRefs {
   readonly remoteUrl: Prisma.FieldRef<"DataSource", 'String'>
   readonly isRemote: Prisma.FieldRef<"DataSource", 'Boolean'>
   readonly projectId: Prisma.FieldRef<"DataSource", 'String'>
+  readonly createdById: Prisma.FieldRef<"DataSource", 'String'>
   readonly createdAt: Prisma.FieldRef<"DataSource", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"DataSource", 'DateTime'>
 }
@@ -1693,6 +1904,25 @@ export type DataSourceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many DataSources to delete.
    */
   limit?: number
+}
+
+/**
+ * DataSource.createdBy
+ */
+export type DataSource$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

@@ -9,7 +9,11 @@ const json = (value: Prisma.JsonValue | null) =>
 type Tx = Prisma.TransactionClient;
 
 /** Copy of `source` in the same project, with its data source links. */
-function copyChart(tx: Tx, source: Chart, overrides: { name?: string | null; publish: boolean }) {
+function copyChart(
+	tx: Tx,
+	source: Chart,
+	overrides: { name?: string | null; publish: boolean; createdById: string | null },
+) {
 	return tx.chart.create({
 		data: {
 			projectId: source.projectId,
@@ -23,6 +27,7 @@ function copyChart(tx: Tx, source: Chart, overrides: { name?: string | null; pub
 			remoteUrl: source.remoteUrl,
 			isRemote: source.isRemote,
 			publish: overrides.publish,
+			createdById: overrides.createdById,
 		},
 	});
 }
@@ -32,11 +37,14 @@ function copyChart(tx: Tx, source: Chart, overrides: { name?: string | null; pub
  * links to data sources included. `publish` is decided by the caller, which
  * applies the instance publishing policy.
  */
-export async function duplicateChart(id: Chart["id"], { name, publish }: { name: string; publish: boolean }) {
+export async function duplicateChart(
+	id: Chart["id"],
+	{ name, publish, createdById = null }: { name: string; publish: boolean; createdById?: string | null },
+) {
 	return prisma.$transaction(async (tx) => {
 		const source = await tx.chart.findUnique({ where: { id }, include: { sourceLink: true } });
 		if (!source) return null;
-		const copy = await copyChart(tx, source, { name, publish });
+		const copy = await copyChart(tx, source, { name, publish, createdById });
 		if (source.sourceLink.length > 0) {
 			await tx.sourceLink.createMany({
 				data: source.sourceLink.map((link) => ({
@@ -59,7 +67,7 @@ export async function duplicateChart(id: Chart["id"], { name, publish }: { name:
  */
 export async function duplicateDashboard(
 	id: Dashboard["id"],
-	{ name, publish }: { name: string; publish: boolean },
+	{ name, publish, createdById = null }: { name: string; publish: boolean; createdById?: string | null },
 ) {
 	return prisma.$transaction(async (tx) => {
 		const source = await tx.dashboard.findUnique({
@@ -74,6 +82,7 @@ export async function duplicateDashboard(
 				name,
 				description: source.description,
 				publish,
+				createdById,
 				wrapCharts: source.wrapCharts,
 				singleColumn: source.singleColumn,
 			},
@@ -81,7 +90,7 @@ export async function duplicateDashboard(
 
 		for (const slot of source.slots) {
 			const chartId = slot.chart.chart === "text"
-				? (await copyChart(tx, slot.chart, { publish })).id
+				? (await copyChart(tx, slot.chart, { publish, createdById })).id
 				: slot.chartId;
 			await tx.slot.create({
 				data: {
