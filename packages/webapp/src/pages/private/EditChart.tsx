@@ -79,6 +79,18 @@ function EditChartPage() {
   // ChartWrapper settings for the display page, saved in the chart's `wrapper`
   const [wrapper, setWrapper] = useState<ChartWrapperSettings>(DEFAULT_WRAPPER);
   const descriptionMissing = chartDescription.trim().length === 0;
+  // The "Info" step starts collapsed. A chart saved before the description was
+  // required opens it, so the reason Save is disabled is in sight; set once on
+  // load, so the panel does not close while the description is being typed.
+  const [setupOpen, setSetupOpen] = useState(false);
+  function goToDescription() {
+    // Re-open the step even if it was collapsed by hand, then focus the field.
+    setSetupOpen(false);
+    setTimeout(() => {
+      setSetupOpen(true);
+      setTimeout(() => document.getElementById("chart_description")?.focus(), 0);
+    }, 0);
+  }
   const [isSaving, setIsSaving] = useState(false);
   const { settings } = useSettingsStore();
   const [previewScheme, setPreviewScheme] = useState<ChartColorScheme>(
@@ -129,6 +141,7 @@ function EditChartPage() {
             });
             setChartName(chartData.name || "");
             setChartDescription(chartData.description || "");
+            if (!chartData.description?.trim()) setSetupOpen(true);
             setChartPublish(api.isPublishingEnabled() ? (chartData.publish ?? true) : false);
             setDataTransform(chartData.config?.dataTransform ?? null);
             setShowDescription(chartData.config?.showDescription !== false);
@@ -160,7 +173,8 @@ function EditChartPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paramId]);
 
-  const haveData = data && data[0].length > 0 ? true : dataSource ? true : false;
+  // A chart saved with an empty data array has no first row.
+  const haveData = (Array.isArray(data) && data[0]?.length > 0) || !!dataSource;
   const isConfigStep = state.matches("config");
 
   // Announce step transitions via aria-live so AT users learn that the next
@@ -332,6 +346,16 @@ function EditChartPage() {
             {t(`header.actions.saveAndExit.default`)}
           </button>
         </div>
+        {!!chart && descriptionMissing && (
+          // Why Save is disabled, next to it: the description is required
+          // (it is the chart's text alternative) and may sit in a collapsed step.
+          <p className="w-full text-sm text-error flex flex-wrap items-center justify-end gap-x-2">
+            {t(`header.descriptionMissing.label`, "Per salvare serve una descrizione del grafico.")}
+            <button type="button" className="link link-error font-semibold" onClick={goToDescription}>
+              {t(`header.descriptionMissing.action`, "Aggiungi la descrizione")}
+            </button>
+          </p>
+        )}
       </div>
 
       <div
@@ -350,7 +374,7 @@ function EditChartPage() {
               title={t(`body.options.setup.title`)}
               description={t(`body.options.setup.description`)}
               Icon={FaInfo}
-              isOpen={false}
+              isOpen={setupOpen}
               isDisabled={false}
               index={0}
               stepNumber={1}

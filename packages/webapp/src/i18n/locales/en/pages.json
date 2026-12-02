@@ -70,6 +70,10 @@
                 "mapTitle": "Edit map"
             },
             "header": {
+                "descriptionMissing": {
+                    "label": "A description is needed to save: it is the chart's text alternative.",
+                    "action": "Add the description"
+                },
                 "pageTitle": {
                     "new": "New chart",
                     "edit": "Edit chart"
@@ -502,6 +506,10 @@
                 }
             },
             "header": {
+                "descriptionMissing": {
+                    "label": "A description is needed to save: it is the KPI group's text alternative.",
+                    "action": "Add the description"
+                },
                 "actions": {
                     "back": {
                         "label": "Back to list"

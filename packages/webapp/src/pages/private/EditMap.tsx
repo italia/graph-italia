@@ -232,6 +232,16 @@ export default function EditMapPage() {
             )}
           </button>
         </div>
+        {!!chart && descriptionMissing && (
+          // Why Save is disabled, next to it: the description is required
+          // (it is the text alternative) and the field may be out of sight.
+          <p className="w-full text-sm text-error flex flex-wrap items-center justify-end gap-x-2">
+            {t(`header.descriptionMissing.label`, "Per salvare serve una descrizione del grafico.")}
+            <button type="button" className="link link-error font-semibold" onClick={() => document.getElementById("chart_description")?.focus()}>
+              {t(`header.descriptionMissing.action`, "Aggiungi la descrizione")}
+            </button>
+          </p>
+        )}
       </div>
 
       <div className="mx-auto px-4 lg:px-10 pb-10">

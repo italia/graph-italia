@@ -70,6 +70,10 @@
                 "mapTitle": "Modifica mappa"
             },
             "header": {
+                "descriptionMissing": {
+                    "label": "Per salvare serve una descrizione del grafico: è il suo testo alternativo.",
+                    "action": "Aggiungi la descrizione"
+                },
                 "pageTitle": {
                     "new": "Nuovo grafico",
                     "edit": "Modifica grafico"
@@ -502,6 +506,10 @@
                 }
             },
             "header": {
+                "descriptionMissing": {
+                    "label": "Per salvare serve una descrizione del gruppo KPI: è il suo testo alternativo.",
+                    "action": "Aggiungi la descrizione"
+                },
                 "actions": {
                     "back": {
                         "label": "Torna alla lista"

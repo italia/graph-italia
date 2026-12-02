@@ -200,6 +200,18 @@ function EditKpiGroupPage() {
   const navigate = useNavigate();
   const kpiConfigFormRef = useRef<KpiConfigFormHandle>(null);
   const [addFormKey, setAddFormKey] = useState(0);
+  // The "Info" step starts collapsed: a group saved before the description was
+  // required opens it once loaded, so the reason Save is disabled is in sight.
+  const [setupOpen, setSetupOpen] = useState(false);
+  const setupAutoOpened = useRef(false);
+  function goToDescription() {
+    // Re-open the step even if it was collapsed by hand, then focus the field.
+    setSetupOpen(false);
+    setTimeout(() => {
+      setSetupOpen(true);
+      setTimeout(() => document.getElementById("kpigroup_description")?.focus(), 0);
+    }, 0);
+  }
   const { settings } = useSettingsStore();
   const [previewScheme, setPreviewScheme] = useState<ChartColorScheme>(
     settings?.preferredTheme === "dark" ? "dark" : "light",
@@ -233,6 +245,12 @@ function EditKpiGroupPage() {
     error,
     pendingChanges,
   } = useEditKpiGroupStore();
+
+  useEffect(() => {
+    if (setupAutoOpened.current || !id || !loaded) return;
+    setupAutoOpened.current = true;
+    if (!description?.trim()) setSetupOpen(true);
+  }, [id, loaded, description]);
 
   useUnsavedChanges(pendingChanges, t("unsavedChanges"));
 
@@ -315,6 +333,16 @@ function EditKpiGroupPage() {
         >
           {t("header.actions.save.default")}
         </button>
+        {loaded && !description?.trim() && (
+          // Why Save is disabled, next to it: the description is required
+          // (it is the text alternative) and the field may be out of sight.
+          <p className="w-full text-sm text-error flex flex-wrap items-center justify-end gap-x-2">
+            {t(`header.descriptionMissing.label`, "Per salvare serve una descrizione del gruppo KPI.")}
+            <button type="button" className="link link-error font-semibold" onClick={goToDescription}>
+              {t(`header.descriptionMissing.action`, "Aggiungi la descrizione")}
+            </button>
+          </p>
+        )}
       </div>
 
       {error && (
@@ -331,7 +359,7 @@ function EditKpiGroupPage() {
             <EditStepComponent
               title={t("body.options.setup.title")}
               Icon={FaInfo}
-              isOpen={false}
+              isOpen={setupOpen}
               isDisabled={false}
               index={0}
               status="completed"
