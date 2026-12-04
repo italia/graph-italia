@@ -977,7 +977,7 @@
             },
             "actions": {
                 "generate": {
-                    "label": "Genera dati"
+                    "label": "Genera dataset"
                 }
             },
             "status": {
@@ -1006,7 +1006,7 @@
                 },
                 "actions": {
                     "generate": {
-                        "label": "Genera POI"
+                        "label": "Genera dataset"
                     }
                 }
             },

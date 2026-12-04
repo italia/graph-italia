@@ -616,14 +616,14 @@
     "utility": {
         "generateDataPage": {
             "header": {
-                "title": "Genera dati",
-                "description": "Crea un dataset casuale con righe, colonne e intervallo di valori configurabili. Usalo per provare i grafici o esportarlo come CSV/JSON."
+                "title": "Genera dataset",
+                "description": "Crea un dataset di esempio con righe, colonne e valori di intervallo configurabili. Esporta il tuo dataset in CSV o JSON per fare dei test con le differenti tipologie di grafici."
             }
         },
         "generatePoiPage": {
             "header": {
-                "title": "Genera dati POI",
-                "description": "Crea un dataset POI casuale. Usalo per provare i grafici o esportarlo come CSV/JSON."
+                "title": "Genera dati per mappa",
+                "description": "Crea un dataset di tipo POI per creare una base dati di esempio per le tue mappe a punti. Esporta il tuo dataset in CSV o JSON per fare dei test con le mappe."
             }
         },
         "loadRemoteDataPage": {
