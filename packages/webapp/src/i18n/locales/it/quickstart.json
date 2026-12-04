@@ -1,7 +1,7 @@
 {
     "back": "Torna alla home",
     "title": "Come iniziare",
-    "description": "Dal primo accesso all'integrazione del tuo primo grafico: segui questa guida per scoprire come utilizzare Graph Italia.",
+    "description": "Dal primo accesso all'integrazione del tuo primo grafico sul tuo sito o piattaforma: segui questa guida per scoprire come utilizzare Graph Italia.",
     "guide": {
         "account": {
             "title": "Registrati e accedi",
@@ -51,6 +51,7 @@
             "title": "Salva, condividi e integra",
             "items": [
                 "Una volta ultimate le modifiche clicca su <strong>Salva</strong>: il tuo grafico comparirà nella lista dei tuoi progetti personali in <strong>Area privata</strong>.",
+                "I grafici e le dashboard sono sempre <strong>privati</strong>: il materiale creato sulla piattaforma è visibile soltanto a chi l'ha creato e con chi viene condiviso.",
                 "Per lavorarci con i colleghi crea un'<strong>organizzazione</strong> (menu utente → <strong>Organizzazioni</strong>), invita i membri via email e trasferisci il progetto: tutti vedono e modificano gli stessi elementi, ognuno elimina solo quelli che ha creato, e tu ne resti proprietario.",
                 "Su questa istanza la pubblicazione è disattivata: grafici e dashboard non hanno un link pubblico e restano visibili solo a chi accede al progetto.",
                 "Per mostrarli nel tuo sito o applicativo web genera una <strong>chiave API</strong> di sola lettura del progetto e usa la libreria React <strong>graph-italia-components</strong> (oppure le API REST o il client <strong>graph-italia-cli</strong>) indicando la chiave e l'identificativo dell'elemento."

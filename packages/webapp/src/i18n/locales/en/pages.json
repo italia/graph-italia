@@ -616,14 +616,14 @@
     "utility": {
         "generateDataPage": {
             "header": {
-                "title": "Generate data",
-                "description": "Create a random dataset with configurable rows, columns and value range. Use it to try charts or export as CSV/JSON."
+                "title": "Generate dataset",
+                "description": "Create a sample dataset with configurable rows, columns and value ranges. Export your dataset as CSV or JSON to test the different chart types."
             }
         },
         "generatePoiPage": {
             "header": {
-                "title": "Generate POI data",
-                "description": "Create a random POI dataset. Use it to try charts or export as CSV/JSON."
+                "title": "Generate map data",
+                "description": "Create a POI dataset to build sample data for your point maps. Export your dataset as CSV or JSON to test your maps."
             }
         },
         "loadRemoteDataPage": {

@@ -1,9 +1,9 @@
 {
   "hero": {
     "chip": "Open Source · AGPL-3.0",
-    "headline1": "Dai forma ai tuoi dati",
-    "headlineGradient": "trasformandoli in grafici",
-    "subheadline": "Usa Graph Italia per convertire la tua base dati da un file CSV o JSON in grafici interattivi. L'interfaccia intuitiva facilita la navigazione e semplifica l'utilizzo della piattaforma.",
+    "headline1": "Trasforma i tuoi dati",
+    "headlineGradient": "in grafici e dashboard",
+    "subheadline": "Parti da un file CSV o JSON e ottieni visualizzazioni interattive in pochi passi.",
     "ctas": {
       "login": "Accedi",
       "myCharts": "Vai ai miei grafici",
@@ -11,19 +11,19 @@
     },
     "badges": [
       "Semplice",
-      "Facile",
-      "Immediato"
+      "Versatile",
+      "Open Source"
     ]
   },
   "features": {
     "label": "Come funziona?",
-    "title": "Trasforma i tuoi dati in grafici in pochi passi",
-    "subtitle": "Dalla base dati alla creazione dei grafici e alla loro integrazione nei tuoi siti, Graph Italia ti accompagna su tutto il flusso di lavoro.",
+    "title": "Graph Italia è facile da usare",
+    "subtitle": "Inizia da una base dati esistente oppure, creane una di esempio, e inizia a dare vita ai tuoi grafici.",
     "items": [
       {
         "emoji": "📊",
-        "title": "Diversi stili di grafici",
-        "description": "Scegli il grafico che meglio rappresenta i tuoi dati da un'ampia libreria. Tutti i grafici di Graph Italia sono accessibili e responsive."
+        "title": "Diversi stili",
+        "description": "Scegli il grafico che meglio rappresenta i tuoi dati da un'ampia libreria."
       },
       {
         "emoji": "💾",
@@ -39,12 +39,12 @@
       {
         "emoji": "🎨",
         "title": "Personalizzazione semplificata",
-        "description": "Graph Italia mette a disposizione diversi parametri per la personalizzazione del layout dei grafici in modo semplice e intuitivo."
+        "description": "Graph Italia offre diversi parametri per personalizzare il layout dei grafici in modo semplice e intuitivo."
       },
       {
         "emoji": "♿",
-        "title": "Grafici accessibili by design",
-        "description": "Tutti i componenti usati nella creazione dei grafici rispettano le linee guida di accessibilità per il web."
+        "title": "Accessibilità by design",
+        "description": "Tutti i componenti di Graph Italia rispettano le linee guida di accessibilità per il web."
       },
       {
         "emoji": "🌍",
@@ -76,7 +76,7 @@
     "copied": "Copiato!"
   },
   "cta": {
-    "title": "Pronto a dare forma ai tuoi dati?",
+    "title": "Dai forma ai tuoi grafici",
     "subtitle": "Scopri la nostra guida all'utilizzo e inizia a creare i tuoi grafici.",
     "primary": "Vai alla Guida",
     "secondaryUser": "Vai ai miei grafici",
