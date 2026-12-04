@@ -1,9 +1,9 @@
 {
   "hero": {
     "chip": "Open Source · AGPL-3.0",
-    "headline1": "Shape your data",
-    "headlineGradient": "by turning it into charts",
-    "subheadline": "Use Graph Italia to turn your data, from a CSV or JSON file, into interactive charts. The intuitive interface makes navigation easy and the platform simple to use.",
+    "headline1": "Turn your data",
+    "headlineGradient": "into charts and dashboards",
+    "subheadline": "Start from a CSV or JSON file and get interactive visualizations in a few steps.",
     "ctas": {
       "login": "Log in",
       "myCharts": "Go to my charts",
@@ -11,19 +11,19 @@
     },
     "badges": [
       "Simple",
-      "Easy",
-      "Immediate"
+      "Versatile",
+      "Open Source"
     ]
   },
   "features": {
     "label": "How does it work?",
-    "title": "Turn your data into charts in a few steps",
-    "subtitle": "From your data to creating charts and integrating them in your websites, Graph Italia supports you throughout the workflow.",
+    "title": "Graph Italia is easy to use",
+    "subtitle": "Start from an existing dataset or create a sample one, and start bringing your charts to life.",
     "items": [
       {
         "emoji": "📊",
-        "title": "Different chart styles",
-        "description": "Pick the chart that best represents your data from a wide library. All Graph Italia charts are accessible and responsive."
+        "title": "Different styles",
+        "description": "Pick the chart that best represents your data from a wide library."
       },
       {
         "emoji": "💾",
@@ -43,8 +43,8 @@
       },
       {
         "emoji": "♿",
-        "title": "Accessible charts by design",
-        "description": "All the components used to build the charts follow the web accessibility guidelines."
+        "title": "Accessibility by design",
+        "description": "All Graph Italia components follow the web accessibility guidelines."
       },
       {
         "emoji": "🌍",
@@ -76,7 +76,7 @@
     "copied": "Copied!"
   },
   "cta": {
-    "title": "Ready to shape your data?",
+    "title": "Shape your charts",
     "subtitle": "Read our user guide and start creating your charts.",
     "primary": "Go to the Guide",
     "secondaryUser": "Go to my charts",
