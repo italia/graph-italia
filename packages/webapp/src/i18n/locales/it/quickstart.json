@@ -22,39 +22,38 @@
             "title": "Crea un nuovo elemento",
             "items": [
                 "All'interno dell'<strong>Area privata</strong> clicca su <strong>Crea nuovo</strong> e scegli la tipologia di elemento che vuoi creare: un grafico, un gruppo KPI, una mappa oppure una dashboard.",
-                "Dai un titolo al tuo elemento, se necessario puoi aggiungere una descrizione per facilitarne l'identificazione. Entrambe le informazioni possono essere cambiate dall'editor."
+                "Dai un titolo al tuo elemento, se necessario puoi aggiungere una descrizione per facilitarne l'identificazione. Entrambe le informazioni possono essere modificate dall'editor."
             ]
         },
         "data": {
             "title": "Importa i tuoi dati",
             "items": [
-                "Su <strong>Carica i tuoi dati</strong> puoi importare i tuoi dati da un file CSV o JSON oppure collegare le informazioni da una URL esterna.",
-                "Dopo il caricamento, rivedi la struttura della tabella e sistema se necessario. Potrai filtrare e riordinare le colonne, rinominare le intestazioni, trasporre righe e colonne. Nota bene: se i dati hanno righe ripetute, l'editor propone un'<strong>aggregazione</strong> dei dati (conteggio, somma o media)."
+                "Su <strong>Carica i tuoi dati</strong> puoi importare i tuoi dati da un file CSV o JSON o da un URL esterno.",
+                "Dopo il caricamento, rivedi la struttura della tabella. Potrai filtrare e riordinare le colonne, rinominare le intestazioni, trasporre righe e colonne. Nota bene: se i dati hanno righe ripetute, l'editor propone un'<strong>aggregazione</strong> dei dati (conteggio, somma o media)."
             ]
         },
         "configure": {
             "title": "Configura il grafico",
             "items": [
-                "Scegli la tipologia di grafico che vuoi creare a scelta tra <strong>barre, linee, a torta o mappa</strong>, e vedi l'anteprima che si crea contestualmente.",
-                "Puoi configurare e personalizzare il tuo grafico utilizzando le impostazioni disponibili. Nelle <strong>Configurazioni avanzate</strong> troverai la possibilità di creare e impostare tooltip, griglia e assi."
+                "Scegli la tipologia di grafico che vuoi creare a scelta tra <strong>barre, linee, a torta o mappa</strong>, visualizzandone l'anteprima.",
+                "Puoi configurare e personalizzare il tuo grafico utilizzando le impostazioni disponibili. Nelle <strong>Configurazioni avanzate</strong> puoi creare e impostare tooltip, griglia e assi."
             ]
         },
         "share": {
             "title": "Salva, condividi e integra",
             "items": [
-                "Una volta ultimate le modifiche clicca su <strong>Salva</strong>: il tuo grafico comparirà nella lista dei tuoi progetti personali in <strong>Area privata</strong>.",
-                "Per lavorarci con i colleghi crea un'<strong>organizzazione</strong> (menu utente → <strong>Organizzazioni</strong>), invita i membri via email e trasferisci il progetto: tutti vedono e modificano gli stessi elementi, ognuno elimina solo quelli che ha creato, e tu ne resti proprietario.",
-                "Per mostrarli nel tuo sito o applicativo web genera una <strong>chiave API</strong> di sola lettura del progetto e usa la libreria React <strong>graph-italia-components</strong> (oppure le API REST o il client <strong>graph-italia-cli</strong>) indicando la chiave e l'identificativo dell'elemento."
+                "Una volta ultimate le modifiche clicca su <strong>Salva</strong>: il tuo grafico comparirà nella lista dei tuoi progetti personali in <strong>Area privata</strong>, visibili solo a te.",
+                "Per condividerlo e lavorarci con i colleghi crea un'<strong>organizzazione</strong> (menu utente → <strong>Organizzazioni</strong>), invita i membri via email e trasferisci il progetto: tutti vedono e modificano gli stessi elementi, ognuno può eliminare solo quelli che ha creato, e tu ne resti proprietario.",
+                "Per integrare i grafici nel tuo sito o applicativo web genera una <strong>chiave API</strong> di sola lettura del progetto e usa la libreria React <strong>graph-italia-components</strong> (oppure le API REST o il client <strong>graph-italia-cli</strong>) indicando la chiave e l'identificativo dell'elemento."
             ]
         },
         "sharePrivate": {
             "title": "Salva, condividi e integra",
             "items": [
-                "Una volta ultimate le modifiche clicca su <strong>Salva</strong>: il tuo grafico comparirà nella lista dei tuoi progetti personali in <strong>Area privata</strong>.",
-                "I grafici e le dashboard sono sempre <strong>privati</strong>: il materiale creato sulla piattaforma è visibile soltanto a chi l'ha creato e con chi viene condiviso.",
-                "Per lavorarci con i colleghi crea un'<strong>organizzazione</strong> (menu utente → <strong>Organizzazioni</strong>), invita i membri via email e trasferisci il progetto: tutti vedono e modificano gli stessi elementi, ognuno elimina solo quelli che ha creato, e tu ne resti proprietario.",
+                "Una volta ultimate le modifiche clicca su <strong>Salva</strong>: il tuo grafico comparirà nella lista dei tuoi progetti personali in <strong>Area privata</strong>, visibili solo a te.",
+                "Per condividerlo e lavorarci con i colleghi crea un'<strong>organizzazione</strong> (menu utente → <strong>Organizzazioni</strong>), invita i membri via email e trasferisci il progetto: tutti vedono e modificano gli stessi elementi, ognuno può eliminare solo quelli che ha creato, e tu ne resti proprietario.",
                 "Su questa istanza la pubblicazione è disattivata: grafici e dashboard non hanno un link pubblico e restano visibili solo a chi accede al progetto.",
-                "Per mostrarli nel tuo sito o applicativo web genera una <strong>chiave API</strong> di sola lettura del progetto e usa la libreria React <strong>graph-italia-components</strong> (oppure le API REST o il client <strong>graph-italia-cli</strong>) indicando la chiave e l'identificativo dell'elemento."
+                "Per integrare i grafici nel tuo sito o applicativo web genera una <strong>chiave API</strong> di sola lettura del progetto e usa la libreria React <strong>graph-italia-components</strong> (oppure le API REST o il client <strong>graph-italia-cli</strong>) indicando la chiave e l'identificativo dell'elemento."
             ]
         },
         "dashboard": {

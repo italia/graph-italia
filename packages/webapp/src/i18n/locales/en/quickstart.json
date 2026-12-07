@@ -22,39 +22,38 @@
             "title": "Create a new item",
             "items": [
                 "In your <strong>private area</strong> click <strong>Create new</strong> and choose the kind of item you want to create: a chart, a KPI group, a map or a dashboard.",
-                "Give your item a title and, if needed, add a description to make it easier to identify. Both can be changed from the editor."
+                "Give your item a title and, if needed, add a description to make it easier to identify. Both can be edited from the editor."
             ]
         },
         "data": {
             "title": "Import your data",
             "items": [
-                "In <strong>Load your data</strong> you can import your data from a CSV or JSON file, or link the information from an external URL.",
-                "After loading, review the table structure and adjust it if needed. You can filter and reorder columns, rename headers, transpose rows and columns. Please note: if the data has repeated rows, the editor suggests an <strong>aggregation</strong> of the data (count, sum or mean)."
+                "In <strong>Load your data</strong> you can import your data from a CSV or JSON file or from an external URL.",
+                "After loading, review the table structure. You can filter and reorder columns, rename headers, transpose rows and columns. Please note: if the data has repeated rows, the editor suggests an <strong>aggregation</strong> of the data (count, sum or mean)."
             ]
         },
         "configure": {
             "title": "Configure the chart",
             "items": [
-                "Choose the kind of chart you want to create among <strong>bars, lines, pie or map</strong>, and watch the preview build up as you go.",
+                "Choose the kind of chart you want to create among <strong>bars, lines, pie or map</strong>, and see its preview.",
                 "You can configure and customize your chart with the available settings. In <strong>Advanced settings</strong> you can create and set up tooltip, grid and axes."
             ]
         },
         "share": {
             "title": "Save, share and integrate",
             "items": [
-                "Once your changes are done click <strong>Save</strong>: your chart will appear in the list of your personal projects in the <strong>private area</strong>.",
-                "To work on it with your colleagues create an <strong>organization</strong> (user menu → <strong>Organizations</strong>), invite the members by email and transfer the project: everyone sees and edits the same items, each one deletes only what they created, and you remain its owner.",
-                "To show them in your website or web application generate a read-only project <strong>API key</strong> and use the React library <strong>graph-italia-components</strong> (or the REST API or the <strong>graph-italia-cli</strong> client) with the key and the item identifier."
+                "Once your changes are done click <strong>Save</strong>: your chart will appear in the list of your personal projects in the <strong>private area</strong>, visible only to you.",
+                "To share it and work on it with your colleagues create an <strong>organization</strong> (user menu → <strong>Organizations</strong>), invite the members by email and transfer the project: everyone sees and edits the same items, each one can delete only what they created, and you remain its owner.",
+                "To integrate the charts in your website or web application generate a read-only project <strong>API key</strong> and use the React library <strong>graph-italia-components</strong> (or the REST API or the <strong>graph-italia-cli</strong> client) with the key and the item identifier."
             ]
         },
         "sharePrivate": {
             "title": "Save, share and integrate",
             "items": [
-                "Once your changes are done click <strong>Save</strong>: your chart will appear in the list of your personal projects in the <strong>private area</strong>.",
-                "Charts and dashboards are always <strong>private</strong>: what you create on the platform is visible only to the person who created it and to the people it is shared with.",
-                "To work on it with your colleagues create an <strong>organization</strong> (user menu → <strong>Organizations</strong>), invite the members by email and transfer the project: everyone sees and edits the same items, each one deletes only what they created, and you remain its owner.",
+                "Once your changes are done click <strong>Save</strong>: your chart will appear in the list of your personal projects in the <strong>private area</strong>, visible only to you.",
+                "To share it and work on it with your colleagues create an <strong>organization</strong> (user menu → <strong>Organizations</strong>), invite the members by email and transfer the project: everyone sees and edits the same items, each one can delete only what they created, and you remain its owner.",
                 "On this instance publishing is turned off: charts and dashboards have no public link and stay visible only to the people who access the project.",
-                "To show them in your website or web application generate a read-only project <strong>API key</strong> and use the React library <strong>graph-italia-components</strong> (or the REST API or the <strong>graph-italia-cli</strong> client) with the key and the item identifier."
+                "To integrate the charts in your website or web application generate a read-only project <strong>API key</strong> and use the React library <strong>graph-italia-components</strong> (or the REST API or the <strong>graph-italia-cli</strong> client) with the key and the item identifier."
             ]
         },
         "dashboard": {

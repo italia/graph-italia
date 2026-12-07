@@ -70,8 +70,11 @@ describe("applyInstanceFlags", () => {
     for (const [path, chapter] of Object.entries(CHAPTERS)) {
       const out = applyInstanceFlags(chapter, { publishing: false, password: true });
       expect(out, path).not.toMatch(/24 ore|24-hour|24 hours|pubblico\/privato|public\/private/i);
-      // The sharing chapter explains that the visibility setting is absent.
-      if (!path.endsWith("/condivisione.md")) {
+      // The sharing chapter explains that the visibility setting is absent,
+      // the introduction that every item is private.
+      if (path.endsWith("/introduzione.md")) {
+        expect(out, path).not.toMatch(/\*\*pubblica\*\*|\*\*public\*\*/i);
+      } else if (!path.endsWith("/condivisione.md")) {
         expect(out, path).not.toMatch(/visibilit/i);
       }
     }
