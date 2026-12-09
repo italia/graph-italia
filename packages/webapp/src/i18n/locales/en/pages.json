@@ -628,9 +628,9 @@
         },
         "loadRemoteDataPage": {
             "title": "Sample datasets",
-            "intro": "A collection of real Open Data datasets, not ready-made charts: you can browse them here and use them as the basis for a chart.",
-            "howTo": "To use one in a chart: copy the dataset URL, then in the chart editor, at the \"Load your data\" step, pick the \"Remote URL\" tab and paste it.",
-            "linkIntro": "More Open Data sources:",
+            "intro": "Browse the collection of sample data from the public administration to use as the basis for your charts.",
+            "howTo": "To use them: copy the URL of the chosen dataset, then in the chart editor, at the \"Load your data\" step, pick the \"Remote URL\" tab and paste it.",
+            "linkIntro": "You can find more Open data sources on:",
             "link": "Dati Italia, Government and public services",
             "examples": {
                 "title": "Available datasets",
