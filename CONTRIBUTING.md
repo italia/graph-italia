@@ -44,11 +44,13 @@ Usa lo stile [Conventional Commits](https://www.conventionalcommits.org/), come 
 
 ## Prima di aprire la pull request
 
-Le pipeline su GitHub costruiscono le immagini ma non eseguono i test: eseguili in locale.
+Esegui i test in locale prima di aprire la pull request: su GitHub li riesegue il workflow `test.yml`, uno per pacchetto, e una pull request con test falliti non va unita.
 
 ```bash
 cd packages/server && bun test        # test del server (Bun, senza database reale)
 cd packages/webapp && bun run test    # test della webapp (Vitest), accessibilità inclusa
+cd packages/components && bun run test  # test della libreria graph-italia-components (Vitest)
+cd packages/client && bun run test    # test del client graph-italia-cli (Bun)
 bun run build                         # dalla root: build di tutti i pacchetti
 ```
 

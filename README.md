@@ -1139,12 +1139,13 @@ Il progetto utilizza **GitHub Actions** per l'integrazione continua e il deploym
 
 | Workflow | Quando parte | Cosa fa |
 | --- | --- | --- |
+| `test.yml` | pull request verso `main` e `develop`, push su `develop`, avvio manuale | esegue i test di ogni pacchetto (`bun run test` in `server`, `webapp`, `components`, `client`), un job per pacchetto in parallelo. Una nuova esecuzione sullo stesso branch annulla la precedente |
 | `release.yml` | push su `main` e `develop`, tag `v*.*.*`, pull request verso `main` e `develop`, avvio manuale | build delle immagini Docker di server e webapp; sulle pull request solo la build di verifica, senza pubblicare immagini né chart; deploy su test (push su `develop`) e in produzione (tag), pubblicazione npm della libreria (tag). Dettagli nella sezione seguente |
 | `update-ipa-enti.yml` | ogni lunedì alle 05:00 UTC, avvio manuale | aggiorna l'elenco degli enti IndicePA (`data/ipa-enti.json`) e, se cambia, apre una pull request verso `develop` |
 | `deploy-ui-example-pages.yml` | push su `main`, avvio manuale | pubblica l'app di esempio su GitHub Pages (richiede GitHub Pages attivo nel repository) |
 | `pullfrog.yml` | avvio manuale | esegue un agente su richiesta, con un prompt passato come input |
 
-Non c'è un workflow separato di sola CI: il vecchio `ci.yml` (installazione e `bun run build`) è stato rimosso perché duplicava la build già fatta da `release.yml`. **Nessun workflow esegue i test**: vanno eseguiti in locale prima di aprire una pull request (vedi [`CONTRIBUTING.md`](CONTRIBUTING.md)).
+Non c'è un workflow separato di sola CI: il vecchio `ci.yml` (installazione e `bun run build`) è stato rimosso perché duplicava la build già fatta da `release.yml`. I test li esegue `test.yml`; conviene comunque eseguirli in locale prima di aprire una pull request (vedi [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
 #### Workflow Release (`.github/workflows/release.yml`)
 
@@ -1366,7 +1367,7 @@ Il progetto include test automatizzati per server e webapp (non ancora per `comp
 | `packages/server` | Bun test runner (`bun test`) | Route Hono (auth, charts, dashboards, datasources, orgs, projects, apikeys, rate limiting, middleware) — Prisma e servizi esterni (email, S3, OpenAI) sono mockati con `mock.module(...)`, nessun test tocca un database reale | `bun test` (o `bun test tests/<file>.test.ts` per un singolo file), da `packages/server` |
 | `packages/webapp` | Vitest + Testing Library + `happy-dom` | Test di accessibilità (`vitest-axe`, WCAG) su componenti/pagine chiave — form labels, heading, messaggi di stato, etichette interattive, paginazione da tastiera, pagina org, landing page, dialog, ecc. (`src/tests/a11y/`) | `bun run test` (once), `bun run test:watch`, `bun run test:ui`, da `packages/webapp` o dalla root |
 
-La CI (`release.yml`) esegue oggi solo la build delle immagini, non l'intera suite di test come gate — i test dei singoli pacchetti restano comunque la rete di sicurezza per chi modifica quel codice e vanno eseguiti localmente prima di aprire una PR (vedi `packages/server/README.md` e `packages/webapp/README.md`, sezioni "come contribuire").
+La CI esegue i test di tutti i pacchetti sulle pull request (`test.yml`) e la build delle immagini (`release.yml`) — conviene comunque eseguire i test localmente prima di aprire una PR (vedi `packages/server/README.md` e `packages/webapp/README.md`, sezioni "come contribuire").
 
 Aree ancora senza test dedicati: `packages/components` (nessun test di componenti React), `packages/client` (codice generato, non testato direttamente), test end-to-end cross-pacchetto.
 
@@ -1644,7 +1645,7 @@ Le regole complete sono in [`CONTRIBUTING.md`](CONTRIBUTING.md); partecipando ac
 1. **Issue**: usa i template in `.github/ISSUE_TEMPLATE/` (segnalazione bug in italiano/inglese) per aprire una issue su GitHub — è il canale con cui i maintainer tracciano bug e richieste.
 2. **Branching e PR**: parti sempre da `main` aggiornato, crea un branch `feature/<nome>`, apri la PR verso `develop` (che si deploya automaticamente sull'ambiente di test) — vedi la sezione [GitFlow e Branching Strategy](#gitflow-e-branching-strategy) più sopra per il flusso completo fino al rilascio in produzione via tag semantico.
 3. **Dove intervenire per singolo pacchetto**: ogni pacchetto ha una sezione "come contribuire"/"taking part in development" nel proprio README con le convenzioni specifiche — [`packages/server/README.md`](packages/server/README.md) (rotte, schema Prisma, test Bun), [`packages/webapp/README.md`](packages/webapp/README.md) (routing, stato Zustand/XState, i18n, accessibilità), [`packages/components/README.md`](packages/components/README.md) (peer dependency, build Rollup, release npm), [`packages/client/README.md`](packages/client/README.md) (rigenerazione via Orval, mai editare `src/client.ts`/`src/model/` a mano).
-4. **Test prima della PR**: `bun test` da `packages/server`, `bun run test` da `packages/webapp`, e `bun run build` dalla root per verificare che tutti i pacchetti si buildino. Le pipeline su GitHub costruiscono le immagini ma non eseguono i test: vanno eseguiti in locale.
+4. **Test prima della PR**: `bun test` da `packages/server`, `bun run test` da `packages/webapp`, e `bun run build` dalla root per verificare che tutti i pacchetti si buildino. Gli stessi test girano su GitHub (`test.yml`) a ogni pull request.
 5. **Accessibilità**: essendo un progetto per siti della PA, la conformità WCAG lato webapp non è opzionale — se tocchi markup o componenti condivisi, verifica/estendi i test in `packages/webapp/src/tests/a11y/`.
 6. **Segreti**: non committare mai `.env`/credenziali reali; il repo ha GitGuardian (`.gitguardian.yaml`) configurato per intercettarli, ma resta responsabilità di chi contribuisce non introdurli.
 
