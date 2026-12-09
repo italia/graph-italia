@@ -634,7 +634,7 @@
             "link": "Dati Italia, Government and public services",
             "examples": {
                 "title": "Available datasets",
-                "view": "View data",
+                "downloadCsv": "Download CSV",
                 "copyUrl": "Copy URL",
                 "copied": "URL copied: paste it in the chart's \"Load your data\" step",
                 "downloadJson": "Download JSON",
@@ -642,10 +642,7 @@
             },
             "preview": {
                 "title": "Data preview",
-                "description": "The data of the selected dataset, or of another URL of your choice, is shown below. This preview does not load the data into any chart.",
-                "loading": "Loading the dataset…",
-                "loaded": "Dataset \"{{title}}\" loaded in the preview",
-                "error": "Could not load the dataset"
+                "description": "The data of a URL of your choice (a CSV or JSON file published on the web, for example one of the datasets above) is shown below. This preview does not load the data into any chart."
             }
         }
     },

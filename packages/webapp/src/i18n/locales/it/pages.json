@@ -634,7 +634,7 @@
             "link": "Dati Italia, Governo e servizi pubblici",
             "examples": {
                 "title": "Dataset disponibili",
-                "view": "Visualizza dati",
+                "downloadCsv": "Scarica CSV",
                 "copyUrl": "Copia URL",
                 "copied": "URL copiato: incollalo nel passaggio \"Carica i tuoi dati\" del grafico",
                 "downloadJson": "Scarica JSON",
@@ -642,10 +642,7 @@
             },
             "preview": {
                 "title": "Anteprima dati",
-                "description": "I dati del dataset selezionato, o di un altro URL a tua scelta, vengono mostrati qui sotto. Questa anteprima non carica i dati in nessun grafico.",
-                "loading": "Caricamento del dataset in corso…",
-                "loaded": "Dataset \"{{title}}\" caricato nell'anteprima",
-                "error": "Impossibile caricare il dataset"
+                "description": "I dati di un URL a tua scelta (un file CSV o JSON pubblicato sul web, ad esempio uno dei dataset qui sopra) vengono mostrati qui sotto. Questa anteprima non carica i dati in nessun grafico."
             }
         }
     },

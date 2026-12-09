@@ -1,5 +1,3 @@
-import Papa from "papaparse";
-import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "../../lib/toast";
 import DataMngTable from "../../components/DataMngTable";
@@ -16,19 +14,18 @@ import useStoreState from "../../lib/store/storeState";
  * The usability tests (#60, #61, #62) showed three misunderstandings: the
  * section was read as a gallery of ready-made charts, picking a dataset was
  * read as loading it into a chart, and the two blocks (loader form and
- * examples) looked unrelated. The page now says what the datasets are, puts
- * the datasets first, and makes the preview an explicit, named consequence of
- * "Visualizza dati"; "Copia URL" is the bridge to the chart editor.
+ * examples) looked unrelated. The page now says what the datasets are and puts
+ * the datasets first; "Copia URL" is the bridge to the chart editor. Each card
+ * links the dataset files (CSV, JSON): the "Visualizza dati" button, which
+ * loaded a dataset into the preview at the bottom of the page, was hard to
+ * follow and has been replaced by "Scarica CSV". The preview still shows the
+ * data of any URL typed in it.
  */
 function LoadRemoteDataPage() {
   const { t } = useTranslation("pages", {
     keyPrefix: "utility.loadRemoteDataPage",
   });
   const { rawData, setRawData } = useStoreState((state) => state);
-  const previewRef = useRef<HTMLElement>(null);
-  const [selectedUrl, setSelectedUrl] = useState<string>("");
-  const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState("");
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function handleChangeData(d: any) {
@@ -36,31 +33,6 @@ function LoadRemoteDataPage() {
     setRawData(matrix);
   }
 
-  async function viewExample(example: { title: string; dataUrls: { csv?: string } }) {
-    const url = example.dataUrls.csv;
-    if (!url) return;
-    setSelectedUrl(url);
-    setRawData(null);
-    setLoading(true);
-    setStatus(t("preview.loading"));
-    previewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    try {
-      const text = await fetch(url).then((r) => r.text());
-      Papa.parse(text, {
-        header: false,
-        skipEmptyLines: true,
-        complete: (results) => {
-          setRawData(results.data);
-          setStatus(t("preview.loaded", { title: example.title }));
-        },
-      });
-    } catch {
-      setStatus("");
-      toast.error(t("preview.error", { defaultValue: "Impossibile caricare il dataset" }));
-    } finally {
-      setLoading(false);
-    }
-  }
 
   async function copyUrl(url: string) {
     try {
@@ -120,14 +92,12 @@ function LoadRemoteDataPage() {
                     <div className="card-actions mt-2 justify-end gap-2">
                       {example.dataUrls.csv && (
                         <>
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-primary"
-                            aria-describedby="preview-heading"
-                            onClick={() => viewExample(example)}
+                          <NewTabLink
+                            href={example.dataUrls.csv}
+                            className="btn btn-sm btn-outline"
                           >
-                            {t("examples.view")}
-                          </button>
+                            {t("examples.downloadCsv")}
+                          </NewTabLink>
                           <button
                             type="button"
                             className="btn btn-sm btn-outline btn-primary"
@@ -153,7 +123,6 @@ function LoadRemoteDataPage() {
           </section>
 
           <section
-            ref={previewRef}
             aria-labelledby="preview-heading"
             className="mt-12 scroll-mt-6"
           >
@@ -163,19 +132,10 @@ function LoadRemoteDataPage() {
             <p className="mb-4 max-w-3xl text-base-content/80">
               {t("preview.description")}
             </p>
-            <div role="status" aria-live="polite" className="text-sm mb-2">
-              {status}
-            </div>
             <LoadSource
-              key={selectedUrl}
-              currentValue={selectedUrl}
+              currentValue=""
               setData={(data) => handleChangeData(data)}
             />
-            {loading && (
-              <div className="mt-4">
-                <span className="loading loading-spinner loading-sm" aria-hidden="true" />
-              </div>
-            )}
             {rawData && (
               <div className="mt-6">
                 <div className="divider" />
