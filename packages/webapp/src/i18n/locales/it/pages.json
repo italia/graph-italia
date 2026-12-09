@@ -628,9 +628,9 @@
         },
         "loadRemoteDataPage": {
             "title": "Dataset di esempio",
-            "intro": "Una raccolta di dataset Open Data reali, non di grafici già pronti: puoi consultarli qui e usarli come base per creare un grafico.",
-            "howTo": "Per usarne uno in un grafico: copia l'URL del dataset, poi nell'editor del grafico, al passaggio \"Carica i tuoi dati\", scegli la scheda \"URL remoto\" e incollalo.",
-            "linkIntro": "Altre fonti Open Data:",
+            "intro": "Consulta la raccolta dati di esempio della pubblica amministrazione da utilizzare come base per i tuoi grafici.",
+            "howTo": "Per utilizzarli: copia la URL del dataset scelto, all'interno dell'editor del grafico, nel passaggio \"Carica i tuoi dati\", scegli la scheda \"URL remoto\" e incolla.",
+            "linkIntro": "Puoi trovare altre fonti di Open data su:",
             "link": "Dati Italia, Governo e servizi pubblici",
             "examples": {
                 "title": "Dataset disponibili",
