@@ -1135,32 +1135,16 @@ flowchart TB
 
 Il progetto utilizza **GitHub Actions** per l'integrazione continua e il deployment. I workflow sono configurati nella directory `.github/workflows/`.
 
-#### Workflow CI (`.github/workflows/ci.yml`)
+#### Workflow presenti
 
-Eseguito automaticamente su:
+| Workflow | Quando parte | Cosa fa |
+| --- | --- | --- |
+| `release.yml` | push su `main` e `develop`, tag `v*.*.*`, pull request verso `main` e `develop`, avvio manuale | build delle immagini Docker di server e webapp; sulle pull request solo la build di verifica, senza pubblicare immagini né chart; deploy su test (push su `develop`) e in produzione (tag), pubblicazione npm della libreria (tag). Dettagli nella sezione seguente |
+| `update-ipa-enti.yml` | ogni lunedì alle 05:00 UTC, avvio manuale | aggiorna l'elenco degli enti IndicePA (`data/ipa-enti.json`) e, se cambia, apre una pull request verso `develop` |
+| `deploy-ui-example-pages.yml` | push su `main`, avvio manuale | pubblica l'app di esempio su GitHub Pages (richiede GitHub Pages attivo nel repository) |
+| `pullfrog.yml` | avvio manuale | esegue un agente su richiesta, con un prompt passato come input |
 
-- Push su branch `main`
-- Pull Request
-
-**Processo CI**:
-
-```mermaid
-graph LR
-    Trigger[Push/PR] --> Checkout[Checkout Code]
-    Checkout --> SetupBun[Setup Bun 1.1.27]
-    SetupBun --> Install[Install Dependencies<br/>bun install --frozen-lockfile]
-    Install --> Build[Build All Packages<br/>bun run build]
-    Build --> Result{Success?}
-    Result -->|Sì| Pass[CI Passed]
-    Result -->|No| Fail[CI Failed]
-```
-
-**Steps**:
-
-1. Checkout del codice sorgente
-2. Setup Bun runtime (versione 1.1.27)
-3. Installazione dipendenze con lockfile frozen
-4. Build di tutti i pacchetti (`bun run build`)
+Non c'è un workflow separato di sola CI: il vecchio `ci.yml` (installazione e `bun run build`) è stato rimosso perché duplicava la build già fatta da `release.yml`. **Nessun workflow esegue i test**: vanno eseguiti in locale prima di aprire una pull request (vedi [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
 #### Workflow Release (`.github/workflows/release.yml`)
 
@@ -1168,7 +1152,7 @@ Eseguito su:
 
 - Push su branch `main` o `develop`
 - Tag con pattern `v*` (es. `v1.0.0`)
-- Pull Request su `main` (solo build, no push)
+- Pull Request su `main` e `develop` (solo build, nessuna immagine pubblicata)
 
 **Processo Release Completo**:
 
@@ -1382,7 +1366,7 @@ Il progetto include test automatizzati per server e webapp (non ancora per `comp
 | `packages/server` | Bun test runner (`bun test`) | Route Hono (auth, charts, dashboards, datasources, orgs, projects, apikeys, rate limiting, middleware) — Prisma e servizi esterni (email, S3, OpenAI) sono mockati con `mock.module(...)`, nessun test tocca un database reale | `bun test` (o `bun test tests/<file>.test.ts` per un singolo file), da `packages/server` |
 | `packages/webapp` | Vitest + Testing Library + `happy-dom` | Test di accessibilità (`vitest-axe`, WCAG) su componenti/pagine chiave — form labels, heading, messaggi di stato, etichette interattive, paginazione da tastiera, pagina org, landing page, dialog, ecc. (`src/tests/a11y/`) | `bun run test` (once), `bun run test:watch`, `bun run test:ui`, da `packages/webapp` o dalla root |
 
-CI (`ci.yml`) esegue oggi solo la build su tutti i pacchetti, non l'intera suite di test come gate — i test dei singoli pacchetti restano comunque la rete di sicurezza per chi modifica quel codice e vanno eseguiti localmente prima di aprire una PR (vedi `packages/server/README.md` e `packages/webapp/README.md`, sezioni "come contribuire").
+La CI (`release.yml`) esegue oggi solo la build delle immagini, non l'intera suite di test come gate — i test dei singoli pacchetti restano comunque la rete di sicurezza per chi modifica quel codice e vanno eseguiti localmente prima di aprire una PR (vedi `packages/server/README.md` e `packages/webapp/README.md`, sezioni "come contribuire").
 
 Aree ancora senza test dedicati: `packages/components` (nessun test di componenti React), `packages/client` (codice generato, non testato direttamente), test end-to-end cross-pacchetto.
 
