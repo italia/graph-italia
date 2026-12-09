@@ -1651,12 +1651,16 @@ Tutti i pacchetti del monorepo sono rilasciati sotto la stessa licenza, dichiara
 
 **GNU Affero General Public License v3.0 only** (SPDX: `AGPL-3.0-only`). A differenza della GPL "semplice", l'AGPL estende l'obbligo di redistribuire il codice sorgente (comprese le modifiche) anche a chi fa girare una versione modificata del software **come servizio di rete**, senza distribuire binari — è la clausola rilevante se pensi di forkare `packages/server`/`packages/webapp` e offrirli come servizio ad altri. Se ti limiti a *consumare* `graph-italia-components` o `graph-italia-cli` come dipendenza da un'applicazione separata (senza modificarne il codice), questo non ti obbliga a rilasciare il codice della tua applicazione — ma se modifichi uno di questi pacchetti e distribuisci/servi la versione modificata, quella modifica va resa disponibile allo stesso modo.
 
+Il testo completo della licenza è nel file [`LICENSE`](LICENSE).
+
 ### Come contribuire
+
+Le regole complete sono in [`CONTRIBUTING.md`](CONTRIBUTING.md); partecipando accetti il [Codice di condotta](CODE_OF_CONDUCT.md). Le vulnerabilità di sicurezza si segnalano in privato, come descritto in [`SECURITY.md`](SECURITY.md), non con una issue pubblica.
 
 1. **Issue**: usa i template in `.github/ISSUE_TEMPLATE/` (segnalazione bug in italiano/inglese) per aprire una issue su GitHub — è il canale con cui i maintainer tracciano bug e richieste.
 2. **Branching e PR**: parti sempre da `main` aggiornato, crea un branch `feature/<nome>`, apri la PR verso `develop` (che si deploya automaticamente sull'ambiente di test) — vedi la sezione [GitFlow e Branching Strategy](#gitflow-e-branching-strategy) più sopra per il flusso completo fino al rilascio in produzione via tag semantico.
 3. **Dove intervenire per singolo pacchetto**: ogni pacchetto ha una sezione "come contribuire"/"taking part in development" nel proprio README con le convenzioni specifiche — [`packages/server/README.md`](packages/server/README.md) (rotte, schema Prisma, test Bun), [`packages/webapp/README.md`](packages/webapp/README.md) (routing, stato Zustand/XState, i18n, accessibilità), [`packages/components/README.md`](packages/components/README.md) (peer dependency, build Rollup, release npm), [`packages/client/README.md`](packages/client/README.md) (rigenerazione via Orval, mai editare `src/client.ts`/`src/model/` a mano).
-4. **Test prima della PR**: `bun test` da `packages/server`, `bun run test` da `packages/webapp`, e `bun run build` dalla root per verificare che tutti i pacchetti si buildino — è quello che verifica anche la CI (`ci.yml`).
+4. **Test prima della PR**: `bun test` da `packages/server`, `bun run test` da `packages/webapp`, e `bun run build` dalla root per verificare che tutti i pacchetti si buildino. Le pipeline su GitHub costruiscono le immagini ma non eseguono i test: vanno eseguiti in locale.
 5. **Accessibilità**: essendo un progetto per siti della PA, la conformità WCAG lato webapp non è opzionale — se tocchi markup o componenti condivisi, verifica/estendi i test in `packages/webapp/src/tests/a11y/`.
 6. **Segreti**: non committare mai `.env`/credenziali reali; il repo ha GitGuardian (`.gitguardian.yaml`) configurato per intercettarli, ma resta responsabilità di chi contribuisce non introdurli.
 
