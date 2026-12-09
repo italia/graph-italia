@@ -29,16 +29,22 @@
   "scripts": {
     "build": "rollup -c",
     "dev": "rollup -c -w",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^28.0.3",
     "@rollup/plugin-node-resolve": "^16.0.1",
     "@rollup/plugin-typescript": "^12.1.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
     "@types/react": "^19.0.10",
+    "@vitejs/plugin-react": "^5.1.4",
     "dayjs": "*",
     "echarts": "*",
     "echarts-for-react": "*",
+    "happy-dom": "^21.0.4",
     "ol": "*",
     "react": "*",
     "react-dom": "*",
@@ -50,7 +56,8 @@
     "rollup-plugin-import-css": "^3.5.8",
     "rollup-plugin-peer-deps-external": "^2.2.4",
     "tslib": "2.8.1",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.4"
   },
   "peerDependencies": {
     "dayjs": "^1.11.13",

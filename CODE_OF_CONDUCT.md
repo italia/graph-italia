@@ -50,7 +50,7 @@ Se un membro della comunità si comporta in modo inaccettabile, gli organizzator
 
 ## 6. Linee guida per la segnalazione
 
-Se sei soggetto a un comportamento inaccettabile o ne sei testimone o se hai altre preoccupazioni, ti preghiamo di avvisare un organizzatore della comunità il prima possibile. Puoi farlo inviando una e-mail a `coc-report@developers.italia.it`.
+Se sei soggetto a un comportamento inaccettabile o ne sei testimone o se hai altre preoccupazioni, ti preghiamo di avvisare un organizzatore della comunità il prima possibile. Puoi farlo inviando una e-mail a `contatti@developers.italia.it`.
 
 Inoltre, gli organizzatori della comunità sono disponibili per aiutare i membri della comunità a impegnarsi con le forze dell'ordine locali o per aiutare altrimenti coloro che vivono comportamenti inaccettabili a sentirsi al sicuro. Nel contesto di eventi di persona, gli organizzatori forniranno anche le scorte come desiderato dalla persona che soffre.
 
@@ -66,8 +66,12 @@ Questo codice di condotta e le relative procedure si applicano anche a comportam
 
 ## 9. Informazioni di contatto
 
-Puoi raggiungere i gestori di Developers Italia all'indirizzo `coc-report@developers.italia.it`.
+Puoi raggiungere i gestori di Developers Italia all'indirizzo `contatti@developers.italia.it`.
 
 ## 10. Licenza e attribuzione
 
-Questo Codice di condotta è il Codice di condotta di Developers Italia, adattato dal [Citizen Code of Conduct](https://github.com/stumpsyn/policies/blob/master/citizen_code_of_conduct.md) di [Stumptown Syndicate](https://stumptownsyndicate.org) e distribuito con licenza [Creative Commons Attribuzione - Condividi allo stesso modo 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.it).
+Questo Codice di condotta è distribuito con una [licenza Creative Commons Attribuzione - Condividi allo stesso modo](http://creativecommons.org/licenses/by-sa/3.0/).
+
+Parti del testo derivano dal [Django Code of Conduct](https://www.djangoproject.com/conduct/) e dalla [Geek Feminism Anti-Harassment Policy](http://geekfeminism.wikia.com/wiki/Conference_anti-harassment/Policy).
+
+Testo recuperato l'8 agosto 2019 da [http://citizencodeofconduct.org/](http://citizencodeofconduct.org/).

@@ -15,5 +15,8 @@
     "allowSyntheticDefaultImports": true,
     "emitDeclarationOnly": true,
     "rootDir": "src"
-  }
+  },
+  "include": [
+    "src"
+  ]
 }
