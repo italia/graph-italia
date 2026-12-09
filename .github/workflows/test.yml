@@ -49,6 +49,14 @@ jobs:
       - name: 📦 Install dependencies
         run: bun install --frozen-lockfile
 
+      # The webapp imports graph-italia-components from the workspace, whose
+      # entry points are its build (dist/, not in the repository): build it
+      # first, as packages/webapp/Dockerfile does.
+      - name: 🏗️ Build graph-italia-components
+        if: matrix.package == 'webapp'
+        working-directory: packages/components
+        run: bun run build
+
       - name: 🧪 Run ${{ matrix.package }} tests
         working-directory: packages/${{ matrix.package }}
         run: bun run test
