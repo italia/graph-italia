@@ -151,13 +151,35 @@ export default function GodModeOnPage() {
       cell: (row) => {
         if (!row.pa) return <span className="opacity-40">—</span>;
         const { code, name } = parsePa(row.pa);
-        const badge = row.paVerified === null ? null : PA_VERIFIED_BADGES[row.paVerified];
         return (
           <div className="py-1">
             <div className="text-sm">{name}</div>
             {code && <div className="font-mono text-xs opacity-40">{code}</div>}
-            {badge && <span className={`badge badge-sm mt-1 ${badge.className}`}>{badge.label}</span>}
           </div>
+        );
+      },
+    },
+    {
+      // Oscar PA membership check (User.paVerified): 0 pending, 1 member,
+      // 2 not a member, null never requested. Sorts by value, unknown first.
+      name: "PA check",
+      selector: (row) => row.paVerified ?? -1,
+      sortable: true,
+      maxWidth: "170px",
+      cell: (row) => {
+        if (row.paVerified === null || row.paVerified === undefined) {
+          return (
+            <span className="text-xs opacity-60" title="Never requested">
+              — <span className="sr-only">Never requested</span>
+            </span>
+          );
+        }
+        const badge = PA_VERIFIED_BADGES[row.paVerified as 0 | 1 | 2];
+        return (
+          <span className={`badge badge-sm whitespace-nowrap ${badge?.className ?? "badge-ghost"}`}>
+            <span className="font-mono">{row.paVerified}</span>
+            {badge && <span>&nbsp;· {badge.label}</span>}
+          </span>
         );
       },
     },

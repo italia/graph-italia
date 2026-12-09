@@ -104,7 +104,7 @@ Colonna `pa_verified` della tabella `User` (campo Prisma `paVerified`), introdot
 | `1` | Appartiene alla PA |
 | `2` | Non appartiene alla PA |
 
-Gli admin vedono lo stato come badge nell'elenco utenti del pannello admin (`/private/god-mode-on`).
+Gli admin vedono lo stato nella colonna **PA check** dell'elenco utenti del pannello admin (`/private/god-mode-on`): il valore (`0`, `1`, `2`) con il suo significato, oppure «—» se la verifica non è mai stata richiesta. La colonna è ordinabile.
 
 ## Configurazione
 
