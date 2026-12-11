@@ -21,33 +21,33 @@
     "subtitle": "Inizia da una base dati esistente oppure, creane una di esempio, e inizia a dare vita ai tuoi grafici.",
     "items": [
       {
-        "emoji": "📊",
+        "icon": "it-chart-line",
         "title": "Diversi stili",
         "description": "Scegli il grafico che meglio rappresenta i tuoi dati da un'ampia libreria."
       },
       {
-        "emoji": "💾",
+        "icon": "it-upload",
         "title": "Caricamento ottimizzato",
         "description": "Puoi caricare file in CSV o JSON, oppure importarli da altri siti utilizzando la URL."
       },
       {
-        "emoji": "🔄",
+        "icon": "it-refresh",
         "title": "Aggiornamento continuo",
         "description": "Graph Italia memorizza nello storico i dati remoti, come quelli caricati da URL, e li aggiorna ogni 24 ore.",
         "requires": "publishing"
       },
       {
-        "emoji": "🎨",
+        "icon": "it-settings",
         "title": "Personalizzazione semplificata",
         "description": "Graph Italia offre diversi parametri per personalizzare il layout dei grafici in modo semplice e intuitivo."
       },
       {
-        "emoji": "♿",
+        "icon": "it-check-circle",
         "title": "Accessibilità by design",
         "description": "Tutti i componenti di Graph Italia rispettano le linee guida di accessibilità per il web."
       },
       {
-        "emoji": "🌍",
+        "icon": "it-open-source",
         "title": "Open Source",
         "description": "Rilasciato sotto licenza GNU AGPLv3, Graph Italia è stato creato per essere adottato e integrato da altri enti e organizzazioni."
       }

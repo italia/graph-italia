@@ -8,7 +8,8 @@ import { HOME_ROUTE } from "../router";
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 interface FeatureItem {
-  emoji: string;
+  /** Bootstrap Italia icon in public/sprites.svg, e.g. "it-chart-line". */
+  icon: string;
   title: string;
   description: string;
   // Shown only when this instance has the feature on (e.g. the 24h refresh of
@@ -311,9 +312,13 @@ export default function AboutPage() {
                   key={f.title}
                   className="flex flex-col rounded-2xl border border-base-300 bg-base-100 p-6"
                 >
-                  <span className="text-3xl mb-4 select-none" aria-hidden="true">
-                    {f.emoji}
-                  </span>
+                  <svg
+                    className="mb-4 h-10 w-10 shrink-0 fill-current text-primary"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href={`${import.meta.env.BASE_URL}sprites.svg#${f.icon}`} />
+                  </svg>
                   <h3 className="text-base font-semibold text-base-content">
                     {f.title}
                   </h3>
