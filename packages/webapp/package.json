@@ -31,6 +31,7 @@
     "i18next-browser-languagedetector": "^8.2.1",
     "nanoid": "^5.0.7",
     "papaparse": "^5.4.1",
+    "prism-react-renderer": "^2.4.1",
     "ramda": "^0.32.0",
     "react": "^19.2.4",
     "react-data-table-component": "^7.7.0",

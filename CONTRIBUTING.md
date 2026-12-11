@@ -44,7 +44,7 @@ Usa lo stile [Conventional Commits](https://www.conventionalcommits.org/), come 
 
 ## Prima di aprire la pull request
 
-Esegui i test in locale prima di aprire la pull request: su GitHub li riesegue il workflow `test.yml`, uno per pacchetto, e una pull request con test falliti non va unita.
+Esegui i test in locale prima di aprire la pull request: su GitHub li riesegue il workflow `test.yml`, uno per pacchetto, e una pull request con test falliti non va unita. Per `main` è obbligatorio: il ruleset "main: tests required" accetta su `main` solo commit con i quattro test verdi (🧪 server, webapp, components, client), senza eccezioni; `develop` non ha questo vincolo.
 
 ```bash
 cd packages/server && bun test        # test del server (Bun, senza database reale)

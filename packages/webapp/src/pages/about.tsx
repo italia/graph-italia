@@ -1,14 +1,34 @@
 import { useState } from "react";
+import { Highlight, type PrismTheme } from "prism-react-renderer";
 import { useTranslation } from "react-i18next";
 import Layout from "../components/layout";
 import { isPublishingEnabled } from "../lib/api";
 import { useUserStore } from "../lib/store/user_store";
 import { HOME_ROUTE } from "../router";
 
+// ── Code highlighting ─────────────────────────────────────────────────────────
+
+// JSX colors for the snippets, on the code block's dark background
+// (--color-neutral of every theme: #333333, #2a2e37, oklch 14%). Each color has
+// a contrast ratio of at least 6.2:1 on all of them, above WCAG AA (4.5:1).
+const CODE_THEME: PrismTheme = {
+  plain: { color: "#E8EAED", backgroundColor: "transparent" },
+  styles: [
+    { types: ["comment", "prolog", "doctype", "cdata"], style: { color: "#AEB8C4", fontStyle: "italic" } },
+    { types: ["keyword", "module"], style: { color: "#F5A3D0" } },
+    { types: ["tag", "class-name"], style: { color: "#7FD0FF" } },
+    { types: ["attr-name"], style: { color: "#FFCB6B" } },
+    { types: ["string", "attr-value", "template-string", "char"], style: { color: "#A6E3A1" } },
+    { types: ["number", "boolean", "constant"], style: { color: "#FFB27A" } },
+    { types: ["punctuation", "operator"], style: { color: "#C5CDD8" } },
+  ],
+};
+
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 interface FeatureItem {
-  emoji: string;
+  /** Bootstrap Italia icon in public/sprites.svg, e.g. "it-chart-line". */
+  icon: string;
   title: string;
   description: string;
   // Shown only when this instance has the feature on (e.g. the 24h refresh of
@@ -184,9 +204,24 @@ function CodeBlock({
           {copied ? copiedLabel : ""}
         </div>
       </div>
-      <pre className="p-5 text-xs leading-relaxed text-neutral-content/80 overflow-x-auto font-mono whitespace-pre">
-        {code}
-      </pre>
+      <Highlight code={code} language="jsx" theme={CODE_THEME}>
+        {({ className, style, tokens, getLineProps, getTokenProps }) => (
+          <pre
+            className={`${className} p-5 text-[0.6875rem] leading-5 overflow-x-auto font-mono whitespace-pre`}
+            style={style}
+          >
+            <code>
+              {tokens.map((line, i) => (
+                <span key={i} {...getLineProps({ line, className: "block" })}>
+                  {line.map((token, key) => (
+                    <span key={key} {...getTokenProps({ token })} />
+                  ))}
+                </span>
+              ))}
+            </code>
+          </pre>
+        )}
+      </Highlight>
       <p className="px-5 pb-4 text-xs text-neutral-content/70 italic">{note}</p>
     </div>
   );
@@ -311,9 +346,13 @@ export default function AboutPage() {
                   key={f.title}
                   className="flex flex-col rounded-2xl border border-base-300 bg-base-100 p-6"
                 >
-                  <span className="text-3xl mb-4 select-none" aria-hidden="true">
-                    {f.emoji}
-                  </span>
+                  <svg
+                    className="mb-4 h-10 w-10 shrink-0 fill-current text-primary"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href={`${import.meta.env.BASE_URL}sprites.svg#${f.icon}`} />
+                  </svg>
                   <h3 className="text-base font-semibold text-base-content">
                     {f.title}
                   </h3>

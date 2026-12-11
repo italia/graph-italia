@@ -21,33 +21,33 @@
     "subtitle": "Start from an existing dataset or create a sample one, and start bringing your charts to life.",
     "items": [
       {
-        "emoji": "📊",
+        "icon": "it-chart-line",
         "title": "Different styles",
         "description": "Pick the chart that best represents your data from a wide library."
       },
       {
-        "emoji": "💾",
+        "icon": "it-upload",
         "title": "Optimized upload",
         "description": "You can upload CSV or JSON files, or import them from other websites through a URL."
       },
       {
-        "emoji": "🔄",
+        "icon": "it-refresh",
         "title": "Continuous updates",
         "description": "Graph Italia keeps a history of remote data, such as data loaded from a URL, and refreshes it every 24 hours.",
         "requires": "publishing"
       },
       {
-        "emoji": "🎨",
+        "icon": "it-settings",
         "title": "Simplified customization",
         "description": "Graph Italia offers several parameters to customize the layout of your charts in a simple and intuitive way."
       },
       {
-        "emoji": "♿",
+        "icon": "it-check-circle",
         "title": "Accessibility by design",
         "description": "All Graph Italia components follow the web accessibility guidelines."
       },
       {
-        "emoji": "🌍",
+        "icon": "it-open-source",
         "title": "Open Source",
         "description": "Released under the GNU AGPLv3 license, Graph Italia was built to be adopted and integrated by other public bodies and organizations."
       }
