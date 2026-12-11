@@ -1,5 +1,10 @@
 # Graph Italia
 
+[![Licenza: AGPL-3.0](https://img.shields.io/github/license/italia/graph-italia)](LICENSE)
+[![Test](https://github.com/italia/graph-italia/actions/workflows/test.yml/badge.svg?branch=develop)](https://github.com/italia/graph-italia/actions/workflows/test.yml)
+[![npm graph-italia-components](https://img.shields.io/npm/v/graph-italia-components?label=graph-italia-components)](https://www.npmjs.com/package/graph-italia-components)
+[![publiccode.yml](https://img.shields.io/badge/publiccode-yml-0066CC)](publiccode.yml)
+
 **Graph Italia** Permette agli utenti di trasformare dati (relativamente semplici) come CSV/JSON, locali o remoti (URL), in visualizzazioni grafiche accessibili, con l'obiettivo di semplificare la pubblicazione di questi grafici all'interno di propri siti web.
 
 Graph Italia è attualmente predisposto per più lingue (per adesso italiano e inglese) ed estendibile a piacere. Il codice è opensource, vedi la sezione di configurazione variabili e installazione per adottarlo e capire se fa al caso tuo.
