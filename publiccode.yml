@@ -3,8 +3,8 @@ name: GraphItalia
 applicationSuite: GraphItalia
 url: https://github.com/italia/graph-italia
 landingURL: https://graph.italia.it/
-softwareVersion: "1.0"
-releaseDate: 2026-05-01
+softwareVersion: "1.11.0"
+releaseDate: 2026-12-11
 platforms:
   - web
 organisation:
@@ -60,8 +60,8 @@ description:
       Graph Italia è sviluppato principalmente con TypeScript, React, e utilizza
       Bun come runtime e package manager.
 
-    documentation: https://raw.githubusercontent.com/italia/graph-italia/refs/heads/main/README.md?token=GHSAT0AAAAAACMI2CRCIPBKEE7P4N7XN6IA2P26M6Q
-    apiDocumentation: https://raw.githubusercontent.com/italia/graph-italia/refs/heads/main/README.md?token=GHSAT0AAAAAACMI2CRCIPBKEE7P4N7XN6IA2P26M6Q
+    documentation: https://raw.githubusercontent.com/italia/graph-italia/refs/heads/main/README.md
+    apiDocumentation: https://raw.githubusercontent.com/italia/graph-italia/refs/heads/main/README.md
     features:
       - permette di creare e condividere grafici
 legal:
