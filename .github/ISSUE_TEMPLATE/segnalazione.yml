@@ -6,18 +6,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        Grazie per la tua segnalazione. Compila tutti i campi obbligatori.
+        Grazie per la tua segnalazione.
 
-        > ⚠️ **Nota:** il campo *Altro* va compilato **solo** se hai selezionato "Altro" come motivazione.
+        > ⚠️ **Dati personali o sensibili: non aprire una issue.** Le issue sono pubbliche: una segnalazione qui renderebbe quei dati ancora più visibili. Scrivi invece a **tech@innovazione.gov.it**, indicando l'URL della pagina o del grafico.
 
-  - type: input
-    id: email
-    attributes:
-      label: Email del segnalatore
-      description: Indirizzo email valido a cui poterti ricontattare.
-      placeholder: nome@esempio.it
-    validations:
-      required: true
+        Non inserire in questa segnalazione informazioni personali, come il tuo indirizzo email: puoi seguire la discussione dal tuo account GitHub.
 
   - type: input
     id: url-pagina
@@ -37,22 +30,11 @@ body:
     validations:
       required: false
 
-  - type: dropdown
-    id: motivazione
+  - type: textarea
+    id: descrizione
     attributes:
-      label: Motivazione
-      description: Seleziona la motivazione della segnalazione.
-      options:
-        - Pubblicazione dati sensibili
-        - Altro
+      label: Descrizione
+      description: Descrivi nel dettaglio il problema.
+      placeholder: Descrivi qui il problema...
     validations:
       required: true
-
-  - type: textarea
-    id: altro
-    attributes:
-      label: Altro
-      description: Compila questo campo **solo** se hai selezionato "Altro" come motivazione. Descrivi nel dettaglio il problema.
-      placeholder: Descrivi qui la motivazione...
-    validations:
-      required: false

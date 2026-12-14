@@ -6,18 +6,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for your report. Please fill in all required fields.
+        Thank you for your report.
 
-        > ⚠️ **Note:** the *Other* field should be filled in **only** if you selected "Other" as the reason.
+        > ⚠️ **Personal or sensitive data: do not open an issue.** Issues are public: reporting it here would make that data even more visible. Write instead to **tech@innovazione.gov.it**, with the URL of the page or chart.
 
-  - type: input
-    id: email
-    attributes:
-      label: Reporter email
-      description: A valid email address where we can contact you.
-      placeholder: name@example.com
-    validations:
-      required: true
+        Do not include personal information in this report, such as your email address: you can follow the discussion from your GitHub account.
 
   - type: input
     id: page-url
@@ -37,22 +30,11 @@ body:
     validations:
       required: false
 
-  - type: dropdown
-    id: reason
+  - type: textarea
+    id: description
     attributes:
-      label: Reason
-      description: Select the reason for the report.
-      options:
-        - Publication of sensitive data
-        - Other
+      label: Description
+      description: Describe the issue in detail.
+      placeholder: Describe the issue here...
     validations:
       required: true
-
-  - type: textarea
-    id: other
-    attributes:
-      label: Other
-      description: Fill in this field **only** if you selected "Other" as the reason. Describe the issue in detail.
-      placeholder: Describe the reason here...
-    validations:
-      required: false
