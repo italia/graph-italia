@@ -27,7 +27,7 @@ Serve un client OIDC per produzione e uno per test (o uno solo con entrambi i re
 | Registrazione del redirect URI `https://<dominio>/api/oidc/callback` per ogni ambiente | IAM Proxy rifiuta redirect non registrati | `OIDC_REDIRECT_URI` |
 | Supporto a PKCE (S256) e `nonce` | La libreria li invia sempre | — |
 | Scope da richiedere (es. `openid profile email`) | Senza indicazione vengono chiesti tutti quelli pubblicati dall'IdP | `OIDC_SCOPES` |
-| Claim restituiti: `email`, `given_name`, `family_name`, `fiscal_number`, via ID token o `userinfo` | L'email collega l'accesso all'account; se manca (CIE) l'app la chiede e la verifica con un codice | — |
+| Claim usati: `email`, `given_name`, `family_name`, via ID token o `userinfo` (gli altri attributi, come il codice fiscale, vengono ignorati e non sono salvati né scritti nei log) | L'email collega l'accesso all'account; se manca (CIE) l'app la chiede e la verifica con un codice | — |
 | Se la stessa persona ha lo stesso `sub` con SPID e con CIE | Informativo: l'app gestisce comunque più `sub` per account | — |
 
 ## Variabili da impostare
