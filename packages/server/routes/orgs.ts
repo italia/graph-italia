@@ -254,7 +254,7 @@ router.post(
         // Create user with random password
         const password = randomBytes(12).toString("hex") + "A1!";
         targetUser = await db.createUserByEmailAndPassword({ email, password });
-        const pin = await db.createCode(targetUser.id);
+        const pin = await db.createCode(targetUser.id, "ACTIVATION");
         await sendActivationEmail(targetUser, pin);
         logger.info("New user created during org invitation", { userId: targetUser.id });
       }

@@ -66,6 +66,7 @@ mock.module("../lib/email", () => ({
 	sendOidcEmailCode: mock(async () => {}),
 }));
 
+const createCodeMock = mock(async (_userId: string, _type: string) => "123456");
 const findUserByEmailMock = mock(async (): Promise<{ id: string; email: string } | null> => ({ id: OTHER_USER, email: "other@test.com" }));
 mock.module("../lib/db", () => ({
 	default: {
@@ -85,7 +86,7 @@ mock.module("../lib/db", () => ({
 		removeOrgMember: mock(async () => undefined),
 		findUserByEmail: findUserByEmailMock,
 		createUserByEmailAndPassword: mock(async () => ({ id: OTHER_USER, email: "new@test.com" })),
-		createCode: mock(async () => "123456"),
+		createCode: createCodeMock,
 	},
 }));
 
@@ -240,6 +241,8 @@ describe("POST /orgs/:id/members — add member", () => {
 		const added = await app.request(`/orgs/${ORG_ID}/members`, { method: "POST", ...withJson(userHeaders(), { email: "other@test.com", role: "USER" }) });
 		expect(added.status).toBe(201);
 
+		// The invited new user gets an activation code, not a recovery one
+		expect(createCodeMock).toHaveBeenCalledWith(OTHER_USER, "ACTIVATION");
 		expect(loggerStub.info).toHaveBeenCalled();
 		expect(logged()).toContain(OTHER_USER);
 		expect(logged()).not.toContain("new@test.com");
