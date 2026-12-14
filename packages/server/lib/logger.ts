@@ -33,10 +33,9 @@ interface LogEntry {
 		duration_ms: number;
 		contentLength?: number;
 	};
-	// User context (if authenticated)
+	// User context (if authenticated): only the id, never personal data
 	user?: {
 		id?: string;
-		email?: string;
 	};
 	// Error context
 	error?: {
@@ -215,7 +214,8 @@ export const httpLogger = createMiddleware(async (c: Context, next) => {
 		status >= 500 ? "error" : status >= 400 ? "warn" : "info";
 
 	// Get user from context if authenticated
-	const user = c.get("user") as { userId?: string; name?: string } | undefined;
+	// Only the user id: the JWT `name` is the email, which must not reach the logs
+	const user = c.get("user") as { userId?: string } | undefined;
 
 	// Build response details
 	const response = {
@@ -232,7 +232,7 @@ export const httpLogger = createMiddleware(async (c: Context, next) => {
 		message: `${request.method} ${request.path} ${status} ${response.duration_ms}ms`,
 		request,
 		response,
-		user: user ? { id: user.userId, email: user.name } : undefined,
+		user: user ? { id: user.userId } : undefined,
 	});
 });
 

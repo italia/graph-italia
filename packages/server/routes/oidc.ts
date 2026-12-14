@@ -30,12 +30,13 @@ import { isPasswordAuthEnabled } from "../lib/passwordAuth";
 import generatePin from "../lib/pin";
 import { tryConsume } from "../lib/rateLimit";
 
+// Claims kept in the OIDC session: only what the app uses (account matching by
+// email, first and last name for the Oscar PA check). Anything else the
+// provider returns (fiscal code, birth date, …) is dropped by the claims hook.
 declare module 'hono' {
     interface OidcAuthClaims {
-        name?: string
         given_name?: string
         family_name?: string
-        fiscal_number?: string
     }
 }
 
@@ -48,18 +49,16 @@ const errorMessageSchema = z.object({
 // token endpoint — unico momento in cui è disponibile. Lo chiudiamo su `c` così può
 // leggere `oidcAuthorizationServer` (già popolato da processOAuthCallback/getAuth) e
 // interrogare l'endpoint userinfo, dove IAM Proxy Italia espone gli attributi SPID/CIE.
-const createOidcClaimsHook = (c: Context): OidcClaimsHook =>
+export const createOidcClaimsHook = (c: Context): OidcClaimsHook =>
     async (orig: OidcAuth | undefined, claims: IDToken | undefined, response: TokenEndpointResponses) => {
         let info: Record<string, unknown> = {};
         const userinfoEndpoint = c.get('oidcAuthorizationServer')?.userinfo_endpoint;
-        console.log('OIDC userinfo endpoint:', userinfoEndpoint);
         if (userinfoEndpoint && response.access_token) {
             try {
+                // Personal data: never logged.
                 info = await fetch(userinfoEndpoint, {
                     headers: { Authorization: `Bearer ${response.access_token}` },
                 }).then((res) => res.json());
-                console.log('OIDC userinfo claims:', JSON.stringify(info, null, 2));
-                logger.info('OIDC userinfo claims', info);
             } catch (err) {
                 logger.error('OIDC userinfo fetch failed', err instanceof Error ? err : new Error(String(err)));
             }
@@ -70,10 +69,8 @@ const createOidcClaimsHook = (c: Context): OidcClaimsHook =>
         return {
             sub: pick('sub') ?? '',
             email: pick('email') ?? '',
-            name: pick('name'),
             given_name: pick('given_name'),
             family_name: pick('family_name'),
-            fiscal_number: pick('fiscal_number'),
         };
     };
 
@@ -180,7 +177,6 @@ router.get(
     })),
     async (c) => {
         const oidcAuth = await resolveOidcAuth(c)
-        logger.info('OIDC auth claims', oidcAuth ?? {})
         if (!oidcAuth?.sub) {
             //TODO: redirect to a page that explains the error and how to fix it
             return c.json({ error: 'OIDC auth failed' }, 401)

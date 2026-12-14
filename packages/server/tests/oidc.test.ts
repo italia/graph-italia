@@ -393,3 +393,75 @@ describe("POST /oidc/signup → Oscar PA verification", () => {
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 });
+
+// ─── Data minimisation: SPID/CIE attributes ───────────────────────────────────
+
+describe("OIDC claims: only what the app uses, never in the logs", () => {
+	// What IAM Proxy Italia may return on userinfo when every scope is requested.
+	const SPID_USERINFO = {
+		sub: "sub-spid",
+		email: "mario.rossi@comune.example.it",
+		given_name: "Mario",
+		family_name: "Rossi",
+		name: "Mario Rossi",
+		fiscal_number: "TINIT-RSSMRA80A01H501U",
+		birthdate: "1980-01-01",
+		gender: "M",
+		place_of_birth: "H501",
+	};
+	const PERSONAL_VALUES = ["mario.rossi@comune.example.it", "RSSMRA80A01H501U", "1980-01-01", "Mario", "Rossi"];
+
+	/** Every argument the logger and console received, as one string. */
+	function everythingLogged(consoleCalls: unknown[][]) {
+		const loggerCalls = Object.values(loggerStub).flatMap((fn) => (fn as ReturnType<typeof mock>).mock.calls);
+		return JSON.stringify([...loggerCalls, ...consoleCalls]);
+	}
+
+	async function runHook(userinfo: unknown) {
+		const fetchMock = mock(async () => new Response(JSON.stringify(userinfo)));
+		const originalFetch = globalThis.fetch;
+		const originalLog = console.log;
+		const consoleCalls: unknown[][] = [];
+		globalThis.fetch = fetchMock as unknown as typeof fetch;
+		console.log = (...args: unknown[]) => { consoleCalls.push(args); };
+		try {
+			const { createOidcClaimsHook } = await import("../routes/oidc");
+			const c = {
+				get: (key: string) => (key === "oidcAuthorizationServer" ? { userinfo_endpoint: "https://idp.example/userinfo" } : undefined),
+			};
+			const claims = await createOidcClaimsHook(c as never)(undefined, { sub: "sub-spid" } as never, { access_token: "at" } as never);
+			return { claims, fetchMock, consoleCalls };
+		} finally {
+			globalThis.fetch = originalFetch;
+			console.log = originalLog;
+		}
+	}
+
+	beforeEach(() => {
+		for (const fn of Object.values(loggerStub)) (fn as ReturnType<typeof mock>).mockClear();
+	});
+
+	test("keeps only sub, email, given and family name: no fiscal code, birth date, gender", async () => {
+		const { claims, fetchMock } = await runHook(SPID_USERINFO);
+		expect(fetchMock).toHaveBeenCalledWith("https://idp.example/userinfo", { headers: { Authorization: "Bearer at" } });
+		expect(claims).toEqual({
+			sub: "sub-spid",
+			email: "mario.rossi@comune.example.it",
+			given_name: "Mario",
+			family_name: "Rossi",
+		});
+	});
+
+	test("logs none of the userinfo values", async () => {
+		const { consoleCalls } = await runHook(SPID_USERINFO);
+		const logged = everythingLogged(consoleCalls);
+		for (const value of PERSONAL_VALUES) expect(logged).not.toContain(value);
+	});
+
+	test("/oidc/login does not log the session claims", async () => {
+		currentAuth = { sub: LINKED_SUB, email: "mario.rossi@comune.example.it", given_name: "Mario", family_name: "Rossi" };
+		await app.request("/oidc/login");
+		const logged = everythingLogged([]);
+		for (const value of PERSONAL_VALUES) expect(logged).not.toContain(value);
+	});
+});

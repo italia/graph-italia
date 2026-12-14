@@ -254,13 +254,13 @@ router.post(
         // Create user with random password
         const password = randomBytes(12).toString("hex") + "A1!";
         targetUser = await db.createUserByEmailAndPassword({ email, password });
-        const pin = await db.createCode(targetUser.id);
+        const pin = await db.createCode(targetUser.id, "ACTIVATION");
         await sendActivationEmail(targetUser, pin);
-        logger.info("New user created during org invitation", { email, userId: targetUser.id });
+        logger.info("New user created during org invitation", { userId: targetUser.id });
       }
 
       const result = await db.addOrgMember(orgId, targetUser.id, role);
-      logger.info("Org member added", { orgId, userId: targetUser.id, email });
+      logger.info("Org member added", { orgId, userId: targetUser.id });
       return c.json(result, 201);
     } catch (e) {
       logger.error("Org add member error", e instanceof Error ? e : undefined);

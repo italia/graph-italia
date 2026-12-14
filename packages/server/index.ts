@@ -265,8 +265,8 @@ oidcApp.use('/api/oidc/*', async (c, next) => {
 		const fixed = cookie
 			.replace(/;\s*Secure/gi, '')
 			.replace(/;\s*Path=[^;]*/gi, '; Path=/')
+		// Never log the cookies: they carry the session token and the user's claims.
 		c.res.headers.append('set-cookie', fixed)
-		console.log('→ oidcApp cookie fixato:', fixed)
 	}
 })
 //TODO: need to be changed in IAM-Proxy-Italia config

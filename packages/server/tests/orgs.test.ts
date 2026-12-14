@@ -43,8 +43,9 @@ const ORG_OTHER = { ...ORG, id: OTHER_ORG, members: [] };
 
 // ─── Mocks ────────────────────────────────────────────────────────────────────
 
+const loggerStub = { debug: mock(() => { }), info: mock(() => { }), warn: mock(() => { }), error: mock(() => { }) };
 mock.module("../lib/logger", () => ({
-	logger: { debug: mock(() => { }), info: mock(() => { }), warn: mock(() => { }), error: mock(() => { }) },
+	logger: loggerStub,
 	httpLogger: mock(async (_c: unknown, next: () => Promise<void>) => next()),
 	logStartup: mock(() => { }),
 }));
@@ -65,6 +66,8 @@ mock.module("../lib/email", () => ({
 	sendOidcEmailCode: mock(async () => {}),
 }));
 
+const createCodeMock = mock(async (_userId: string, _type: string) => "123456");
+const findUserByEmailMock = mock(async (): Promise<{ id: string; email: string } | null> => ({ id: OTHER_USER, email: "other@test.com" }));
 mock.module("../lib/db", () => ({
 	default: {
 		findOrgsByUserId: mock(async () => [ORG]),
@@ -81,9 +84,9 @@ mock.module("../lib/db", () => ({
 		addOrgMember: mock(async (_orgId: string, userId: string) => ({ ...MEMBERSHIP, userId })),
 		updateOrgMemberRole: mock(async (_orgId: string, userId: string, role: string) => ({ ...MEMBERSHIP, userId, role })),
 		removeOrgMember: mock(async () => undefined),
-		findUserByEmail: mock(async () => ({ id: OTHER_USER, email: "other@test.com" })),
+		findUserByEmail: findUserByEmailMock,
 		createUserByEmailAndPassword: mock(async () => ({ id: OTHER_USER, email: "new@test.com" })),
-		createCode: mock(async () => "123456"),
+		createCode: createCodeMock,
 	},
 }));
 
@@ -225,6 +228,25 @@ describe("POST /orgs/:id/members — add member", () => {
 	test("non-admin user is rejected (401)", async () => {
 		const res = await app.request(`/orgs/${ORG_ID}/members`, { method: "POST", ...withJson(userHeaders(OTHER_USER), { email: "new@test.com", role: "USER" }) });
 		expect(res.status).toBe(401);
+	});
+
+	test("the invited email never reaches the logs, new or existing user", async () => {
+		const logged = () =>
+			JSON.stringify(Object.values(loggerStub).flatMap((fn) => fn.mock.calls));
+		for (const v of Object.values(loggerStub)) v.mockClear();
+
+		findUserByEmailMock.mockImplementationOnce(async () => null);
+		const created = await app.request(`/orgs/${ORG_ID}/members`, { method: "POST", ...withJson(userHeaders(), { email: "new@test.com", role: "USER" }) });
+		expect(created.status).toBe(201);
+		const added = await app.request(`/orgs/${ORG_ID}/members`, { method: "POST", ...withJson(userHeaders(), { email: "other@test.com", role: "USER" }) });
+		expect(added.status).toBe(201);
+
+		// The invited new user gets an activation code, not a recovery one
+		expect(createCodeMock).toHaveBeenCalledWith(OTHER_USER, "ACTIVATION");
+		expect(loggerStub.info).toHaveBeenCalled();
+		expect(logged()).toContain(OTHER_USER);
+		expect(logged()).not.toContain("new@test.com");
+		expect(logged()).not.toContain("other@test.com");
 	});
 });
 
