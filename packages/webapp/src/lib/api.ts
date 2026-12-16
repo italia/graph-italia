@@ -414,11 +414,9 @@ export function redirectToLoginOidc() {
 
 export interface OidcSignupStatus {
   registered: boolean;
-  /** From the identity provider, or the one already confirmed with the code. */
+  /** The email typed by the user, once a code was sent for it. The SPID email is never used. */
   email: string;
-  /** The identity provider sent the email (trusted): no verification needed. */
-  emailFromIdp: boolean;
-  /** The email can be used for signup: from the IdP or confirmed with the code. */
+  /** The email was confirmed with the code: signup can go on. */
   emailVerified: boolean;
   given_name: string;
   family_name: string;
@@ -426,8 +424,8 @@ export interface OidcSignupStatus {
 
 /**
  * Reads — via the server-side OIDC session — the signup state of the current OIDC
- * user: whether an account already matches (by email or linked `sub`), and whether
- * the email still has to be asked and verified. The `t` query param (the sub) is
+ * user: whether an account is already linked to the `sub`, and whether the email
+ * still has to be asked and verified. The `t` query param (the sub) is
  * passed for reference only; the server derives identity from the session.
  * Throws on 401 (no active OIDC session).
  */
@@ -437,7 +435,7 @@ export async function getOidcSignupStatus(t?: string | null): Promise<OidcSignup
   return response.data;
 }
 
-/** Mails a verification code to `email` (only when the identity provider sent none). */
+/** Mails a verification code to `email`, the email of the user's administration. */
 export async function sendOidcEmailCode(email: string): Promise<void> {
   await axios.post(`${getServerUrl()}/api/oidc/signup/email/send`, { email });
 }

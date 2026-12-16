@@ -5,7 +5,7 @@ Graph Italia è la piattaforma che trasforma i tuoi dati in grafici, mappe, indi
 ## Accesso
 
 <!-- password:off -->
-Su questa istanza si accede **esclusivamente con SPID o CIE**: non ci sono account con email e password. Al primo accesso ti chiederemo un indirizzo email (se la tua identità digitale non ce lo fornisce) e la pubblica amministrazione di appartenenza.
+Su questa istanza si accede **esclusivamente con SPID o CIE**: non ci sono account con email e password. Al primo accesso ti chiederemo l'email della tua amministrazione, da confermare con un codice (l'email della tua identità SPID, personale, non viene usata), e la pubblica amministrazione di appartenenza.
 <!-- /password -->
 <!-- password:on -->
 Puoi creare un account con email e password, confermato da un codice di verifica, oppure accedere con SPID o CIE se l'istanza lo prevede.

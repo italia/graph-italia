@@ -5,7 +5,7 @@ Graph Italia is the platform that turns your data into charts, maps, numeric ind
 ## Signing in
 
 <!-- password:off -->
-On this instance you sign in **only with SPID or CIE**: there are no email and password accounts. On your first sign-in we ask for an email address (if your digital identity does not provide one) and for the public administration you work for.
+On this instance you sign in **only with SPID or CIE**: there are no email and password accounts. On your first sign-in we ask for the email of your administration, to confirm with a code (the personal email of your SPID identity is not used), and for the public administration you work for.
 <!-- /password -->
 <!-- password:on -->
 You can create an account with email and password, confirmed by a verification code, or sign in with SPID or CIE if the instance supports it.

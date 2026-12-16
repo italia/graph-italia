@@ -30,9 +30,11 @@ import { isPasswordAuthEnabled } from "../lib/passwordAuth";
 import generatePin from "../lib/pin";
 import { tryConsume } from "../lib/rateLimit";
 
-// Claims kept in the OIDC session: only what the app uses (account matching by
-// email, first and last name for the Oscar PA check). Anything else the
-// provider returns (fiscal code, birth date, …) is dropped by the claims hook.
+// Claims kept in the OIDC session: only what the app uses (the `sub`, first and
+// last name for the Oscar PA check). Anything else the provider returns (email,
+// fiscal code, birth date, …) is dropped by the claims hook: the SPID email is
+// personal, while the account needs the user's email at their administration,
+// which signup asks for and confirms with a code, for SPID as for CIE.
 declare module 'hono' {
     interface OidcAuthClaims {
         given_name?: string
@@ -68,7 +70,6 @@ export const createOidcClaimsHook = (c: Context): OidcClaimsHook =>
         const pick = (k: string) => (claims?.[k] ?? info[k] ?? orig?.[k]) as string | undefined;
         return {
             sub: pick('sub') ?? '',
-            email: pick('email') ?? '',
             given_name: pick('given_name'),
             family_name: pick('family_name'),
         };
@@ -123,28 +124,23 @@ router.get(
 );
 
 // ─── Collegamento account ─────────────────────────────────────────────────────
-// L'email è la chiave che lega un accesso SPID/CIE a un account:
-// - se IAM Proxy la fornisce (fidata) si cerca l'account per email, anche se
-//   registrato con password, e gli si collega il `sub`;
-// - se manca (CIE, a volte SPID) l'utente la inserisce e la conferma con un
-//   codice in fase di registrazione; da lì il `sub` resta collegato all'account
-//   (OidcIdentity) e agli accessi successivi basta quello.
-// Un account può avere più `sub` (SPID e CIE ne emettono di diversi).
+// Un accesso SPID/CIE si lega a un account in due modi:
+// - il `sub` è già collegato (OidcIdentity): si entra subito;
+// - altrimenti, in registrazione, l'utente inserisce l'email della sua
+//   amministrazione e la conferma con un codice: se un account con quell'email
+//   esiste gli si collega il `sub`, se no lo si crea.
+// L'email eventualmente fornita da SPID è personale e non viene mai usata: SPID
+// si comporta come CIE, che non la fornisce. Un account può avere più `sub`
+// (SPID e CIE ne emettono di diversi).
 
 const normalizeEmail = (email?: string) => email?.trim().toLowerCase() || undefined
 
-// Sola lettura: account per email fornita dall'IdP, altrimenti per `sub` già collegato.
-const findOidcUser = async (sub: string, idpEmail?: string) => {
-    if (idpEmail) {
-        const byEmail = await db.findUserByEmail(idpEmail)
-        if (byEmail) return byEmail
-    }
-    return db.findUserByOidcSub(sub)
-}
+// Sola lettura: account a cui il `sub` è già collegato.
+const findOidcUser = (sub: string) => db.findUserByOidcSub(sub)
 
 // Collega il `sub` all'account e apre la sessione applicativa. L'email è stata
-// verificata (dall'IdP o con il codice), quindi l'account risulta attivo anche se
-// era una registrazione con password mai confermata.
+// confermata con il codice, quindi l'account risulta attivo anche se era una
+// registrazione con password mai confermata.
 const linkAndLogin = async (c: Context, user: User, sub: string) => {
     await db.linkOidcIdentity(user.id, sub)
     const active = await withAdminEmails(user.verified ? user : await db.setVerified(user.id))
@@ -183,9 +179,9 @@ router.get(
         }
         const sub = oidcAuth.sub
 
-        const user = await findOidcUser(sub, normalizeEmail(oidcAuth.email))
+        const user = await findOidcUser(sub)
         if (!user) {
-            // Nessun account per questa email/sub: la pagina di registrazione rilegge
+            // Nessun account collegato a questo sub: la pagina di registrazione rilegge
             // claims e stato dalla sessione OIDC (il param `t` è solo indicativo lato UI).
             logger.info('OIDC first access, redirecting to signup', { sub })
             return c.redirect(`${APP_URL}/oidc/signup?t=${encodeURIComponent(sub)}`)
@@ -199,9 +195,9 @@ router.get(
 
 // ─── OIDC signup: stato registrazione ──────────────────────────────────────────
 // Interrogato dalla pagina /oidc/signup PRIMA di mostrare il form: dice se l'utente
-// è già registrato, se l'email arriva dall'IdP o è già stata confermata con il
-// codice (altrimenti il form deve prima chiederla e verificarla) e restituisce i
-// claim per precompilarlo. L'identità arriva dalla sessione OIDC, mai dal query param.
+// è già registrato, se l'email è già stata confermata con il codice (altrimenti il
+// form deve prima chiederla e verificarla) e restituisce i claim per precompilarlo.
+// L'identità arriva dalla sessione OIDC, mai dal query param.
 router.get(
     '/signup/status',
     describeRoute(({
@@ -216,7 +212,6 @@ router.get(
                             properties: {
                                 registered: { type: "boolean" },
                                 email: { type: "string" },
-                                emailFromIdp: { type: "boolean" },
                                 emailVerified: { type: "boolean" },
                                 given_name: { type: "string" },
                                 family_name: { type: "string" },
@@ -239,14 +234,12 @@ router.get(
         if (!oidcAuth?.sub) {
             return c.json({ error: 'OIDC session required' }, 401)
         }
-        const idpEmail = normalizeEmail(oidcAuth.email)
-        const existing = await findOidcUser(oidcAuth.sub, idpEmail)
-        const pending = idpEmail ? null : readEmailVerification(c, oidcAuth.sub)
+        const existing = await findOidcUser(oidcAuth.sub)
+        const pending = readEmailVerification(c, oidcAuth.sub)
         return c.json({
             registered: !!existing,
-            email: idpEmail ?? pending?.email ?? '',
-            emailFromIdp: !!idpEmail,
-            emailVerified: !!idpEmail || pending?.verified === true,
+            email: pending?.email ?? '',
+            emailVerified: pending?.verified === true,
             given_name: oidcAuth.given_name ?? '',
             family_name: oidcAuth.family_name ?? '',
         })
@@ -254,17 +247,17 @@ router.get(
 );
 
 // ─── OIDC signup: invio codice di verifica email ───────────────────────────────
-// Solo quando l'IdP non fornisce l'email: la invia all'indirizzo indicato
-// dall'utente e lega il codice (HMAC) al `sub` in un cookie firmato.
+// Invia il codice all'email dell'amministrazione indicata dall'utente e lega il
+// codice (HMAC) al `sub` in un cookie firmato.
 const emailBodySchema = z.object({ email: z.email() })
 
 router.post(
     '/signup/email/send',
     describeRoute(({
-        description: 'Mails a verification code to the email typed by an OIDC user whose identity provider sent none',
+        description: "Mails a verification code to the email the OIDC user typed: their email at their administration",
         responses: {
             200: { description: "Code sent" },
-            400: { description: "Invalid email, or email already provided by the identity provider", content: { "application/json": { schema: resolver(errorMessageSchema) } } },
+            400: { description: "Invalid email", content: { "application/json": { schema: resolver(errorMessageSchema) } } },
             401: { description: "Unauthorized: OIDC session required", content: { "application/json": { schema: resolver(errorMessageSchema) } } },
             429: { description: "Too many requests", content: { "application/json": { schema: resolver(errorMessageSchema) } } },
         }
@@ -273,9 +266,6 @@ router.post(
         const oidcAuth = await resolveOidcAuth(c)
         if (!oidcAuth?.sub) {
             return c.json({ error: 'OIDC session required' }, 401)
-        }
-        if (normalizeEmail(oidcAuth.email)) {
-            return c.json({ error: 'Email already provided by the identity provider' }, 400)
         }
         const parsed = emailBodySchema.safeParse(await c.req.json().catch(() => ({})))
         if (!parsed.success) {
@@ -365,8 +355,8 @@ router.post(
 
 // ─── OIDC signup: completamento ────────────────────────────────────────────────
 // Crea l'account collegato al `sub` e apre la sessione applicativa. L'email non
-// arriva dal form: è quella fornita dall'IdP oppure quella confermata con il
-// codice. Se nel frattempo esiste già un account con quell'email, lo si collega.
+// arriva dal form: è quella dell'amministrazione confermata con il codice. Se nel
+// frattempo esiste già un account con quell'email, lo si collega.
 router.post(
     '/signup',
     describeRoute(({
@@ -417,17 +407,16 @@ router.post(
             return c.json({ error: 'OIDC session required' }, 401)
         }
         const sub = oidcAuth.sub
-        const idpEmail = normalizeEmail(oidcAuth.email)
 
         // Già registrato (es. doppio submit / navigazione ripetuta): apri la sessione.
-        const existing = await findOidcUser(sub, idpEmail)
+        const existing = await findOidcUser(sub)
         if (existing) {
             await linkAndLogin(c, existing, sub)
             return c.json({ auth: true })
         }
 
-        const pending = idpEmail ? null : readEmailVerification(c, sub)
-        const email = idpEmail ?? (pending?.verified ? pending.email : undefined)
+        const pending = readEmailVerification(c, sub)
+        const email = pending?.verified ? pending.email : undefined
         if (!email) {
             return c.json({ error: { message: 'a verified email is required' } }, 400)
         }
@@ -475,14 +464,16 @@ router.post(
         logger.info('User registered via OIDC', { userId: user.id, sub })
 
         // Verifica dell'appartenenza alla PA con Oscar (se attiva): nome e cognome
-        // arrivano dalla sessione SPID/CIE e non vengono salvati. In background:
-        // la registrazione non aspetta Oscar.
+        // arrivano dalla sessione SPID/CIE e non vengono salvati; l'email è quella
+        // dell'amministrazione confermata con il codice. In background: la
+        // registrazione non aspetta Oscar.
         const { code: paCode, name: paName } = parsePa(pa ?? '')
         if (paCode) {
             void requestPaVerification({
                 userId: user.id,
                 firstName: oidcAuth.given_name ?? '',
                 lastName: oidcAuth.family_name ?? '',
+                email: user.email,
                 pa: { code: paCode, name: paName },
             })
         }

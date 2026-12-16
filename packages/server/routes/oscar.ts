@@ -15,6 +15,8 @@ const callbackSchema = z.object({
 	userId: z.string().min(1),
 	firstName: z.string(),
 	lastName: z.string(),
+	// Facoltativo: Oscar può non rimandarla; non serve a ritrovare l'utente.
+	email: z.string().optional(),
 	pa: z.object({ code: z.string().min(1), name: z.string() }),
 	verified: z.boolean(),
 });
