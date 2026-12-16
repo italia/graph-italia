@@ -14,7 +14,7 @@
             "title": "Sign in with SPID or CIE",
             "items": [
                 "In the top right corner, click <strong>Log in</strong> and authenticate with <strong>SPID</strong> or <strong>CIE</strong>: on this instance you cannot sign up with email and password.",
-                "On your first sign-in complete your profile: if your digital identity does not provide an email address we will ask for one and confirm it with a code; then pick the public administration you work for.",
+                "On your first sign-in complete your profile: enter the email of your administration, which we confirm with a code (the personal email of your SPID identity is not used), then pick the public administration you work for.",
                 "Every account already has a personal project; you can create more and share them with other people through the <strong>Organizations</strong> feature."
             ]
         },

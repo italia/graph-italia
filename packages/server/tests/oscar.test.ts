@@ -8,7 +8,7 @@ const OSCAR_KEY = "oscar-test-key";
 const OSCAR_URL = "https://oscar.test/verifications";
 const USER_ID = "user-1";
 const PA = { code: "c_a944", name: "Comune di Bologna" };
-const REQUEST = { userId: USER_ID, firstName: "Mario", lastName: "Rossi", pa: PA };
+const REQUEST = { userId: USER_ID, firstName: "Mario", lastName: "Rossi", email: "mario@test.it", pa: PA };
 
 // ─── Mocks ────────────────────────────────────────────────────────────────────
 
@@ -127,6 +127,13 @@ describe("POST /oscar/pa-verification", () => {
 		const res = await callback({ ...REQUEST, verified: true });
 		expect(res.status).toBe(200);
 		expect(await res.json()).toEqual({ paVerified: 1 });
+		expect(setPaVerified).toHaveBeenCalledWith(USER_ID, 1);
+	});
+
+	test("a callback without the email (Oscar need not send it back) → accepted", async () => {
+		const { email: _email, ...withoutEmail } = REQUEST;
+		const res = await callback({ ...withoutEmail, verified: true });
+		expect(res.status).toBe(200);
 		expect(setPaVerified).toHaveBeenCalledWith(USER_ID, 1);
 	});
 

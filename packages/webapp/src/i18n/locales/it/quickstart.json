@@ -14,7 +14,7 @@
             "title": "Accedi con SPID o CIE",
             "items": [
                 "In alto a destra, clicca su <strong>Accedi</strong> e autenticati con <strong>SPID</strong> o <strong>CIE</strong>: su questa istanza non è possibile registrarsi con email e password.",
-                "Al primo accesso completa il profilo: se la tua identità digitale non fornisce un indirizzo email te lo chiederemo e lo confermeremo con un codice; indica poi la pubblica amministrazione di appartenenza.",
+                "Al primo accesso completa il profilo: inserisci l'email della tua amministrazione, che confermeremo con un codice (l'email della tua identità SPID, personale, non viene usata), e indica la pubblica amministrazione di appartenenza.",
                 "Ogni account ha già un progetto personale, potrai crearne altri e condividerli con altre persone utilizzando la funzionalità <strong>Organizzazioni</strong>."
             ]
         },

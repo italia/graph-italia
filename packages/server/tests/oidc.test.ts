@@ -17,6 +17,8 @@ const NEW_SUB = "sub-new"; // not linked to anything
 const LINKED_EMAIL = "linked@test.com";
 const PASSWORD_EMAIL = "password-user@test.com"; // email/password account, no identity yet
 const FREE_EMAIL = "new@test.com"; // no account
+// The personal email SPID may send: never used, whatever account it matches.
+const SPID_EMAIL = "mario.rossi@personal.example";
 const STRONG_PASSWORD = "P@ssw0rd1!";
 const PIN = "123456";
 
@@ -133,6 +135,20 @@ async function sendCode(email: string) {
 	return emailCookie(res)!;
 }
 
+// Sending a code is rate-limited per sub (5 an hour): tests that send one use
+// their own unknown sub.
+let subCount = 0;
+const freshSub = () => `sub-fresh-${++subCount}`;
+
+// Sends and confirms the code for the current session; returns the cookie that
+// carries the verified email.
+async function verifiedEmail(email: string) {
+	const pending = await sendCode(email);
+	const res = await app.request("/oidc/signup/email/verify", withJson({ code: PIN }, pending));
+	expect(res.status).toBe(200);
+	return emailCookie(res)!;
+}
+
 let app: Hono;
 beforeAll(async () => { app = await buildApp(); });
 beforeEach(() => {
@@ -153,14 +169,13 @@ describe("GET /oidc/login", () => {
 		expect(res.headers.get("set-cookie")).toContain("access_token");
 	});
 
-	test("IdP email matching a password account → links the new sub, activates and logs in", async () => {
+	test("SPID email matching an account is ignored: unknown sub → 302 to signup, nothing linked", async () => {
 		currentAuth = { sub: NEW_SUB, email: "Password-User@Test.com" };
 		const res = await app.request("/oidc/login");
 		expect(res.status).toBe(302);
-		expect(res.headers.get("location")).toBe("http://localhost:3000");
-		expect(res.headers.get("set-cookie")).toContain("access_token");
-		expect(linkOidcIdentity).toHaveBeenCalledWith(PASSWORD_USER.id, NEW_SUB);
-		expect(setVerified).toHaveBeenCalledWith(PASSWORD_USER.id);
+		expect(res.headers.get("location")).toBe("http://localhost:3000/oidc/signup?t=sub-new");
+		expect(res.headers.get("set-cookie") ?? "").not.toContain("access_token");
+		expect(linkOidcIdentity).not.toHaveBeenCalled();
 	});
 
 	test("IdP email with no account, unknown sub → 302 to signup, no session cookie", async () => {
@@ -188,19 +203,20 @@ describe("GET /oidc/login", () => {
 // ─── /oidc/signup/status ─────────────────────────────────────────────────────
 
 describe("GET /oidc/signup/status", () => {
-	test("email from IdP → verified, prefilled", async () => {
-		currentAuth = { sub: NEW_SUB, email: FREE_EMAIL, given_name: "Ada", family_name: "Lovelace" };
+	test("SPID email is not used: the email must be asked and verified, names prefilled", async () => {
+		currentAuth = { sub: NEW_SUB, email: SPID_EMAIL, given_name: "Ada", family_name: "Lovelace" };
 		const res = await app.request("/oidc/signup/status");
 		expect(res.status).toBe(200);
 		const body = (await res.json()) as Record<string, unknown>;
-		expect(body).toMatchObject({ registered: false, email: FREE_EMAIL, emailFromIdp: true, emailVerified: true, given_name: "Ada" });
+		expect(body).toMatchObject({ registered: false, email: "", emailVerified: false, given_name: "Ada", family_name: "Lovelace" });
+		expect(body).not.toHaveProperty("emailFromIdp");
 	});
 
 	test("no email from IdP → must be asked and verified", async () => {
 		currentAuth = { sub: NEW_SUB };
 		const res = await app.request("/oidc/signup/status");
 		const body = (await res.json()) as Record<string, unknown>;
-		expect(body).toMatchObject({ registered: false, email: "", emailFromIdp: false, emailVerified: false });
+		expect(body).toMatchObject({ registered: false, email: "", emailVerified: false });
 	});
 
 	test("linked sub → registered", async () => {
@@ -219,28 +235,29 @@ describe("GET /oidc/signup/status", () => {
 
 // ─── /oidc/signup/email/* ────────────────────────────────────────────────────
 
-describe("email verification (no email from IdP)", () => {
+describe("email verification", () => {
 	test("send → mails the code and sets the pending cookie", async () => {
-		currentAuth = { sub: NEW_SUB };
+		currentAuth = { sub: freshSub() };
 		const cookie = await sendCode(FREE_EMAIL);
 		expect(cookie).toBeDefined();
 		expect(sendOidcEmailCode).toHaveBeenCalledWith(FREE_EMAIL, PIN);
 	});
 
-	test("send refused when the IdP already provides the email → 400", async () => {
-		currentAuth = { sub: NEW_SUB, email: FREE_EMAIL };
-		const res = await app.request("/oidc/signup/email/send", withJson({ email: FREE_EMAIL }));
-		expect(res.status).toBe(400);
+	test("SPID sent an email: the code still goes to the address the user typed", async () => {
+		currentAuth = { sub: freshSub(), email: SPID_EMAIL };
+		await sendCode(FREE_EMAIL);
+		expect(sendOidcEmailCode).toHaveBeenCalledTimes(1);
+		expect(sendOidcEmailCode).toHaveBeenCalledWith(FREE_EMAIL, PIN);
 	});
 
 	test("send with an invalid email → 400", async () => {
-		currentAuth = { sub: NEW_SUB };
+		currentAuth = { sub: freshSub() };
 		const res = await app.request("/oidc/signup/email/send", withJson({ email: "nope" }));
 		expect(res.status).toBe(400);
 	});
 
 	test("verify with a wrong code → 400", async () => {
-		currentAuth = { sub: NEW_SUB };
+		currentAuth = { sub: freshSub() };
 		const cookie = await sendCode(FREE_EMAIL);
 		const res = await app.request("/oidc/signup/email/verify", withJson({ code: "000000" }, cookie));
 		expect(res.status).toBe(400);
@@ -253,25 +270,27 @@ describe("email verification (no email from IdP)", () => {
 	});
 
 	test("pending cookie bound to another sub → 400", async () => {
-		currentAuth = { sub: "sub-other" };
+		currentAuth = { sub: freshSub() };
 		const cookie = await sendCode(FREE_EMAIL);
-		currentAuth = { sub: NEW_SUB };
+		currentAuth = { sub: freshSub() };
 		const res = await app.request("/oidc/signup/email/verify", withJson({ code: PIN }, cookie));
 		expect(res.status).toBe(400);
 	});
 
 	test("verified email of an existing account → links sub and logs in", async () => {
-		currentAuth = { sub: NEW_SUB };
+		const sub = freshSub();
+		currentAuth = { sub };
 		const cookie = await sendCode(PASSWORD_EMAIL);
 		const res = await app.request("/oidc/signup/email/verify", withJson({ code: PIN }, cookie));
 		expect(res.status).toBe(200);
 		expect(await res.json()).toMatchObject({ auth: true });
 		expect(res.headers.get("set-cookie")).toContain("access_token");
-		expect(linkOidcIdentity).toHaveBeenCalledWith(PASSWORD_USER.id, NEW_SUB);
+		expect(linkOidcIdentity).toHaveBeenCalledWith(PASSWORD_USER.id, sub);
 	});
 
 	test("verified new email → { auth:false }, then signup creates the account with it", async () => {
-		currentAuth = { sub: NEW_SUB };
+		const sub = freshSub();
+		currentAuth = { sub };
 		const pending = await sendCode(FREE_EMAIL);
 		const verifyRes = await app.request("/oidc/signup/email/verify", withJson({ code: PIN }, pending));
 		expect(verifyRes.status).toBe(200);
@@ -283,21 +302,30 @@ describe("email verification (no email from IdP)", () => {
 
 		const res = await app.request("/oidc/signup", withJson({ pa: PA_VALUE, password: STRONG_PASSWORD }, verified));
 		expect(res.status).toBe(200);
-		expect(createUserMock.mock.calls[0]![0]).toMatchObject({ email: FREE_EMAIL, sub: NEW_SUB, pa: PA_VALUE });
+		expect(createUserMock.mock.calls[0]![0]).toMatchObject({ email: FREE_EMAIL, sub, pa: PA_VALUE });
 	});
 });
 
 // ─── /oidc/signup ────────────────────────────────────────────────────────────
 
 describe("POST /oidc/signup", () => {
-	test("email from IdP + password → 200, account created with the IdP email", async () => {
-		currentAuth = { sub: NEW_SUB, email: FREE_EMAIL };
-		// A body email is ignored: the address comes from the IdP or the verification.
-		const res = await app.request("/oidc/signup", withJson({ email: "other@test.com", password: STRONG_PASSWORD }));
+	test("SPID email alone is not enough → 400, nothing created", async () => {
+		currentAuth = { sub: NEW_SUB, email: SPID_EMAIL };
+		const res = await app.request("/oidc/signup", withJson({ password: STRONG_PASSWORD }));
+		expect(res.status).toBe(400);
+		expect(createUserMock).not.toHaveBeenCalled();
+	});
+
+	test("verified email + password → 200, account created with the verified email, not SPID's", async () => {
+		const sub = freshSub();
+		currentAuth = { sub, email: SPID_EMAIL };
+		const verified = await verifiedEmail(FREE_EMAIL);
+		// A body email is ignored too: the address comes from the verification only.
+		const res = await app.request("/oidc/signup", withJson({ email: "other@test.com", password: STRONG_PASSWORD }, verified));
 		expect(res.status).toBe(200);
 		expect(await res.json()).toMatchObject({ auth: true });
 		expect(res.headers.get("set-cookie")).toContain("access_token");
-		expect(createUserMock.mock.calls[0]![0]).toMatchObject({ email: FREE_EMAIL, sub: NEW_SUB });
+		expect(createUserMock.mock.calls[0]![0]).toMatchObject({ email: FREE_EMAIL, sub });
 	});
 
 	test("no email from IdP and none verified → 400", async () => {
@@ -308,16 +336,18 @@ describe("POST /oidc/signup", () => {
 	});
 
 	test("a pending (not yet verified) code is not enough → 400", async () => {
-		currentAuth = { sub: NEW_SUB };
+		currentAuth = { sub: freshSub() };
 		const pending = await sendCode(FREE_EMAIL);
 		const res = await app.request("/oidc/signup", withJson({ password: STRONG_PASSWORD }, pending));
 		expect(res.status).toBe(400);
 	});
 
 	test("missing password while password auth is on → 400", async () => {
-		currentAuth = { sub: NEW_SUB, email: FREE_EMAIL };
-		const res = await app.request("/oidc/signup", withJson({}));
+		currentAuth = { sub: freshSub() };
+		const verified = await verifiedEmail(FREE_EMAIL);
+		const res = await app.request("/oidc/signup", withJson({}, verified));
 		expect(res.status).toBe(400);
+		expect(createUserMock).not.toHaveBeenCalled();
 	});
 
 	test("already registered (double submit) → 200 { auth:true }, nothing created", async () => {
@@ -340,8 +370,9 @@ describe("POST /oidc/signup with ENABLE_PASSWORD_AUTH=false", () => {
 	afterAll(() => { delete process.env["ENABLE_PASSWORD_AUTH"]; });
 
 	test("no password needed; account created without one even if sent", async () => {
-		currentAuth = { sub: NEW_SUB, email: FREE_EMAIL };
-		const res = await app.request("/oidc/signup", withJson({ pa: PA_VALUE, password: STRONG_PASSWORD }));
+		currentAuth = { sub: freshSub() };
+		const verified = await verifiedEmail(FREE_EMAIL);
+		const res = await app.request("/oidc/signup", withJson({ pa: PA_VALUE, password: STRONG_PASSWORD }, verified));
 		expect(res.status).toBe(200);
 		expect(res.headers.get("set-cookie")).toContain("access_token");
 		expect(createUserMock).toHaveBeenCalledTimes(1);
@@ -368,9 +399,10 @@ describe("POST /oidc/signup → Oscar PA verification", () => {
 		for (const k of ["ENABLE_PASSWORD_AUTH", "ENABLE_OSCAR_PA_VERIFICATION", "OSCAR_URL", "OSCAR_KEY"]) delete process.env[k];
 	});
 
-	test("new account → user id, SPID/CIE names and PA sent to Oscar", async () => {
-		currentAuth = { sub: NEW_SUB, email: FREE_EMAIL, given_name: "Mario", family_name: "Rossi" };
-		const res = await app.request("/oidc/signup", withJson({ pa: PA_VALUE }));
+	test("new account → user id, SPID/CIE names, verified email (not SPID's) and PA sent to Oscar", async () => {
+		currentAuth = { sub: freshSub(), email: SPID_EMAIL, given_name: "Mario", family_name: "Rossi" };
+		const verified = await verifiedEmail(FREE_EMAIL);
+		const res = await app.request("/oidc/signup", withJson({ pa: PA_VALUE }, verified));
 		expect(res.status).toBe(200);
 		await Bun.sleep(0); // the request to Oscar runs in the background
 		expect(setPaVerified).toHaveBeenCalledWith(CREATED_USER.id, 0);
@@ -380,21 +412,27 @@ describe("POST /oidc/signup → Oscar PA verification", () => {
 			userId: CREATED_USER.id,
 			firstName: "Mario",
 			lastName: "Rossi",
+			email: CREATED_USER.email,
 			pa: { code: "c_a944", name: "Comune di Bologna" },
 		});
+		expect(String(init?.body)).not.toContain(SPID_EMAIL);
 	});
 
 	test("feature off → nothing sent", async () => {
 		process.env["ENABLE_OSCAR_PA_VERIFICATION"] = "false";
-		currentAuth = { sub: NEW_SUB, email: FREE_EMAIL, given_name: "Mario", family_name: "Rossi" };
-		expect((await app.request("/oidc/signup", withJson({ pa: PA_VALUE }))).status).toBe(200);
+		currentAuth = { sub: freshSub(), given_name: "Mario", family_name: "Rossi" };
+		const verified = await verifiedEmail(FREE_EMAIL);
+		expect((await app.request("/oidc/signup", withJson({ pa: PA_VALUE }, verified))).status).toBe(200);
 		await Bun.sleep(0);
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 
 	test("existing account linked instead of created → nothing sent", async () => {
-		currentAuth = { sub: NEW_SUB, email: PASSWORD_EMAIL, given_name: "Mario", family_name: "Rossi" };
-		expect((await app.request("/oidc/signup", withJson({ pa: PA_VALUE }))).status).toBe(200);
+		currentAuth = { sub: freshSub(), given_name: "Mario", family_name: "Rossi" };
+		// Confirming the email of an existing account links it straight away.
+		const pending = await sendCode(PASSWORD_EMAIL);
+		const res = await app.request("/oidc/signup/email/verify", withJson({ code: PIN }, pending));
+		expect(await res.json()).toMatchObject({ auth: true });
 		await Bun.sleep(0);
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
@@ -447,12 +485,11 @@ describe("OIDC claims: only what the app uses, never in the logs", () => {
 		for (const fn of Object.values(loggerStub)) (fn as ReturnType<typeof mock>).mockClear();
 	});
 
-	test("keeps only sub, email, given and family name: no fiscal code, birth date, gender", async () => {
+	test("keeps only sub, given and family name: no email, fiscal code, birth date, gender", async () => {
 		const { claims, fetchMock } = await runHook(SPID_USERINFO);
 		expect(fetchMock).toHaveBeenCalledWith("https://idp.example/userinfo", { headers: { Authorization: "Bearer at" } });
 		expect(claims).toEqual({
 			sub: "sub-spid",
-			email: "mario.rossi@comune.example.it",
 			given_name: "Mario",
 			family_name: "Rossi",
 		});

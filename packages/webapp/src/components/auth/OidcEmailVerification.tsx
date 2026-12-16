@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import * as api from "../../lib/api";
 
 /**
- * First step of the SPID/CIE signup when the identity provider sent no email
- * (CIE never does, SPID not always): the user types one and confirms it with
- * the code the server mails. The email is what links the identity to an
- * account, so when it already belongs to one the server links it and logs in
+ * First step of the SPID/CIE signup: the user types the email of their
+ * administration and confirms it with the code the server mails. The email a
+ * SPID identity may carry is personal and never used, so SPID and CIE go
+ * through the same step. The email is what links the identity to an account,
+ * so when it already belongs to one the server links it and logs in
  * (`onLoggedIn`); otherwise signup continues with the verified email
  * (`onVerified`).
  */

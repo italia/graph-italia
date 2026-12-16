@@ -13,12 +13,13 @@ type Status = "checking" | "email" | "form" | "registered";
 
 /**
  * Landing page for the OIDC signup flow. The server redirects here (with `?t=<sub>`)
- * when a SPID/CIE login matches no account — neither by email nor by a linked `sub`.
+ * when a SPID/CIE login has no linked account yet.
  * We ask the server, via the still-valid OIDC session, for the signup state:
  * - already registered → bounce back through OIDC login, which now resolves it;
- * - email not known yet (the IdP sent none) → ask it and confirm it with a code;
- *   if it belongs to an existing account the server links it and logs in;
- * - email known and verified → signup form with the email locked.
+ * - email not confirmed yet → ask for the email of the user's administration and
+ *   confirm it with a code, for SPID as for CIE (the personal SPID email is never
+ *   used); if it belongs to an existing account the server links it and logs in;
+ * - email confirmed → signup form with the email locked.
  */
 function OidcSignupPage() {
   const { t } = useTranslation("pages", { keyPrefix: "auth.oidc" });

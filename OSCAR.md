@@ -27,7 +27,7 @@ sequenceDiagram
     G->>DB: crea l'utente (pa = "codice#nome")
     G-->>U: { auth: true }
     G->>DB: pa_verified = 0 (in attesa)
-    G->>O: POST OSCAR_URL { userId, firstName, lastName, pa }<br/>Bearer JWT iss "graph-italia", aud "oscar"
+    G->>O: POST OSCAR_URL { userId, firstName, lastName, email, pa }<br/>Bearer JWT iss "graph-italia", aud "oscar"
     alt Oscar risponde 2xx
         O-->>G: ok
     else errore o timeout (10 s)
@@ -50,11 +50,13 @@ sequenceDiagram
   "userId": "cmwc6jigb0000bail7qompcax",
   "firstName": "Mario",
   "lastName": "Rossi",
+  "email": "m.rossi@comune.bologna.it",
   "pa": { "code": "c_a944", "name": "Comune di Bologna" }
 }
 ```
 
 - `firstName` e `lastName` arrivano dalla sessione SPID/CIE (`given_name`, `family_name`) e **non vengono salvati** da Graph Italia.
+- `email` è l'email dell'account: quella dell'amministrazione, che l'utente ha inserito e confermato con un codice in registrazione. **Non** è l'email dell'identità SPID, che è personale e non viene mai usata. Graph Italia non ne controlla il dominio.
 - `pa.code` è il codice IPA e `pa.name` la denominazione ufficiale da IndicePA.
 - Qualsiasi risposta 2xx è considerata un invio riuscito; il corpo della risposta non viene letto.
 
@@ -67,10 +69,13 @@ sequenceDiagram
   "userId": "cmwc6jigb0000bail7qompcax",
   "firstName": "Mario",
   "lastName": "Rossi",
+  "email": "m.rossi@comune.bologna.it",
   "pa": { "code": "c_a944", "name": "Comune di Bologna" },
   "verified": true
 }
 ```
+
+`email` è facoltativo nel callback: Graph Italia ritrova l'utente da `userId` e controlla `pa.code`, non l'email.
 
 | Risposta | Quando |
 | --- | --- |
@@ -151,7 +156,7 @@ cd packages/server
 TOKEN=$(bun -e 'import {sign} from "jsonwebtoken"; console.log(sign({}, process.env.OSCAR_KEY, {algorithm:"HS256", issuer:"oscar", audience:"graph-italia", expiresIn:300}))')
 curl -s -w ' %{http_code}\n' -X POST http://127.0.0.1:3003/api/oscar/pa-verification \
   -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
-  -d '{"userId":"<id utente>","firstName":"Mario","lastName":"Rossi","pa":{"code":"c_a944","name":"Comune di Bologna"},"verified":true}'
+  -d '{"userId":"<id utente>","firstName":"Mario","lastName":"Rossi","email":"m.rossi@comune.bologna.it","pa":{"code":"c_a944","name":"Comune di Bologna"},"verified":true}'
 ```
 
 Risultati attesi: 200 con `paVerified` 1 (o 2 con `verified: false`); 401 senza token o con un'altra chiave; 409 con un `pa.code` diverso da quello dell'utente; 404 con un `userId` inesistente.

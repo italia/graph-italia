@@ -9,7 +9,9 @@ import { logger } from "./logger";
  * Attiva solo con ENABLE_OSCAR_PA_VERIFICATION="true" (default spenta), più
  * OSCAR_URL e OSCAR_KEY. Alla creazione di un account SPID/CIE (routes/oidc.ts)
  * inviamo a OSCAR_URL, in POST, l'id dell'utente, nome e cognome da SPID/CIE
- * (non li salviamo) e la PA (codice IPA e denominazione). Oscar risponde più
+ * (non li salviamo), l'email dell'account (quella dell'amministrazione,
+ * confermata con il codice: mai l'email personale di SPID) e la PA (codice IPA
+ * e denominazione). Oscar risponde più
  * tardi su POST /oscar/pa-verification (routes/oscar.ts) con lo stesso payload
  * più `verified`.
  *
@@ -41,6 +43,8 @@ export type PaVerificationRequest = {
 	userId: string;
 	firstName: string;
 	lastName: string;
+	/** Email dell'account: quella dell'amministrazione, confermata con il codice (mai quella di SPID). */
+	email: string;
 	pa: { code: string; name: string };
 };
 
