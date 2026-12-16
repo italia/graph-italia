@@ -5,6 +5,7 @@ url: https://github.com/italia/graph-italia
 landingURL: https://graph.italia.it/
 softwareVersion: "1.11.2"
 releaseDate: 2026-12-14
+logo: assets/logo_light.png
 platforms:
   - web
 organisation:
@@ -64,6 +65,9 @@ description:
     apiDocumentation: https://raw.githubusercontent.com/italia/graph-italia/refs/heads/main/README.md
     features:
       - permette di creare e condividere grafici
+    screenshots:
+      - assets/splash.jpg
+      - assets/logo_dark.png
 legal:
   license: AGPL-3.0-only
 maintenance:
