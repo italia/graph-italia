@@ -3,8 +3,8 @@ name: GraphItalia
 applicationSuite: GraphItalia
 url: https://github.com/italia/graph-italia
 landingURL: https://graph.italia.it/
-softwareVersion: "1.11.2"
-releaseDate: 2026-12-14
+softwareVersion: "1.11.3"
+releaseDate: 2026-12-16
 logo: assets/logo_light.png
 platforms:
   - web
