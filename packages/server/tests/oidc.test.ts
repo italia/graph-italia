@@ -62,7 +62,13 @@ mock.module("@hono/oidc-auth", () => ({
 }));
 
 const sendOidcEmailCode = mock(async (_email: string, _pin: string) => ({}));
-mock.module("../lib/email", () => ({ sendOidcEmailCode }));
+// bun applies mock.module process-wide: export every function of lib/email,
+// or the files that run after this one (auth, orgs, admin) fail to load.
+mock.module("../lib/email", () => ({
+	sendOidcEmailCode,
+	sendActivationEmail: mock(async () => {}),
+	sendResetPasswordEmail: mock(async () => {}),
+}));
 mock.module("../lib/pin", () => ({ default: () => PIN }));
 
 const linkOidcIdentity = mock(async (_userId: string, _sub: string) => ({}));
