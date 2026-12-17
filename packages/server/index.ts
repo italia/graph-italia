@@ -334,7 +334,7 @@ rootApp.get(`${ROUTES_PREFIX}/openapi.json`, openAPIRouteHandler(rootApp, {
 				description: "Staging server",
 			},
 			{
-				url: "https://graph.developers.italia.it",
+				url: "https://graph.italia.it",
 				description: "Production server",
 			},
 

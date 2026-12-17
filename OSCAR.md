@@ -62,7 +62,7 @@ sequenceDiagram
 
 ## Callback da Oscar
 
-`POST {GRAPH_ITALIA_URL}/api/oscar/pa-verification`, in produzione `https://graph.developers.italia.it/api/oscar/pa-verification`. Il corpo è il payload ricevuto più `verified`:
+`POST {GRAPH_ITALIA_URL}/api/oscar/pa-verification`, in produzione `https://graph.italia.it/api/oscar/pa-verification`. Il corpo è il payload ricevuto più `verified`:
 
 ```json
 {
@@ -121,7 +121,7 @@ Gli admin vedono lo stato nella colonna **PA check** dell'elenco utenti del pann
 
 - **In locale**: in `packages/server/.env` (vedi `sample.env`).
 - **In produzione e in test**: variabili `ENABLE_OSCAR_PA_VERIFICATION` e `OSCAR_URL` e secret `OSCAR_KEY` nell'Environment GitHub (`production` / `test`). Il workflow di release le passa a Helm con `--set-string` solo se valorizzate e **solo al deploy di un tag**: dopo averle impostate serve una nuova release, o rilanciare il deploy dell'ultima, perché arrivino ai pod.
-- A Oscar va comunicato `GRAPH_ITALIA_URL`, cioè l'URL base senza path: `https://graph.developers.italia.it` per la produzione.
+- A Oscar va comunicato `GRAPH_ITALIA_URL`, cioè l'URL base senza path: `https://graph.italia.it` per la produzione.
 
 ## Provare l'integrazione
 

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Dati personali o sensibili pubblicati - IT
-    url: https://graph.developers.italia.it/note-legali
+    url: https://graph.italia.it/note-legali
     about: Non aprire una issue pubblica. Scrivi a tech@innovazione.gov.it con l'URL della pagina o del grafico (contatti nelle Note legali).
   - name: Personal or sensitive data published - EN
-    url: https://graph.developers.italia.it/note-legali
+    url: https://graph.italia.it/note-legali
     about: Do not open a public issue. Write to tech@innovazione.gov.it with the URL of the page or chart (contacts in the Legal notes).
