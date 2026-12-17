@@ -149,7 +149,7 @@
                     }
                 },
                 "oidcOnly": {
-                    "intro": "Graph Italia nasce per rispondere a esigenze interne del DTD. Questa Web App, messa a disposizione esclusivamente delle Pubbliche Amministrazioni, è pensata principalmente per consentire la sperimentazione e la validazione del <repoLink>prodotto open source</repoLink>.",
+                    "intro": "Graph Italia nasce per rispondere a esigenze interne del Dipartimento per la trasformazione digitale. Questa Web App, messa a disposizione esclusivamente delle Pubbliche Amministrazioni, è pensata principalmente per consentire la sperimentazione e la validazione del <repoLink>prodotto open source</repoLink>.",
                     "description": "L'accesso avviene esclusivamente con SPID o CIE. Al primo accesso ti chiederemo di completare la registrazione.",
                     "termsRequired": "Per accedere devi accettare i termini e le condizioni e la privacy policy."
                 }
