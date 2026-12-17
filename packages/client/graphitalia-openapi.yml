@@ -21,7 +21,7 @@
       url: "https://graph-test.developers.italia.it"
       description: "Staging server"
     - 
-      url: "https://graph.developers.italia.it"
+      url: "https://graph.italia.it"
       description: "Production server"
   paths: 
     /api/oidc/callback: 
