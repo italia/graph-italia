@@ -58,6 +58,41 @@ function cleanupData(matrix: MatrixType) {
   });
 }
 
+function trimmedCol(c: string | number) {
+  return typeof c === "string" ? c.trim() : String(c);
+}
+
+// Category and series for a matrix, with the same filters as the selects:
+// category = a non-numeric column moved first, series = numeric columns.
+// The previous choices are kept when they still fit the matrix.
+function selectColumns(
+  data: MatrixType,
+  prevCategory?: selectOptionType | null,
+  prevSeries: selectOptionType[] = []
+) {
+  const header = data[0].map(trimmedCol);
+  let catIndex = prevCategory ? header.indexOf(prevCategory.value) : -1;
+  if (catIndex === -1 || isNumericColumn(data, catIndex)) {
+    catIndex = header.findIndex((_, i) => !isNumericColumn(data, i));
+  }
+  if (catIndex === -1) catIndex = 0;
+  const matrix =
+    catIndex === 0 ? data : moveDataColumn(data, data[0][catIndex]);
+  const categoryName = trimmedCol(matrix[0][0]);
+  const numeric = matrix[0]
+    .map((c, i) => ({ value: trimmedCol(c), label: trimmedCol(c), i }))
+    .filter(({ i }) => i !== 0 && isNumericColumn(matrix, i))
+    .map(({ value, label }) => ({ value, label }));
+  const kept = numeric.filter((col) =>
+    prevSeries.some((s) => s.value === col.value)
+  );
+  return {
+    matrix,
+    category: { value: categoryName, label: categoryName },
+    series: kept.length > 0 ? kept : numeric,
+  };
+}
+
 export default function SeriesSelector({ setData, initialData }: {
   setData: (data: MatrixType, transform?: DataTransformRecipe) => void;
   initialData?: MatrixType;
@@ -150,30 +185,33 @@ export default function SeriesSelector({ setData, initialData }: {
   // Initialize with existing data (once only to prevent update loop)
   useEffect(() => {
     if (initialData && initialData.length > 0 && !initialized) {
-      // Same filters as the selects below: category = first non-numeric
-      // column, series = numeric columns only
-      let catIndex = initialData[0].findIndex(
-        (_, i) => !isNumericColumn(initialData, i)
-      );
-      if (catIndex === -1) catIndex = 0;
-      const matrix =
-        catIndex === 0
-          ? initialData
-          : moveDataColumn(initialData, initialData[0][catIndex]);
-      const c = getFirstOfMatrix(matrix);
-      const newCategory = { value: c, label: c };
-      const newSeries = getCols(matrix[0]).filter(
-        (_, i) => i !== 0 && isNumericColumn(matrix, i)
-      );
+      const selection = selectColumns(initialData);
       startTransition(() => {
-        setRawData(matrix);
-        setCategory(newCategory);
-        setSeries(newSeries);
+        setRawData(selection.matrix);
+        setCategory(selection.category);
+        setSeries(selection.series);
         setInitialized(true);
       });
     }
   }, [initialData, initialized]);
 
+  // The table above hands back the data it transformed (transpose, hidden
+  // columns, sorting): category and series must follow its headers, or the
+  // columns picked on the old data are not found and the chart is saved with
+  // empty rows.
+  function handleTableData(matrix: MatrixType) {
+    if (!matrix?.[0]?.length) return;
+    const selection = selectColumns(matrix, category, series);
+    // New headers mean a different table (e.g. transposed): an aggregation
+    // made before no longer describes it and can no longer be undone on it.
+    const oldHeaders = new Set((rawData?.[0] ?? []).map(trimmedCol));
+    if (!matrix[0].every((c) => oldHeaders.has(trimmedCol(c)))) {
+      setPreAggregation(null);
+    }
+    setRawData(selection.matrix);
+    setCategory(selection.category);
+    setSeries(selection.series);
+  }
 
   function aggregateData(fn: AggregationFn) {
     if (!rawData || !category) return;
@@ -303,7 +341,7 @@ export default function SeriesSelector({ setData, initialData }: {
     <div className="space-y-4">
       {rawData && (
         <div className="overflow-x-auto">
-          <DataMngTable data={rawData} onApplyData={setRawData} />
+          <DataMngTable data={rawData} onApplyData={handleTableData} />
         </div>
       )}
       {rawData && (
