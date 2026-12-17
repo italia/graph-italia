@@ -188,16 +188,31 @@ function EditChartPage() {
     }
   }, [isConfigStep, currentData, haveData, loading, t]);
 
-  function handleUpload(d: any) {
+  // New data replace the chart's: drop the current series and the recipe
+  // built on them and go back to picking the columns, as for a new chart.
+  // Before, an existing chart stayed on the config step, which shows the
+  // column picker only when the chart has no data, so the new file was never
+  // used and saving kept the old data.
+  function startNewData(d: any) {
     setHasUnsavedChanges(true);
+    setData(null);
+    setDataTransform(null);
     setCurrentData(d);
+    send({ type: "INPUT" });
+  }
+
+  function handleUpload(d: any) {
+    // A local file is no longer linked to the previous URL, which the server
+    // would otherwise download again over it.
+    setIsRemote(false);
+    setRemoteUrl(null);
+    startNewData(d);
   }
 
   function handleSetRemoteData(d: any) {
-    setHasUnsavedChanges(true);
     setIsRemote(true);
     setRemoteUrl(d.remoteUrl);
-    setCurrentData(d.data);
+    startNewData(d.data);
   }
 
 
