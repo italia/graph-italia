@@ -149,6 +149,7 @@
                     }
                 },
                 "oidcOnly": {
+                    "intro": "Graph Italia was created to meet internal needs of the Department for Digital Transformation (DTD). This web app, available exclusively to Public Administrations, is mainly meant to let them try out and validate the <repoLink>open source product</repoLink>.",
                     "description": "Sign-in is available only with SPID or CIE. On your first access you will be asked to complete your registration.",
                     "termsRequired": "To sign in you must accept the terms and conditions and the privacy policy."
                 }

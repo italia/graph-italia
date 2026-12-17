@@ -1,7 +1,8 @@
 {
     "back": "Back to home",
     "title": "Getting started",
-    "description": "From your first sign-in to integrating your first chart into your website or platform: follow this guide to find out how to use Graph Italia.",
+    "intro": "Graph Italia was created to meet internal needs of the Department for Digital Transformation (DTD). This web app, available exclusively to Public Administrations, is mainly meant to let them try out and validate the <repoLink>open source product</repoLink>.",
+    "description": "From your first sign-in to creating your first chart and integrating it into your administration's website or platform, follow this guide to discover its features.",
     "guide": {
         "account": {
             "title": "Sign up and log in",

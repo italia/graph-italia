@@ -3,6 +3,9 @@ import Layout from "../components/layout";
 import { isPasswordAuthEnabled, isPublishingEnabled } from "../lib/api";
 import { useUserStore } from "../lib/store/user_store";
 import { HOME_ROUTE } from "../router";
+import { NewWindowLink } from "../components/auth/TermsAcceptanceText";
+
+const REPOSITORY_URL = "https://github.com/italia/graph-italia";
 
 // Section keys, in order, picked for what this instance offers: SPID/CIE-only
 // sign-in, and a note that publishing is off when it is. Public links, embeds
@@ -78,6 +81,13 @@ export default function QuickStartPage() {
             <h1 className="text-3xl font-bold tracking-tight text-base-content sm:text-4xl">
               {t("title")}
             </h1>
+            <p className="lead">
+              <Trans
+                t={t}
+                i18nKey="intro"
+                components={{ repoLink: <NewWindowLink href={REPOSITORY_URL} /> }}
+              />
+            </p>
             <p className="lead">{t("description")}</p>
 
             {/* Ordered list so assistive tech can report the sequence and the

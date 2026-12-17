@@ -5,6 +5,8 @@
 [![npm graph-italia-components](https://img.shields.io/npm/v/graph-italia-components?label=graph-italia-components)](https://www.npmjs.com/package/graph-italia-components)
 [![publiccode.yml](https://img.shields.io/badge/publiccode-yml-0066CC)](publiccode.yml)
 
+**Graph Italia** è nato a uso interno del **Dipartimento per la trasformazione digitale**. Sul servizio ospitato dal Dipartimento ([graph.italia.it](https://graph.italia.it)) il personale delle pubbliche amministrazioni può provarne una versione con funzionalità limitate, per sperimentarne l'utilizzo e poi adottare nella propria amministrazione la versione open source contenuta in questo repository.
+
 **Graph Italia** Permette agli utenti di trasformare dati (relativamente semplici) come CSV/JSON, locali o remoti (URL), in visualizzazioni grafiche accessibili, con l'obiettivo di semplificare la pubblicazione di questi grafici all'interno di propri siti web.
 
 Graph Italia è attualmente predisposto per più lingue (per adesso italiano e inglese) ed estendibile a piacere. Il codice è opensource, vedi la sezione di configurazione variabili e installazione per adottarlo e capire se fa al caso tuo.
@@ -33,6 +35,7 @@ Il progetto è strutturato come **monorepo** per massimizzare la riusabilità de
 
   > [!IMPORTANT]
   > **Nell'istanza ospitata dal Dipartimento per la Trasformazione Digitale la pubblicazione pubblica è disattivata** (`ENABLE_PUBLIC_PUBLISHING="false"`) per motivi legali e di data-governance: non esistono link pubblici (`display/*`), embed via iframe (`embed/*`) né endpoint anonimi `show`. L'unico modo per mostrare grafici e dashboard nei propri siti o applicativi è il **client (`packages/client`) o la libreria componenti (`packages/components`) con una API Key di progetto**. Chi ospita una propria istanza sceglie liberamente: la pubblicazione è attiva di default. Vedi [Funzionalità configurabili](#funzionalità-configurabili-feature-flag).
+
 - **Persistenza e Gestione**: Vengono salvati soltanto i dati caricati e selezionati dagli utenti. Nel caso di url remoti viene mantenuta in cache l'ultima versione valida , mentre viene effettuata una nuova richiesta se i dati sono più vecchi di tot ore (24 attualmente), e i dati vengono sostituiti se la nuova chiamata ha successo.
 - **Autenticazione Utenti**: due modalità, attivabili per istanza. **SPID/CIE** tramite OpenID Connect (IAM Proxy Italia), con abbinamento all'account tramite l'email dell'amministrazione, che l'utente inserisce e conferma con un codice sia con SPID sia con CIE (l'email personale associata all'identità SPID non viene usata); **email e password**, con registrazione, attivazione dell'account via email e recupero password. Il flag `ENABLE_PASSWORD_AUTH="false"` disattiva email e password e rende SPID/CIE l'unico accesso: è la configurazione dell'istanza ospitata dal Dipartimento. Alla registrazione l'utente indica la pubblica amministrazione di appartenenza, scelta dall'elenco IndicePA.
 - **Suggerimenti AI**:Funzionalità parcheggiata,e attualmente disabilitata: una volta caricati e filtrati i dati di interesse, è possibile richiederne un'analisi ad un llm con prompt opportuno che propone possibili grafici e opportune trasformazioni, aggragazioni dei dati attuali se necesario. La funzionalità è in attesa di verifica di approvazione dal reparto legal.
@@ -41,25 +44,25 @@ Il progetto è strutturato come **monorepo** per massimizzare la riusabilità de
 
 Alcune funzionalità si attivano o disattivano per istanza con variabili d'ambiente del server (`packages/server/.env` in locale, `server.env.*` nei values Helm). La webapp non ha flag propri: legge lo stato da `GET /api/config` all'avvio e adatta interfaccia, guida rapida e documentazione in linea.
 
-| Variabile | Default | Effetto |
-|---|---|---|
-| `ENABLE_PASSWORD_AUTH` | attivo | `"false"` = solo SPID/CIE. Le rotte email/password sotto `/auth` (registrazione, login, attivazione) e i reinvii dal pannello admin rispondono 403; recupero e cambio password solo se è spento anche `ENABLE_ADMIN_PASSWORD_LOGIN`; la pagina di accesso mostra solo il pulsante SPID/CIE; gli account creati via SPID/CIE non hanno password. |
-| `ENABLE_PUBLIC_PUBLISHING` | attivo | `"false"` = nessuna superficie pubblica. Gli endpoint anonimi `/charts/show/:id` e `/dashboards/show/:id` rispondono 404, niente può diventare `publish: true`, la webapp nasconde il selettore di visibilità e i pulsanti di condivisione/embed, disattiva `/embed/*` e trasforma `/display/*` in un'anteprima riservata agli utenti autenticati. Grafici e dashboard restano leggibili con sessione o API Key. |
-| `ENABLE_ADMIN_PASSWORD_LOGIN` | attivo | Accesso nascosto con email e password alla pagina non collegata `/login/admin` (`POST /auth/admin/login`), disponibile anche con `ENABLE_PASSWORD_AUTH="false"`: serve quando SPID/CIE non è raggiungibile o per account non associati a SPID/CIE. Finché è attivo restano disponibili anche il recupero password via email (`/recover-password`) e il cambio password, così una password dimenticata non blocca l'accesso. Stessi limiti di tentativi del login; account verificati e con password. `"false"` = l'endpoint risponde 404 e, con `ENABLE_PASSWORD_AUTH="false"`, recupero e cambio password rispondono 403. |
-| `ADMIN_PASSWORD_LOGIN_ADMINS_ONLY` | disattivo | `"true"` = l'accesso nascosto accetta solo account `ADMIN` (ruolo nel DB o email in `ADMIN_EMAILS`); agli altri risponde come a una password sbagliata. Di default entra qualsiasi account con password. |
-| `OIDC_*` | non configurato | Abilita l'accesso SPID/CIE (`OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_AUTH_SECRET`, `OIDC_REDIRECT_URI`, `OIDC_AUTH_EXTERNAL_URL`, `OIDC_SCOPES`). Necessario se `ENABLE_PASSWORD_AUTH="false"`. Vedi [SPID-CIE-DEPLOY.md](SPID-CIE-DEPLOY.md). |
-| `ADMIN_EMAILS` | vuoto | Email (separate da virgola) che ricevono il ruolo `ADMIN` all'accesso, con SPID/CIE o password. Assegna soltanto, non revoca. |
-| `ENABLE_OSCAR_PA_VERIFICATION` | disattivo | `"true"` = ogni nuovo account SPID/CIE viene inviato al servizio Oscar (`OSCAR_URL`, `OSCAR_KEY`) per verificare l'appartenenza alla PA dichiarata. L'esito è visibile solo nel pannello admin e non blocca l'accesso. Flusso, payload e prove in [OSCAR.md](OSCAR.md). |
+| Variabile                          | Default         | Effetto                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ENABLE_PASSWORD_AUTH`             | attivo          | `"false"` = solo SPID/CIE. Le rotte email/password sotto `/auth` (registrazione, login, attivazione) e i reinvii dal pannello admin rispondono 403; recupero e cambio password solo se è spento anche `ENABLE_ADMIN_PASSWORD_LOGIN`; la pagina di accesso mostra solo il pulsante SPID/CIE; gli account creati via SPID/CIE non hanno password.                                                                                                                                                                                                                                                                            |
+| `ENABLE_PUBLIC_PUBLISHING`         | attivo          | `"false"` = nessuna superficie pubblica. Gli endpoint anonimi `/charts/show/:id` e `/dashboards/show/:id` rispondono 404, niente può diventare `publish: true`, la webapp nasconde il selettore di visibilità e i pulsanti di condivisione/embed, disattiva `/embed/*` e trasforma `/display/*` in un'anteprima riservata agli utenti autenticati. Grafici e dashboard restano leggibili con sessione o API Key.                                                                                                                                                                                                           |
+| `ENABLE_ADMIN_PASSWORD_LOGIN`      | attivo          | Accesso nascosto con email e password alla pagina non collegata `/login/admin` (`POST /auth/admin/login`), disponibile anche con `ENABLE_PASSWORD_AUTH="false"`: serve quando SPID/CIE non è raggiungibile o per account non associati a SPID/CIE. Finché è attivo restano disponibili anche il recupero password via email (`/recover-password`) e il cambio password, così una password dimenticata non blocca l'accesso. Stessi limiti di tentativi del login; account verificati e con password. `"false"` = l'endpoint risponde 404 e, con `ENABLE_PASSWORD_AUTH="false"`, recupero e cambio password rispondono 403. |
+| `ADMIN_PASSWORD_LOGIN_ADMINS_ONLY` | disattivo       | `"true"` = l'accesso nascosto accetta solo account `ADMIN` (ruolo nel DB o email in `ADMIN_EMAILS`); agli altri risponde come a una password sbagliata. Di default entra qualsiasi account con password.                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `OIDC_*`                           | non configurato | Abilita l'accesso SPID/CIE (`OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_AUTH_SECRET`, `OIDC_REDIRECT_URI`, `OIDC_AUTH_EXTERNAL_URL`, `OIDC_SCOPES`). Necessario se `ENABLE_PASSWORD_AUTH="false"`. Vedi [SPID-CIE-DEPLOY.md](SPID-CIE-DEPLOY.md).                                                                                                                                                                                                                                                                                                                                                         |
+| `ADMIN_EMAILS`                     | vuoto           | Email (separate da virgola) che ricevono il ruolo `ADMIN` all'accesso, con SPID/CIE o password. Assegna soltanto, non revoca.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `ENABLE_OSCAR_PA_VERIFICATION`     | disattivo       | `"true"` = ogni nuovo account SPID/CIE viene inviato al servizio Oscar (`OSCAR_URL`, `OSCAR_KEY`) per verificare l'appartenenza alla PA dichiarata. L'esito è visibile solo nel pannello admin e non blocca l'accesso. Flusso, payload e prove in [OSCAR.md](OSCAR.md).                                                                                                                                                                                                                                                                                                                                                    |
 
 I valori sono letti a runtime: non serve ricompilare la webapp per cambiarli.
 
 ### Configurazione dell'istanza ospitata dal Dipartimento
 
-| | Istanza DTD | Default open source |
-|---|---|---|
-| Accesso | solo SPID/CIE (`ENABLE_PASSWORD_AUTH="false"`) | email e password, più SPID/CIE se `OIDC_*` è configurato |
-| Link pubblici e embed via iframe | disattivati (`ENABLE_PUBLIC_PUBLISHING="false"`) | attivi |
-| Integrazione nei propri siti | libreria componenti o client API con API Key di progetto | come a sinistra, oppure link pubblico/iframe |
+|                                  | Istanza DTD                                              | Default open source                                      |
+| -------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| Accesso                          | solo SPID/CIE (`ENABLE_PASSWORD_AUTH="false"`)           | email e password, più SPID/CIE se `OIDC_*` è configurato |
+| Link pubblici e embed via iframe | disattivati (`ENABLE_PUBLIC_PUBLISHING="false"`)         | attivi                                                   |
+| Integrazione nei propri siti     | libreria componenti o client API con API Key di progetto | come a sinistra, oppure link pubblico/iframe             |
 
 Per mostrare un grafico nel proprio sito sull'istanza DTD:
 
@@ -69,14 +72,19 @@ Per mostrare un grafico nel proprio sito sull'istanza DTD:
 ```tsx
 import { ChartProvider } from "graph-italia-components";
 
-<ChartProvider apiKey="dv_..." endpoint="https://<server>" chartId="<id-grafico>" withWrapper />
+<ChartProvider
+  apiKey='dv_...'
+  endpoint='https://<server>'
+  chartId='<id-grafico>'
+  withWrapper
+/>;
 ```
 
 Una chiave usata nel browser è visibile ai visitatori e consente di leggere tutto il progetto: usare sempre chiavi `READONLY`, tenere in un progetto dedicato solo ciò che si vuole mostrare, oppure fare le chiamate lato server.
 
 ### Pubblicazione pubblica: link e embed
 
-Graph Italia, come software open source, permette di rendere pubblici grafici, mappe, gruppi KPI e dashboard: un link aperto a tutti e un `<iframe>` da incorporare in siti terzi. La funzione è attiva di default e si spegne con `ENABLE_PUBLIC_PUBLISHING="false"` (vedi la tabella sopra). La documentazione in linea della webapp non spiega link pubblici ed embed: sull'istanza DTD non esistono, e il capitolo *Condividere e integrare* rimanda qui. Le istruzioni seguenti valgono per le istanze che la lasciano attiva.
+Graph Italia, come software open source, permette di rendere pubblici grafici, mappe, gruppi KPI e dashboard: un link aperto a tutti e un `<iframe>` da incorporare in siti terzi. La funzione è attiva di default e si spegne con `ENABLE_PUBLIC_PUBLISHING="false"` (vedi la tabella sopra). La documentazione in linea della webapp non spiega link pubblici ed embed: sull'istanza DTD non esistono, e il capitolo _Condividere e integrare_ rimanda qui. Le istruzioni seguenti valgono per le istanze che la lasciano attiva.
 
 **Attivarla sulla propria istanza**
 
@@ -102,7 +110,13 @@ Le pagine leggono i dati dagli endpoint anonimi `GET /api/charts/show/:id` e `GE
 Il pulsante con l'icona del codice, nella stessa colonna, genera un `<iframe>` pronto da incollare:
 
 ```html
-<iframe width="600" height="400" src="https://<webapp>/embed/charts/<id>" frameborder="0" allowfullscreen></iframe>
+<iframe
+  width="600"
+  height="400"
+  src="https://<webapp>/embed/charts/<id>"
+  frameborder="0"
+  allowfullscreen
+></iframe>
 ```
 
 - L'embed mostra solo la visualizzazione, senza testata e piè di pagina; per le dashboard il percorso è `/embed/dashboards/<id>`.
@@ -468,13 +482,13 @@ Se invece serve **condividere il progetto con un singolo altro utente** (senza p
 
 ### Ruoli: tabella riassuntiva
 
-| Ruolo (enum Prisma) | Dove si applica | Valori | A cosa serve |
-|---|---|---|---|
-| `Role` | `User.role` | `USER` (default) / `ADMIN` | Ruolo **globale** della piattaforma. `ADMIN` sblocca le rotte `/admin/*` (elenco/eliminazione utenti, forzatura attivazione, reset password altrui) tramite il middleware `requireAdmin`. Non ha alcun effetto sui permessi all'interno di un singolo progetto. |
-| `ProjectRole` | `ProjectMember.role` | `USER` (default) / `ADMIN` | Ruolo di un utente **all'interno di un progetto** a cui è stato aggiunto come membro diretto. Nota: nell'implementazione attuale (`canUserModifyProject` in `lib/db/projectDb.ts`) l'accesso in scrittura è concesso a **qualsiasi** membro del progetto (o membro di un'Org associata), non solo a chi ha `ProjectRole: ADMIN` — il campo è già modellato per un controllo più granulare futuro ma oggi non discrimina i permessi. L'**eliminazione** invece è più ristretta (`canDelete` in `lib/middlewares.ts`, `canUserDeleteItem` in `lib/db/projectDb.ts`): un grafico, una dashboard o un dataset li elimina solo chi li ha creati (`createdById`) o il proprietario del progetto; gli elementi senza autore noto (precedenti alla migrazione `20261202120000_item_creator` o creati con una API Key) solo il proprietario. I blocchi di testo delle dashboard seguono la dashboard. Una API Key `READWRITE` può eliminare come può scrivere. |
-| `OrgRole` | `Membership.role` | `USER` (default) / `ADMIN` | Ruolo di un utente **all'interno di un'Org**. A differenza di `ProjectRole`, qui è enforced: solo i membri con `OrgRole: ADMIN` possono rinominare/eliminare l'Org, invitare/rimuovere membri o cambiarne il ruolo (`isOrgAdmin` in `lib/db/orgDb.ts`). |
-| `ApiKeyRole` | `ApiKey.role` | `READONLY` (default) / `READWRITE` | Scope di una **API Key**, non di un utente. Una key è legata a un solo progetto alla creazione; `READONLY` consente solo le operazioni di lettura su quel progetto, `READWRITE` aggiunge create/update/delete (`canRead`/`canModify` in `lib/middlewares.ts`). Non è mai più ampia del progetto per cui è stata creata, indipendentemente dagli altri progetti dell'utente che l'ha generata. |
-| `CodeType` | `VerificationCode.type` | `ACTIVATION` / `RECOVERY` | Non è un ruolo di accesso ma il tipo di un PIN a scadenza: attivazione account post-registrazione o recupero password. |
+| Ruolo (enum Prisma) | Dove si applica         | Valori                             | A cosa serve                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------- | ----------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Role`              | `User.role`             | `USER` (default) / `ADMIN`         | Ruolo **globale** della piattaforma. `ADMIN` sblocca le rotte `/admin/*` (elenco/eliminazione utenti, forzatura attivazione, reset password altrui) tramite il middleware `requireAdmin`. Non ha alcun effetto sui permessi all'interno di un singolo progetto.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `ProjectRole`       | `ProjectMember.role`    | `USER` (default) / `ADMIN`         | Ruolo di un utente **all'interno di un progetto** a cui è stato aggiunto come membro diretto. Nota: nell'implementazione attuale (`canUserModifyProject` in `lib/db/projectDb.ts`) l'accesso in scrittura è concesso a **qualsiasi** membro del progetto (o membro di un'Org associata), non solo a chi ha `ProjectRole: ADMIN` — il campo è già modellato per un controllo più granulare futuro ma oggi non discrimina i permessi. L'**eliminazione** invece è più ristretta (`canDelete` in `lib/middlewares.ts`, `canUserDeleteItem` in `lib/db/projectDb.ts`): un grafico, una dashboard o un dataset li elimina solo chi li ha creati (`createdById`) o il proprietario del progetto; gli elementi senza autore noto (precedenti alla migrazione `20261202120000_item_creator` o creati con una API Key) solo il proprietario. I blocchi di testo delle dashboard seguono la dashboard. Una API Key `READWRITE` può eliminare come può scrivere. |
+| `OrgRole`           | `Membership.role`       | `USER` (default) / `ADMIN`         | Ruolo di un utente **all'interno di un'Org**. A differenza di `ProjectRole`, qui è enforced: solo i membri con `OrgRole: ADMIN` possono rinominare/eliminare l'Org, invitare/rimuovere membri o cambiarne il ruolo (`isOrgAdmin` in `lib/db/orgDb.ts`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `ApiKeyRole`        | `ApiKey.role`           | `READONLY` (default) / `READWRITE` | Scope di una **API Key**, non di un utente. Una key è legata a un solo progetto alla creazione; `READONLY` consente solo le operazioni di lettura su quel progetto, `READWRITE` aggiunge create/update/delete (`canRead`/`canModify` in `lib/middlewares.ts`). Non è mai più ampia del progetto per cui è stata creata, indipendentemente dagli altri progetti dell'utente che l'ha generata.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `CodeType`          | `VerificationCode.type` | `ACTIVATION` / `RECOVERY`          | Non è un ruolo di accesso ma il tipo di un PIN a scadenza: attivazione account post-registrazione o recupero password.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 ---
 
@@ -604,7 +618,10 @@ import axios from "axios";
 import { getGraphItaliaAPI } from "graph-italia-cli";
 
 const client = getGraphItaliaAPI(
-  axios.create({ baseURL: "https://your-server.example.com", headers: { Authorization: "Bearer dv_..." } })
+  axios.create({
+    baseURL: "https://your-server.example.com",
+    headers: { Authorization: "Bearer dv_..." },
+  }),
 );
 const { data: chart } = await client.getApiChartsById("chart-id");
 ```
@@ -1071,7 +1088,7 @@ git tag -a v1.2.0 -m "Release 1.2.0: descrizione"
 git push origin v1.2.0
 
 # ✅ CI/CD deploya automaticamente su graph-italia (produzione)
-# URL: https://graph.developers.italia.it
+# URL: https://graph.italia.it
 #
 # Il tag triggera:
 # - Build immagini Docker con versione 1.2.0
@@ -1142,13 +1159,13 @@ Il progetto utilizza **GitHub Actions** per l'integrazione continua e il deploym
 
 #### Workflow presenti
 
-| Workflow | Quando parte | Cosa fa |
-| --- | --- | --- |
-| `test.yml` | pull request verso `main` e `develop`, push su `develop`, avvio manuale | esegue i test di ogni pacchetto (`bun run test` in `server`, `webapp`, `components`, `client`), un job per pacchetto in parallelo. Una nuova esecuzione sullo stesso branch annulla la precedente |
-| `release.yml` | push su `main` e `develop`, tag `v*.*.*`, pull request verso `main` e `develop`, avvio manuale | build delle immagini Docker di server e webapp; sulle pull request solo la build di verifica, senza pubblicare immagini né chart; deploy su test (push su `develop`) e in produzione (tag), pubblicazione npm della libreria (tag). Dettagli nella sezione seguente |
-| `update-ipa-enti.yml` | ogni lunedì alle 05:00 UTC, avvio manuale | aggiorna l'elenco degli enti IndicePA (`data/ipa-enti.json`) e, se cambia, apre una pull request verso `develop` |
-| `deploy-ui-example-pages.yml` | push su `main`, avvio manuale | pubblica l'app di esempio su GitHub Pages (richiede GitHub Pages attivo nel repository) |
-| `pullfrog.yml` | avvio manuale | esegue un agente su richiesta, con un prompt passato come input |
+| Workflow                      | Quando parte                                                                                   | Cosa fa                                                                                                                                                                                                                                                             |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `test.yml`                    | pull request verso `main` e `develop`, push su `develop`, avvio manuale                        | esegue i test di ogni pacchetto (`bun run test` in `server`, `webapp`, `components`, `client`), un job per pacchetto in parallelo. Una nuova esecuzione sullo stesso branch annulla la precedente                                                                   |
+| `release.yml`                 | push su `main` e `develop`, tag `v*.*.*`, pull request verso `main` e `develop`, avvio manuale | build delle immagini Docker di server e webapp; sulle pull request solo la build di verifica, senza pubblicare immagini né chart; deploy su test (push su `develop`) e in produzione (tag), pubblicazione npm della libreria (tag). Dettagli nella sezione seguente |
+| `update-ipa-enti.yml`         | ogni lunedì alle 05:00 UTC, avvio manuale                                                      | aggiorna l'elenco degli enti IndicePA (`data/ipa-enti.json`) e, se cambia, apre una pull request verso `develop`                                                                                                                                                    |
+| `deploy-ui-example-pages.yml` | push su `main`, avvio manuale                                                                  | pubblica l'app di esempio su GitHub Pages (richiede GitHub Pages attivo nel repository)                                                                                                                                                                             |
+| `pullfrog.yml`                | avvio manuale                                                                                  | esegue un agente su richiesta, con un prompt passato come input                                                                                                                                                                                                     |
 
 Non c'è un workflow separato di sola CI: il vecchio `ci.yml` (installazione e `bun run build`) è stato rimosso perché duplicava la build già fatta da `release.yml`. I test li esegue `test.yml`; conviene comunque eseguirli in locale prima di aprire una pull request (vedi [`CONTRIBUTING.md`](CONTRIBUTING.md)). Su `main` sono obbligatori: il ruleset di repository **"main: tests required"** accetta solo commit con i controlli 🧪 server, 🧪 webapp, 🧪 components e 🧪 client verdi, quindi una pull request verso `main` si unisce solo con i test passati e un push diretto solo se il commit li ha già passati (per esempio su `develop`). Non ci sono eccezioni, nemmeno per gli amministratori; `develop` non ha questo vincolo.
 
@@ -1367,10 +1384,10 @@ Esegue `bun run --filter '*' build` che:
 
 Il progetto include test automatizzati per server e webapp (non ancora per `components`/`client`/`ui-example-app`):
 
-| Pacchetto | Framework | Cosa copre | Comando |
-|---|---|---|---|
-| `packages/server` | Bun test runner (`bun test`) | Route Hono (auth, charts, dashboards, datasources, orgs, projects, apikeys, rate limiting, middleware) — Prisma e servizi esterni (email, S3, OpenAI) sono mockati con `mock.module(...)`, nessun test tocca un database reale | `bun test` (o `bun test tests/<file>.test.ts` per un singolo file), da `packages/server` |
-| `packages/webapp` | Vitest + Testing Library + `happy-dom` | Test di accessibilità (`vitest-axe`, WCAG) su componenti/pagine chiave — form labels, heading, messaggi di stato, etichette interattive, paginazione da tastiera, pagina org, landing page, dialog, ecc. (`src/tests/a11y/`) | `bun run test` (once), `bun run test:watch`, `bun run test:ui`, da `packages/webapp` o dalla root |
+| Pacchetto         | Framework                              | Cosa copre                                                                                                                                                                                                                     | Comando                                                                                           |
+| ----------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `packages/server` | Bun test runner (`bun test`)           | Route Hono (auth, charts, dashboards, datasources, orgs, projects, apikeys, rate limiting, middleware) — Prisma e servizi esterni (email, S3, OpenAI) sono mockati con `mock.module(...)`, nessun test tocca un database reale | `bun test` (o `bun test tests/<file>.test.ts` per un singolo file), da `packages/server`          |
+| `packages/webapp` | Vitest + Testing Library + `happy-dom` | Test di accessibilità (`vitest-axe`, WCAG) su componenti/pagine chiave — form labels, heading, messaggi di stato, etichette interattive, paginazione da tastiera, pagina org, landing page, dialog, ecc. (`src/tests/a11y/`)   | `bun run test` (once), `bun run test:watch`, `bun run test:ui`, da `packages/webapp` o dalla root |
 
 La CI esegue i test di tutti i pacchetti sulle pull request (`test.yml`) e la build delle immagini (`release.yml`) — conviene comunque eseguire i test localmente prima di aprire una PR (vedi `packages/server/README.md` e `packages/webapp/README.md`, sezioni "come contribuire").
 
@@ -1413,7 +1430,7 @@ graph LR
 | Environment | Namespace           | Database         | Trigger           | URL                               |
 | ----------- | ------------------- | ---------------- | ----------------- | --------------------------------- |
 | Test        | `graph-italia-test` | Azure PostgreSQL | Push su `develop` | `graph-test.developers.italia.it` |
-| Production  | `graph-italia`      | Azure PostgreSQL | Tag `v*.*.*`      | `graph.developers.italia.it`      |
+| Production  | `graph-italia`      | Azure PostgreSQL | Tag `v*.*.*`      | `graph.italia.it`      |
 
 ### Monitoring & Alerting
 
@@ -1515,22 +1532,22 @@ monitoring:
 
 ## Tecnologie Chiave
 
-| Categoria    | Tecnologie                       |
-| ------------ | -------------------------------- |
-| **Runtime**  | Bun                              |
-| **Frontend** | React 19, TypeScript, Vite       |
-| **Backend**  | Hono, Bun, TypeScript            |
-| **Database** | PostgreSQL, Prisma ORM           |
-| **Charts**   | ECharts 5                        |
-| **Maps**     | OpenLayers 10                    |
-| **Styling**  | TailwindCSS, DaisyUI             |
-| **State**    | Zustand, XState                  |
-| **Build**    | Rollup (components, client), Vite (apps) |
-| **Auth**     | JWT, bcrypt, API Key (`dv_`-prefixed)    |
-| **Email**    | Resend                           |
-| **AI**       | OpenAI API                       |
-| **API client** | axios + Orval (codegen da OpenAPI) — `packages/client` |
-| **Testing**  | Bun test runner (server), Vitest + Testing Library + `vitest-axe` (webapp) |
+| Categoria      | Tecnologie                                                                 |
+| -------------- | -------------------------------------------------------------------------- |
+| **Runtime**    | Bun                                                                        |
+| **Frontend**   | React 19, TypeScript, Vite                                                 |
+| **Backend**    | Hono, Bun, TypeScript                                                      |
+| **Database**   | PostgreSQL, Prisma ORM                                                     |
+| **Charts**     | ECharts 5                                                                  |
+| **Maps**       | OpenLayers 10                                                              |
+| **Styling**    | TailwindCSS, DaisyUI                                                       |
+| **State**      | Zustand, XState                                                            |
+| **Build**      | Rollup (components, client), Vite (apps)                                   |
+| **Auth**       | JWT, bcrypt, API Key (`dv_`-prefixed)                                      |
+| **Email**      | Resend                                                                     |
+| **AI**         | OpenAI API                                                                 |
+| **API client** | axios + Orval (codegen da OpenAPI) — `packages/client`                     |
+| **Testing**    | Bun test runner (server), Vitest + Testing Library + `vitest-axe` (webapp) |
 
 ---
 
@@ -1631,15 +1648,15 @@ Copyright © 2023-present Presidenza del Consiglio dei Ministri.
 
 Tutti i pacchetti del monorepo sono rilasciati sotto la stessa licenza, dichiarata nel campo `license` di ogni `package.json` e in `publiccode.yml`:
 
-| Pacchetto | Licenza |
-|---|---|
+| Pacchetto                                         | Licenza         |
+| ------------------------------------------------- | --------------- |
 | `packages/components` (`graph-italia-components`) | `AGPL-3.0-only` |
-| `packages/server` (`graph-italia-server`) | `AGPL-3.0-only` |
-| `packages/webapp` (`graph-italia-webapp`) | `AGPL-3.0-only` |
-| `packages/client` (`graph-italia-cli`) | `AGPL-3.0-only` |
-| `packages/ui-example-app` | `AGPL-3.0-only` |
+| `packages/server` (`graph-italia-server`)         | `AGPL-3.0-only` |
+| `packages/webapp` (`graph-italia-webapp`)         | `AGPL-3.0-only` |
+| `packages/client` (`graph-italia-cli`)            | `AGPL-3.0-only` |
+| `packages/ui-example-app`                         | `AGPL-3.0-only` |
 
-**GNU Affero General Public License v3.0 only** (SPDX: `AGPL-3.0-only`). A differenza della GPL "semplice", l'AGPL estende l'obbligo di redistribuire il codice sorgente (comprese le modifiche) anche a chi fa girare una versione modificata del software **come servizio di rete**, senza distribuire binari — è la clausola rilevante se pensi di forkare `packages/server`/`packages/webapp` e offrirli come servizio ad altri. Se ti limiti a *consumare* `graph-italia-components` o `graph-italia-cli` come dipendenza da un'applicazione separata (senza modificarne il codice), questo non ti obbliga a rilasciare il codice della tua applicazione — ma se modifichi uno di questi pacchetti e distribuisci/servi la versione modificata, quella modifica va resa disponibile allo stesso modo.
+**GNU Affero General Public License v3.0 only** (SPDX: `AGPL-3.0-only`). A differenza della GPL "semplice", l'AGPL estende l'obbligo di redistribuire il codice sorgente (comprese le modifiche) anche a chi fa girare una versione modificata del software **come servizio di rete**, senza distribuire binari — è la clausola rilevante se pensi di forkare `packages/server`/`packages/webapp` e offrirli come servizio ad altri. Se ti limiti a _consumare_ `graph-italia-components` o `graph-italia-cli` come dipendenza da un'applicazione separata (senza modificarne il codice), questo non ti obbliga a rilasciare il codice della tua applicazione — ma se modifichi uno di questi pacchetti e distribuisci/servi la versione modificata, quella modifica va resa disponibile allo stesso modo.
 
 Il testo completo della licenza è nel file [`LICENSE`](LICENSE).
 

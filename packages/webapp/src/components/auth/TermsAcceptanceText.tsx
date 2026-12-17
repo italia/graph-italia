@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ROUTES } from "../../router";
 
-function NewWindowLink({ href, children }: { href: string; children?: ReactNode }) {
+/** Link opening in a new window, announced to screen readers. */
+export function NewWindowLink({ href, children }: { href: string; children?: ReactNode }) {
   const { t } = useTranslation("components", {
     keyPrefix: "components.auth.termsAcceptance",
   });

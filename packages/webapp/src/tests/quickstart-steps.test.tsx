@@ -45,6 +45,13 @@ describe("QuickStartPage steps", () => {
     });
   }
 
+  it("links the open source product to the repository, in a new window", () => {
+    renderWithI18n(<QuickStartPage />, { resources: itResources });
+    const repo = screen.getByRole("link", { name: /prodotto open source/i });
+    expect(repo).toHaveAttribute("href", "https://github.com/italia/graph-italia");
+    expect(repo).toHaveAttribute("target", "_blank");
+  });
+
   it("says publishing is off only when it is", () => {
     const off = renderWithI18n(<QuickStartPage />, { resources: itResources });
     expect(off.container.textContent).toContain("la pubblicazione è disattivata");

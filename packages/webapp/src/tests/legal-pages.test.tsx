@@ -147,6 +147,15 @@ describe("SPID/CIE-only sign in — terms acceptance", () => {
     expect(localStorage.getItem("termsAcceptedVersion")).toBe(TERMS_VERSION);
   });
 
+  it("explains who the web app is for and links the open source repository in a new window", () => {
+    renderWithProviders(<SignIn setLogin={() => {}} />);
+    expect(screen.getByText(/esclusivamente delle Pubbliche Amministrazioni/i)).toBeInTheDocument();
+    const repo = screen.getByRole("link", { name: /prodotto open source/i });
+    expect(repo).toHaveAttribute("href", "https://github.com/italia/graph-italia");
+    expect(repo).toHaveAttribute("target", "_blank");
+    expect(repo.textContent).toMatch(/nuova finestra/);
+  });
+
   it("links both documents in a new window", () => {
     renderWithProviders(<SignIn setLogin={() => {}} />);
     const terms = screen.getByRole("link", { name: /termini e le condizioni/i });
