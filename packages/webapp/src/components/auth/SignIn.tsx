@@ -2,14 +2,16 @@ import { AxiosError } from "axios";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "../../lib/toast";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import * as api from "../../lib/api";
 import { broadcastAuth } from "../../lib/authChannel";
 import { useUserStore } from "../../lib/store/user_store";
 import { hasAcceptedTerms, markTermsAccepted } from "../../lib/termsAcceptance";
 import { HOME_ROUTE } from "../../router";
-import TermsAcceptanceText from "./TermsAcceptanceText";
+import TermsAcceptanceText, { NewWindowLink } from "./TermsAcceptanceText";
+
+const REPOSITORY_URL = "https://github.com/italia/graph-italia";
 
 function SignIn({ setLogin }: { setLogin: (login: boolean) => void }) {
   const { t } = useTranslation("components", {
@@ -112,6 +114,15 @@ function SignIn({ setLogin }: { setLogin: (login: boolean) => void }) {
             <h1 className="text-2xl font-bold leading-9 tracking-tight text-content">
               {t(`header.label`)}
             </h1>
+            {/* Who this service is for: a limited trial for PA staff, the open
+                source version being the one to adopt. */}
+            <p className="mt-4">
+              <Trans
+                t={t}
+                i18nKey="oidcOnly.intro"
+                components={{ repoLink: <NewWindowLink href={REPOSITORY_URL} /> }}
+              />
+            </p>
             <p className="mt-4">{t(`oidcOnly.description`)}</p>
             <div className="mt-6">
               {termsAlreadyAccepted ? (

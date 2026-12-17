@@ -12,7 +12,7 @@ export default function LegalNotesPage() {
 
 ### 1. Titolare e finalità del progetto
 
-La Presidenza del Consiglio dei Ministri - Dipartimento per la trasformazione digitale (di seguito anche solo «Dipartimento» o «DTD»), con sede in Largo Pietro di Brazzà 86, 00187 Roma, mette a disposizione la piattaforma Graph Italia ([https://graph.developers.italia.it](https://graph.developers.italia.it)) per consentire alle Pubbliche Amministrazioni di realizzare, gestire e integrare visualizzazioni grafiche a partire da dati strutturati.
+La Presidenza del Consiglio dei Ministri - Dipartimento per la trasformazione digitale (di seguito anche solo «Dipartimento» o «DTD»), con sede in Largo Pietro di Brazzà 86, 00187 Roma, mette a disposizione la piattaforma Graph Italia ([https://graph.italia.it](https://graph.italia.it)) per consentire alle Pubbliche Amministrazioni di realizzare, gestire e integrare visualizzazioni grafiche a partire da dati strutturati.
 
 Il DTD si impegna ad assicurare il corretto ed adeguato funzionamento della piattaforma. Per segnalazioni o suggerimenti è disponibile l'indirizzo [tech@innovazione.gov.it](mailto:tech@innovazione.gov.it); per segnalazioni in materia di accessibilità, l'indirizzo [accessibilita@innovazione.gov.it](mailto:accessibilita@innovazione.gov.it). Malfunzionamenti e proposte di miglioramento possono essere segnalati anche tramite la sezione [Issues](https://github.com/italia/graph-italia/issues) del repository del progetto.
 
@@ -96,7 +96,7 @@ L'accettazione delle presenti Note legali e Condizioni d'uso equivale a tutti gl
 
 ### 1. Owner and purpose of the project
 
-The Presidency of the Council of Ministers - Department for Digital Transformation (hereinafter also «Department» or «DTD»), with registered office at Largo Pietro di Brazzà 86, 00187 Rome, provides the Graph Italia platform ([https://graph.developers.italia.it](https://graph.developers.italia.it)) to enable Public Administrations to create, manage and integrate graphical visualisations starting from structured data.
+The Presidency of the Council of Ministers - Department for Digital Transformation (hereinafter also «Department» or «DTD»), with registered office at Largo Pietro di Brazzà 86, 00187 Rome, provides the Graph Italia platform ([https://graph.italia.it](https://graph.italia.it)) to enable Public Administrations to create, manage and integrate graphical visualisations starting from structured data.
 
 The DTD undertakes to ensure the correct and adequate operation of the platform. Reports or suggestions can be sent to [tech@innovazione.gov.it](mailto:tech@innovazione.gov.it); accessibility reports can be sent to [accessibilita@innovazione.gov.it](mailto:accessibilita@innovazione.gov.it). Malfunctions and improvement proposals can also be reported through the [Issues](https://github.com/italia/graph-italia/issues) section of the project repository.
 

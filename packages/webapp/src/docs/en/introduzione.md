@@ -1,5 +1,7 @@
 # Introduction
 
+Graph Italia was created for internal use by the Department for Digital Transformation. On this service, staff of public administrations can try a version with limited features, to experiment with it and then adopt the [open source version](https://github.com/italia/graph-italia) in their own administration.
+
 Graph Italia is the platform that turns your data into charts, maps, numeric indicators (KPIs) and dashboards. It is designed to make public administration data easier to visualise and works with any tabular dataset.
 
 ## Signing in

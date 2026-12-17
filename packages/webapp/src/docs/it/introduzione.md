@@ -1,5 +1,7 @@
 # Introduzione
 
+Graph Italia è nato a uso interno del Dipartimento per la trasformazione digitale. Su questo servizio il personale delle pubbliche amministrazioni può provarne una versione con funzionalità limitate, per sperimentarne l'utilizzo e poi adottare nella propria amministrazione la [versione open source](https://github.com/italia/graph-italia).
+
 Graph Italia è la piattaforma che trasforma i tuoi dati in grafici, mappe, indicatori numerici (KPI) e dashboard. È pensata per semplificare la visualizzazione dei dati della pubblica amministrazione e funziona con qualsiasi dataset tabellare.
 
 ## Accesso

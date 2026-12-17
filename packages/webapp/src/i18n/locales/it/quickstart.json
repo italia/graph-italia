@@ -1,7 +1,8 @@
 {
     "back": "Torna alla home",
     "title": "Come iniziare",
-    "description": "Dal primo accesso all'integrazione del tuo primo grafico sul tuo sito o piattaforma: segui questa guida per scoprire come utilizzare Graph Italia.",
+    "intro": "Graph Italia nasce per rispondere a esigenze interne del DTD. Questa Web App, messa a disposizione esclusivamente delle Pubbliche Amministrazioni, è pensata principalmente per consentire la sperimentazione e la validazione del <repoLink>prodotto open source</repoLink>.",
+    "description": "Dal primo accesso alla creazione e integrazione del tuo primo grafico sul sito o sulla piattaforma della tua amministrazione, segui questa guida per scoprirne le funzionalità.",
     "guide": {
         "account": {
             "title": "Registrati e accedi",
