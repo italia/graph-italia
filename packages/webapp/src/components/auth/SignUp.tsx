@@ -152,8 +152,16 @@ function SignUp({
                       required
                       readOnly={!!oidc}
                       autoComplete="email"
+                      aria-describedby={oidc ? undefined : "email-hint"}
                       className="input input-bordered w-full"
                     />
+                    {/* SPID/CIE: the address was already confirmed in the
+                        previous step, which carries the same guidance */}
+                    {!oidc && (
+                      <p id="email-hint" className="text-sm text-base-content/70 mt-1">
+                        {t(`form.fields.email.hint`)}
+                      </p>
+                    )}
                     {errors["email"] && (
                       <p className="text-error" role="alert">
                         {t(`form.fields.email.errors.required`)}
@@ -181,10 +189,13 @@ function SignUp({
                           onBlur={field.onBlur}
                           inputRef={field.ref}
                           invalid={!!errors["pa"]}
-                          describedBy={errors["pa"] ? "pa-error" : undefined}
+                          describedBy={errors["pa"] ? "pa-hint pa-error" : "pa-hint"}
                         />
                       )}
                     />
+                    <p id="pa-hint" className="text-sm text-base-content/70 mt-1">
+                      {t(`form.fields.pa.hint`)}
+                    </p>
                     {errors["pa"] && (
                       <p id="pa-error" className="text-error" role="alert">
                         {errors["pa"].message}

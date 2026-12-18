@@ -13,7 +13,7 @@
             "alreadyRegistered": "Hai già completato la registrazione. Accesso in corso…",
             "emailStep": {
                 "title": "Conferma la tua email istituzionale",
-                "description": "Inserisci l'email che usi nella tua pubblica amministrazione: ti invieremo un codice per confermarla. Non usiamo l'email della tua identità SPID, che è personale. Se hai già un account con questa email, verrà collegato alla tua identità SPID/CIE.",
+                "description": "Inserisci l'email istituzionale che ti ha assegnato la pubblica amministrazione a cui appartieni, non un indirizzo personale: ti invieremo un codice per confermarla. Non usiamo l'email della tua identità SPID, che è personale. Se hai già un account con questa email, verrà collegato alla tua identità SPID/CIE.",
                 "emailLabel": "Email istituzionale",
                 "send": "Invia codice",
                 "sent": "Ti abbiamo inviato un codice a {{email}}. Scade tra 15 minuti.",

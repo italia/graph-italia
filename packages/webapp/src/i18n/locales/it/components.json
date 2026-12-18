@@ -161,13 +161,15 @@
                 "form": {
                     "fields": {
                         "email": {
-                            "label": "Indirizzo email",
+                            "label": "Email istituzionale",
+                            "hint": "Usa l'indirizzo email istituzionale che ti ha assegnato la tua pubblica amministrazione, non un indirizzo personale.",
                             "errors": {
                                 "required": "Questo campo è obbligatorio"
                             }
                         },
                         "pa": {
                             "label": "Pubblica Amministrazione di Appartenenza",
+                            "hint": "Scegli l'amministrazione a cui appartiene la tua email istituzionale.",
                             "errors": {
                                 "required": "Seleziona la tua amministrazione dall'elenco"
                             }
