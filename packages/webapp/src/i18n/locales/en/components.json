@@ -161,13 +161,15 @@
                 "form": {
                     "fields": {
                         "email": {
-                            "label": "Email address",
+                            "label": "Work email",
+                            "hint": "Use the work email address your public administration gave you, not a personal one.",
                             "errors": {
                                 "required": "This field is required"
                             }
                         },
                         "pa": {
                             "label": "Public Administration you belong to",
+                            "hint": "Choose the administration your work email belongs to.",
                             "errors": {
                                 "required": "Select your administration from the list"
                             }

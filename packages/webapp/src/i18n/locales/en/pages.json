@@ -13,7 +13,7 @@
             "alreadyRegistered": "You have already completed registration. Signing you in…",
             "emailStep": {
                 "title": "Confirm your work email",
-                "description": "Enter the email you use at your public administration and we will send you a code to confirm it. We do not use the email of your SPID identity, which is personal. If you already have an account with this email, it will be linked to your SPID/CIE identity.",
+                "description": "Enter the work email address given to you by the public administration you belong to, not a personal one, and we will send you a code to confirm it. We do not use the email of your SPID identity, which is personal. If you already have an account with this email, it will be linked to your SPID/CIE identity.",
                 "emailLabel": "Work email",
                 "send": "Send code",
                 "sent": "We sent a code to {{email}}. It expires in 15 minutes.",
