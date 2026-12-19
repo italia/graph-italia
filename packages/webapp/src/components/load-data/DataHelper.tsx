@@ -14,6 +14,7 @@ type DataHelperProps = {
 export default function DataHelper({ rawData, setData }: DataHelperProps) {
   const { t } = useTranslation("components", { keyPrefix: "components.loadData.dataHelper" });
   const [currentData, setCurrentData] = useState<MatrixType>(rawData);
+  const [transposeAnnouncement, setTransposeAnnouncement] = useState("");
   // Ispezione AI disattivata — vedi il blocco commentato più in basso.
   // const [isLoadingHints, setIsLoadingHints] = useState(false);
   // const [hints, setHints] = useState<AISuggestion[] | null>(null);
@@ -27,9 +28,20 @@ export default function DataHelper({ rawData, setData }: DataHelperProps) {
   }, [rawData]);
 
   function transpose() {
+    const transposed: MatrixType = transposeData(currentData);
     startTransition(() => {
-      setCurrentData((prev) => transposeData(prev));
+      setCurrentData(transposed);
     });
+    // Announce the outcome to assistive tech (WCAG 4.1.3), as the tables do
+    setTransposeAnnouncement("");
+    setTimeout(() => {
+      setTransposeAnnouncement(
+        t("transposedStatus", {
+          rows: Math.max(0, transposed.length - 1),
+          cols: Math.max(0, (transposed[0]?.length ?? 1) - 1),
+        }),
+      );
+    }, 100);
   }
 
   function reset() {
@@ -87,6 +99,9 @@ export default function DataHelper({ rawData, setData }: DataHelperProps) {
             >
               {t("transpose")}
             </button>
+            <div role="status" className="sr-only">
+              {transposeAnnouncement}
+            </div>
             <button
               type="button"
               className="btn btn-outline btn-sm"

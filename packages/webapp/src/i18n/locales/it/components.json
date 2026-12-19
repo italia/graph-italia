@@ -545,6 +545,7 @@
             "dataHelper": {
                 "quickTransforms": "Trasformazioni rapide",
                 "transpose": "Trasponi",
+                "transposedStatus": "Tabella trasposta: ora {{rows}} righe e {{cols}} colonne",
                 "reset": "Reimposta",
                 "inspect": "Analizza i dati con l'AI",
                 "analyzing": "Analisi in corso…",
