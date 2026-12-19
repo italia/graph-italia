@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 export default function Dialog({ title, children, toggle, callback }: any) {
   const { t } = useTranslation("components", { keyPrefix: "components.dialog" });
   const ref = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     if (ref.current) {
@@ -16,18 +17,21 @@ export default function Dialog({ title, children, toggle, callback }: any) {
         ref.current.close();
       }
     }
-  }, [toggle, ref, children]);
+    // Not on children: they change at every render of the parent, and the focus
+    // would jump back to the title while the dialog is in use.
+  }, [toggle]);
 
   return (
     <dialog
       ref={ref}
       className="modal"
+      aria-labelledby={titleId}
       // Escape closes a native <dialog> on its own: without this the parent
       // still believes it is open and re-opens it on the next render
       onClose={() => callback()}
     >
       <div className="modal-box max-w-6xl max-h-full">
-        <h2 ref={titleRef} tabIndex={-1} className="font-bold text-lg outline-none">{title}</h2>
+        <h2 id={titleId} ref={titleRef} tabIndex={-1} className="font-bold text-lg outline-none">{title}</h2>
         <div className="mx-auto">
           {children}
         </div>

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
+import Dialog from "../../components/layout/Dialog";
 import GenericDialog from "../../components/layout/GenericDialog";
 
 /**
@@ -83,7 +84,63 @@ describe("GenericDialog DOM order (1.3.2)", () => {
         <div>body</div>
       </GenericDialog>,
     );
-    const dialog = document.querySelector("dialog")!;
-    expect(dialog.getAttribute("aria-labelledby")).toBe("modal-title");
+    expect(
+      screen.getByRole("dialog", { name: "Dialog with labelled heading" }),
+    ).toBeInTheDocument();
+  });
+
+  it("each dialog keeps its own name and description when several are mounted (4.1.2)", () => {
+    render(
+      <>
+        <GenericDialog
+          toggle={false}
+          title="Crea nuovo"
+          description="Scegli che cosa creare"
+          cancelCb={() => {}}
+        >
+          <div>create</div>
+        </GenericDialog>
+        <GenericDialog
+          toggle={true}
+          title="Elimina grafico"
+          description="Questa azione non può essere annullata."
+          cancelCb={() => {}}
+        >
+          <div>delete</div>
+        </GenericDialog>
+      </>,
+    );
+    const dialog = screen.getByText("delete").closest("dialog");
+    expect(dialog).toHaveAccessibleName("Elimina grafico");
+    expect(dialog).toHaveAccessibleDescription("Questa azione non può essere annullata.");
+  });
+});
+
+describe("Dialog (4.1.2)", () => {
+  it("is labelled by its title", () => {
+    render(
+      <Dialog toggle={true} title="API URL, ID e host" callback={() => {}}>
+        <div>body</div>
+      </Dialog>,
+    );
+    expect(document.querySelector("dialog")).toHaveAccessibleName("API URL, ID e host");
+  });
+
+  it("keeps the focus where the user put it when the parent re-renders (2.4.3)", async () => {
+    const tree = (status: string) => (
+      <Dialog toggle={true} title="API URL, ID e host" callback={() => {}}>
+        <button type="button">Copia ID</button>
+        <p>{status}</p>
+      </Dialog>
+    );
+    const { rerender } = render(tree(""));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(document.activeElement).toBe(screen.getByText("API URL, ID e host"));
+
+    const copy = screen.getByText("Copia ID");
+    copy.focus();
+    rerender(tree("Copiato"));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(document.activeElement).toBe(copy);
   });
 });
