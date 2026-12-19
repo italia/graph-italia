@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useRef } from "react";
+import { type ReactNode, useCallback, useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 interface GenericDialogProps {
@@ -38,6 +38,10 @@ export default function GenericDialog({
 }: GenericDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  // Several dialogs can be mounted on the same page (closed ones included):
+  // fixed ids would make them all take the name of the first one.
+  const titleId = useId();
+  const descriptionId = useId();
   const { t } = useTranslation("components", {
     keyPrefix: "components.dialog",
   });
@@ -90,20 +94,20 @@ export default function GenericDialog({
   return (
     <dialog ref={ref} className="modal modal sm:modal"
       onClick={handleBackdropClick}
-      aria-labelledby="modal-title"
-      aria-describedby={description ? "modal-description" : undefined}>
+      aria-labelledby={titleId}
+      aria-describedby={description ? descriptionId : undefined}>
       <div className="modal-box relative" onClick={(e) => e.stopPropagation()}>
         {/* Title with h2 for accessibility - Italian Design guideline.
             DOM order: title first so screen readers announce the modal
             purpose before the close affordance (WCAG 1.3.2). */}
-        <h2 id="modal-title" ref={titleRef} tabIndex={-1} className="font-bold text-xl pr-8 outline-none">
+        <h2 id={titleId} ref={titleRef} tabIndex={-1} className="font-bold text-xl pr-8 outline-none">
           {title}
         </h2>
 
         {/* Optional description */}
         {description && (
           <p
-            id="modal-description"
+            id={descriptionId}
             className="text-sm text-base-content/70 mt-2"
           >
             {description}
