@@ -17,7 +17,9 @@ export default function Dialog({ title, children, toggle, callback }: any) {
         ref.current.close();
       }
     }
-  }, [toggle, ref, children]);
+    // Not on children: they change at every render of the parent, and the focus
+    // would jump back to the title while the dialog is in use.
+  }, [toggle]);
 
   return (
     <dialog

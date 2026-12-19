@@ -125,4 +125,22 @@ describe("Dialog (4.1.2)", () => {
     );
     expect(document.querySelector("dialog")).toHaveAccessibleName("API URL, ID e host");
   });
+
+  it("keeps the focus where the user put it when the parent re-renders (2.4.3)", async () => {
+    const tree = (status: string) => (
+      <Dialog toggle={true} title="API URL, ID e host" callback={() => {}}>
+        <button type="button">Copia ID</button>
+        <p>{status}</p>
+      </Dialog>
+    );
+    const { rerender } = render(tree(""));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(document.activeElement).toBe(screen.getByText("API URL, ID e host"));
+
+    const copy = screen.getByText("Copia ID");
+    copy.focus();
+    rerender(tree("Copiato"));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(document.activeElement).toBe(copy);
+  });
 });
