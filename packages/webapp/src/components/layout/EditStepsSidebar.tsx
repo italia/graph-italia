@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaSliders, FaXmark } from "react-icons/fa6";
+import { inertOutside } from "../../lib/inertOutside";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -20,21 +21,6 @@ const FOCUSABLE =
  */
 const DRAWER_QUERY = "(max-width: 1279.98px)";
 
-/** Marks every sibling of the element's ancestors as inert; returns the undo. */
-function inertOutside(el: HTMLElement): () => void {
-  const touched: HTMLElement[] = [];
-  let node: HTMLElement | null = el;
-  while (node && node.parentElement && node !== document.body) {
-    for (const sibling of Array.from(node.parentElement.children)) {
-      if (sibling === node || !(sibling instanceof HTMLElement)) continue;
-      if (sibling.hasAttribute("inert")) continue;
-      sibling.setAttribute("inert", "");
-      touched.push(sibling);
-    }
-    node = node.parentElement;
-  }
-  return () => touched.forEach((s) => s.removeAttribute("inert"));
-}
 export default function EditStepsSidebar({
   children,
   onOpenChange,
