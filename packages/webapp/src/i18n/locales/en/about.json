@@ -72,6 +72,7 @@
       }
     ],
     "codeNote": "If your website does not use React, you can integrate the data with the REST API or the typed client graph-italia-cli.",
+    "codeTitle": "React code example to embed a chart",
     "copy": "Copy",
     "copied": "Copied!"
   },
