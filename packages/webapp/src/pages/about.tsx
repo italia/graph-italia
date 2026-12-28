@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Highlight, type PrismTheme } from "prism-react-renderer";
 import { useTranslation } from "react-i18next";
 import Layout from "../components/layout";
@@ -142,17 +142,22 @@ function Divider() {
 }
 
 function CodeBlock({
+  title,
   code,
   copyLabel,
   copiedLabel,
   note,
 }: {
+  /** Heading for screen readers: it also names the snippet and its button. */
+  title: string;
   code: string;
   copyLabel: string;
   copiedLabel: string;
   note: string;
 }) {
   const [copied, setCopied] = useState(false);
+  const titleId = useId();
+  const copyId = useId();
 
   const copy = () => {
     navigator.clipboard.writeText(code).then(() => {
@@ -162,7 +167,10 @@ function CodeBlock({
   };
 
   return (
-    <div className="rounded-2xl bg-neutral overflow-hidden shadow-lg">
+    <div className="relative rounded-2xl bg-neutral overflow-hidden shadow-lg">
+      <h3 id={titleId} className="sr-only">
+        {title}
+      </h3>
       <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-content/10">
         <div className="flex gap-1.5" aria-hidden="true">
           <span className="h-3 w-3 rounded-full bg-error/50" />
@@ -171,9 +179,11 @@ function CodeBlock({
         </div>
         <button
           type="button"
+          id={copyId}
           onClick={copy}
           className="btn btn-ghost btn-xs gap-1.5 text-neutral-content/80 hover:text-neutral-content"
           aria-label={copyLabel}
+          aria-labelledby={`${copyId} ${titleId}`}
         >
           {copied ? (
             <>
@@ -207,7 +217,10 @@ function CodeBlock({
       <Highlight code={code} language="jsx" theme={CODE_THEME}>
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
           <pre
-            className={`${className} p-5 text-[0.6875rem] leading-5 overflow-x-auto font-mono whitespace-pre`}
+            role="region"
+            aria-labelledby={titleId}
+            tabIndex={0}
+            className={`${className} p-5 text-[0.6875rem] leading-5 overflow-x-auto font-mono whitespace-pre focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-content`}
             style={style}
           >
             <code>
@@ -406,6 +419,7 @@ export default function AboutPage() {
 
               <div className="space-y-6">
                 <CodeBlock
+                  title={t("integration.codeTitle")}
                   code={CHART_SNIPPET}
                   copyLabel={t("integration.copy")}
                   copiedLabel={t("integration.copied")}

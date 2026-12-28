@@ -72,6 +72,7 @@
       }
     ],
     "codeNote": "Se il tuo sito non usa React, puoi integrare i dati con le API REST o con il client tipizzato graph-italia-cli.",
+    "codeTitle": "Esempio di codice React per integrare un grafico",
     "copy": "Copia",
     "copied": "Copiato!"
   },
